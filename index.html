@@ -2,7 +2,6 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light">
-<link rel="canonical" href="https://mortgagesmoke.com/">
 <title>MortgageSmoke — Explore a New Career in Real Estate Finance</title>
 <meta name="description" content="Explore a new independent career in real estate finance. Watch Dave explain the role, then get the free Career Entry Guide.">
 <style>@font-face {
@@ -214,10 +213,6 @@ main:has(>#p2.on){padding-top:0;max-width:none;padding-left:0;padding-right:0}
 @media(max-width:820px){#p2 section{padding:56px 0}#p2 .grid3{grid-template-columns:1fr}#p2 .statbar-in{grid-template-columns:1fr 1fr}#p2 .statbar .cell:nth-child(odd){border-left:0}#p2 .statbar .cell{border-top:1px solid #27405f}}
 @media(max-width:640px){#p2 .wrap,#p2 .narrow{padding:0 16px}#p2 section{padding:48px 0}#p2 h2{font-size:29px;line-height:1.12}#p2 .lede{font-size:16px;margin-top:16px}#p2 .welcome{padding:18px 0 40px}#p2 .bookstage{padding:26px 18px 24px}#p2 .bookstage .readfirst{font-size:32px}#p2 .bookstage p{font-size:15.5px;line-height:1.55;margin-top:16px}#p2 .hero-video{margin-top:20px}#p2 .hero-video-meta{font-size:12.5px;gap:8px 10px}#p2 .hero-video-track{flex-basis:110px}#p2 .bookcap{padding:18px 18px 22px}#p2 .statbar{padding:0 16px}#p2 .statbar .cell{padding:18px 10px}#p2 .statbar .big{font-size:19px}#p2 .grid3{margin-top:32px;gap:16px}#p2 .grid3 .card{padding:26px 20px}}
 </style>
-<script>document.documentElement.dataset.route={'/thank-you':'p2','/next-steps':'p3'}[location.pathname.replace(/\/+$/,'')]||'p1';</script>
-<style>html[data-route="p2"] #hero,html[data-route="p3"] #hero{display:none}
-html[data-route="p2"] #p1,html[data-route="p3"] #p1{display:none!important}
-html[data-route="p2"] #p2,html[data-route="p3"] #p3{display:block}</style>
 </head><body class="capture">
 <header class="topbar"><div class="topbar-in">
 <img id="logoImg" alt="MortgageSmoke.com">
@@ -235,7 +230,7 @@ html[data-route="p2"] #p2,html[data-route="p3"] #p3{display:block}</style>
     <div class="videoframe">
       <div class="vhead">Watch Dave explain <span>the career</span></div>
       <video id="daveVideo" controls preload="metadata" playsinline>
-        <track kind="captions" src="/assets/dave-captions.vtt" srclang="en" label="English" default>
+        <track kind="captions" src="assets/dave-captions.vtt" srclang="en" label="English" default>
       </video>
       <a class="vbtn" href="#guide">Download Career Roadmap</a>
     </div>
@@ -281,11 +276,11 @@ html[data-route="p2"] #p2,html[data-route="p3"] #p3{display:block}</style>
           <p>Your <strong>Career Roadmap</strong> is on its way. Before it arrives, Debra will show you <strong>why MortgageSmoke was born</strong> — and why the book is where this career begins.</p>
           <div class="hero-video">
             <video id="bookVideo" controls playsinline preload="metadata" aria-label="The FLIP Method book explainer video">
-              <track kind="captions" label="English" srclang="en" src="/assets/book-captions.vtt" default>
+              <track kind="captions" label="English" srclang="en" src="assets/book-captions.vtt" default>
             </video>
             <div class="hero-video-meta">
               <div class="hero-video-track" aria-hidden="true"><span id="bookVideoProgress"></span></div>
-              <span id="bookVideoLabel">Why MortgageSmoke — about 2 minutes</span>
+              <span id="bookVideoLabel">Why MortgageSmoke — about 4 minutes</span>
               <button class="ccbtn" id="bookVideoCC" type="button" aria-pressed="true">CC: On</button>
             </div>
           </div>
@@ -379,19 +374,9 @@ html[data-route="p2"] #p2,html[data-route="p3"] #p3{display:block}</style>
 <footer><div class="fbrand">Mortgage<span>Smoke</span>.com</div>
 <p style="max-width:820px;margin:14px auto 0">MortgageSmoke is a brand of Beacham Holdings LLC. Mortgage Payoff Specialists are independent contractors; this is education and training, not employment, a franchise, or a license. Earnings are conditional on effort, consistency, and homeowner enrollment — nothing is guaranteed. Our preferred partner's specialists handle all homeowner consultations and enrollments.</p></footer>
 <script>
-const ROUTES={p1:'/',p2:'/thank-you/',p3:'/next-steps/'};
-const TITLES={p1:'MortgageSmoke \u2014 Explore a New Career in Real Estate Finance',p2:'Thank You \u2014 MortgageSmoke',p3:'Your Next Steps \u2014 MortgageSmoke'};
-function go(id,push=true){if(!ROUTES[id])id='p1';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
 document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
-document.getElementById('hero').style.display=(id==='p1')?'':'none';document.body.classList.toggle('capture',id==='p1');
-document.title=TITLES[id];const c=document.querySelector('link[rel="canonical"]');if(c)c.href='https://mortgagesmoke.com'+ROUTES[id];
-if(push&&location.pathname!==ROUTES[id])history.pushState({page:id},'',ROUTES[id]);
-window.scrollTo({top:0,behavior:'smooth'});}
-function routeFromLocation(){const path=location.pathname.replace(/\/+$/,'')||'/';
-const byPath={'/':'p1','/thank-you':'p2','/next-steps':'p3','/career-roadmap':'p1'};
-if(byPath[path])return byPath[path];
-const q=new URLSearchParams(location.search).get('page');return ROUTES[q]?q:'p1';}
-window.addEventListener('popstate',()=>go(routeFromLocation(),false));
+document.getElementById('hero').style.display=(id==='p1')?'':'none';document.body.classList.toggle('capture',id==='p1');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
 document.getElementById('optin').addEventListener('submit',async e=>{e.preventDefault();
 const n=document.getElementById('fname').value.trim(),m=document.getElementById('email').value.trim(),box=document.getElementById('form-msg'),btn=document.getElementById('optinBtn');
@@ -409,23 +394,15 @@ show("You're in \u2014 check your inbox for your Career Entry Guide. Continuing\
 setTimeout(()=>go('p2'),900);
 }catch(err){show('Sorry, something went wrong sending your guide. Please try again.'+(err&&err.message?' ('+err.message+')':''));btn.disabled=false;btn.textContent=btnText;}
 });
-(()=>{const params=new URLSearchParams(location.search);
-const legacy=params.get('page'),guide=params.get('guide')==='1';
-const id=routeFromLocation();
-// Preserve old shared links by rewriting them in-place to the clean
-// professional URL, keeping any utm_* tracking.
-if(legacy||guide){const utm=new URLSearchParams();params.forEach((v,k)=>{if(k.indexOf('utm_')===0)utm.set(k,v);});
-const target=guide?'/career-roadmap/':ROUTES[id];
-history.replaceState({page:id},'',target+(utm.toString()?'?'+utm.toString():''));}
-if(location.pathname!=='/'||legacy)go(id,false);})();
+const q=new URLSearchParams(location.search).get('page');if(q&&document.getElementById(q))go(q);
 </script><script>
-const ASSETS={"logo": ["/assets/logo-0.b64", "/assets/logo-1.b64"], "poster": ["/assets/poster-0.b64"], "video": ["/assets/video-0.b64", "/assets/video-1.b64", "/assets/video-2.b64", "/assets/video-3.b64", "/assets/video-4.b64", "/assets/video-5.b64", "/assets/video-6.b64", "/assets/video-7.b64", "/assets/video-8.b64", "/assets/video-9.b64", "/assets/video-10.b64", "/assets/video-11.b64"], "guide": ["/assets/guide-0.b64", "/assets/guide-1.b64"], "bookposter": ["/assets/bookposter-0.b64"], "bookvideo": ["/assets/bookvideo-0.b64", "/assets/bookvideo-1.b64", "/assets/bookvideo-2.b64", "/assets/bookvideo-3.b64", "/assets/bookvideo-4.b64"]};
+const ASSETS={"logo": ["assets/logo-0.b64", "assets/logo-1.b64"], "poster": ["assets/poster-0.b64"], "video": ["assets/video-0.b64", "assets/video-1.b64", "assets/video-2.b64", "assets/video-3.b64", "assets/video-4.b64", "assets/video-5.b64", "assets/video-6.b64", "assets/video-7.b64", "assets/video-8.b64", "assets/video-9.b64", "assets/video-10.b64", "assets/video-11.b64"], "guide": ["assets/guide-0.b64", "assets/guide-1.b64"], "bookposter": ["assets/bookposter-0.b64"], "bookvideo": ["/assets/bookvideo-0.b64", "/assets/bookvideo-1.b64", "/assets/bookvideo-2.b64", "/assets/bookvideo-3.b64", "/assets/bookvideo-4.b64", "/assets/bookvideo-5.b64", "/assets/bookvideo-6.b64", "/assets/bookvideo-7.b64", "/assets/bookvideo-8.b64", "/assets/bookvideo-9.b64", "/assets/bookvideo-10.b64", "/assets/bookvideo-11.b64", "/assets/bookvideo-12.b64", "/assets/bookvideo-13.b64", "/assets/bookvideo-14.b64", "/assets/bookvideo-15.b64", "/assets/bookvideo-16.b64", "/assets/bookvideo-17.b64", "/assets/bookvideo-18.b64"]};
 async function loadAsset(name,type){const parts=await Promise.all(ASSETS[name].map(async u=>{for(let a=0;a<3;a++){try{const r=await fetch(u);if(r.ok)return await r.text();}catch(e){}await new Promise(r=>setTimeout(r,600*(a+1)));}throw new Error('load '+u);}));const bin=atob(parts.join('').replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type}));}
 const v=document.getElementById('daveVideo');
 loadAsset('poster','image/jpeg').then(s=>{v.poster=s;}).catch(()=>{});
 loadAsset('video','video/mp4').then(s=>{v.src=s;v.load();}).catch(()=>{});
 loadAsset('logo','image/png').then(s=>{document.getElementById('logoImg').src=s;document.getElementById('heroLogoImg').src=s;}).catch(()=>{});
-loadAsset('guide','application/pdf').then(s=>{const g=document.getElementById('guideLink');g.href=s;if(location.pathname.replace(/\/+$/,'')==='/career-roadmap'||new URLSearchParams(location.search).get('guide')==='1')g.click();}).catch(()=>{});
+loadAsset('guide','application/pdf').then(s=>{const g=document.getElementById('guideLink');g.href=s;if(new URLSearchParams(location.search).get('guide')==='1')g.click();}).catch(()=>{});
 const bv=document.getElementById('bookVideo');
 loadAsset('bookposter','image/jpeg').then(s=>{bv.poster=s;}).catch(()=>{});
 loadAsset('bookvideo','video/mp4').then(s=>{bv.src=s;bv.load();}).catch(()=>{});
