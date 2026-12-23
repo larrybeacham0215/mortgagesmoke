@@ -152,6 +152,20 @@
       + "Please just don't post the raw files or links publicly. The copies your buyers "
       + "receive are installed in your own system during setup, with your own partner link inside.</p></div>";
 
+    /* Enrollment bonuses: keep-even-if-refund, signed links from access fn */
+    if (DATA.bonuses && DATA.bonuses.length) {
+      h += '<section class="lib-section" id="lib-bonuses" style="border:3px solid #f5a300;border-radius:14px;padding:6px 16px 16px;margin-top:18px;background:#fff8e6">'
+        + '<h2>🎁 Your enrollment bonuses — yours to keep ($177 value)</h2>'
+        + '<p class="lib-sub">These five bonuses are yours to keep for personal use — even if you later receive a refund of your enrollment under the 90-day guarantee. Training access, resell rights, and certification end if a refund is issued; the bonuses you downloaded stay yours. Please do not resell, share, or post the files publicly. Download them now and save your copies.</p>';
+      DATA.bonuses.forEach(function (b) {
+        h += '<div class="lib-row"><h4>' + esc(b.title) + (b.value ? ' <span style="color:#b97a00">($' + esc(b.value) + ' value)</span>' : '') + '</h4>'
+          + (b.meta ? '<p class="lib-meta">' + esc(b.meta) + '</p>' : '')
+          + (b.download ? '<a class="lib-btn" href="' + safeUrl(b.download) + '">Download</a>' : '<span class="lib-meta">Tap "Refresh my links" below if this download is missing.</span>')
+          + '</div>';
+      });
+      h += '</section>';
+    }
+
     /* One-place download list: the 3 packages to hand Muse in Lesson 3.9 */
     h += '<section class="lib-section" id="lib-muse-files" style="border:3px solid #2456a6;border-radius:14px;padding:6px 16px 16px;margin-top:18px;background:#f5f9ff">'
       + '<h2>🧰 Download these 3 packages to give Muse (Lesson 3.9)</h2>'
