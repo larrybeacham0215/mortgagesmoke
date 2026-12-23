@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Order Confirmed — One Optional Add-On | MortgageSmoke</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;text-align:center;padding:14px 16px}.top b{color:#fff;letter-spacing:.14em;text-transform:uppercase;font-size:14px}.top span{color:#f5a300}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 44px}
+.card{background:#fff;border-radius:18px;padding:34px 36px 30px;box-shadow:0 18px 44px rgba(0,0,0,.38)}
+h1{font-size:clamp(28px,3.6vw,38px);line-height:1.14;letter-spacing:-.015em;font-weight:800;margin:0 0 14px;color:#12233a}
+h2{font-size:22px;letter-spacing:-.01em;color:#12233a;margin:26px 0 10px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#b97a00;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+.eyebrow:before{content:"";width:26px;height:2px;background:#f5a300;border-radius:2px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 0}
+input[type=text],input[type=email]{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #ccd6e2;border-radius:9px;font:inherit;background:#fff;color:#1a2533;outline:none}
+input[type=text]:focus,input[type=email]:focus{border-color:#f5a300;box-shadow:0 0 0 3px rgba(245,163,0,.25)}
+.btn{display:inline-block;background:#f5a300;color:#1a1200;font-weight:900;padding:16px 26px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font:inherit;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.btn:hover{background:#ffc44d}.btn:disabled{opacity:.65;cursor:wait}
+.btn.secondary{background:#fff;color:#12233a;border:2px solid #12233a}
+.small{font-size:.9rem;color:#5a6b7f}
+.status{display:none;margin-top:14px;padding:12px;border-radius:8px;font-weight:700}
+.status[data-kind=error]{background:#fdecec;color:#8a1f1f}
+.status[data-kind=info]{background:#eef2f9;color:#12233a}
+.status[data-kind=success]{background:#e7f4e4;color:#1e5c1e}
+footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 18px 36px}
+footer p{margin:4px 0}footer a{color:#ffc44d;text-decoration:none}footer a:hover{text-decoration:underline}
+audio,video{width:100%;margin:6px 0 14px}video{aspect-ratio:16/9;background:#12233d;border-radius:10px}
+.ebook-cover{display:block;width:min(260px,72vw);height:auto;margin:16px 0;border-radius:6px;box-shadow:0 10px 30px rgba(18,35,61,.25)}
+.locked{border:2px dashed #f0cf8a;background:#fff7e6;border-radius:12px;padding:22px;margin:22px 0}.locked h2{margin-top:0}.price{font-size:1.35rem;font-weight:800;color:#b97a00}
+.bookmark{background:#eef2f9;border:2px solid #12233a;border-radius:12px;padding:18px 20px;margin:20px 0}.bookmark strong{color:#12233a}.bookmark p{margin:6px 0}
+@media(max-width:560px){.card{padding:24px 20px}}
+</style></head>
+<body><div class="top"><b>Mortgage<span>Smoke</span></b></div>
+<div class="wrap"><div class="card">
+<p class="eyebrow">Order confirmed</p>
+<h1>Your book order is confirmed</h1>
+<p>Your copy of <em>The FLIP Method - eBook</em> is being delivered to your email with your private download page. Before you go, one optional add-on:</p>
+<img class="ebook-cover" src="/book-checkout/flip-method-cover.svg" alt="The FLIP Method book cover" width="640" height="874">
+<h2>The FLIP Method - Companion Course — $37.00</h2>
+<p>Go deeper with the lessons and worksheets that walk alongside the book, delivered on the same private access page.</p>
+<p class="small">If you add the course, <strong>$37.00 will be charged to the same card you just used</strong> — no need to re-enter it. This is optional, one-time, and educational only; no payoff or savings result is guaranteed.</p>
+<p><button class="btn" id="accept" style="width:100%">Yes — Add The FLIP Method - Companion Course for $37.00</button></p>
+<p><button class="btn secondary" id="decline" style="width:100%">No thanks — take me to my book</button></p>
+<div class="status" id="status" role="status"></div>
+<p class="small">Questions? Email <a href="mailto:hello@mortgagesmoke.com">hello@mortgagesmoke.com</a> or call <a href="tel:+17272708673">(727) 270-8673</a>.</p>
+<script src="/assets/app/config.js"></script>
+<script>
+(function(){
+var cfg=window.MFM_CONFIG||{};
+var sid=new URLSearchParams(window.location.search).get('session_id')||'';
+var status=document.getElementById('status'),accept=document.getElementById('accept'),decline=document.getElementById('decline');
+function setStatus(m,k){status.textContent=m;status.setAttribute('data-kind',k);status.style.display='block';}
+function thanks(){window.location.href='/book-access/?session_id='+encodeURIComponent(sid);}
+decline.addEventListener('click',thanks);
+accept.addEventListener('click',function(){
+if(!sid)return setStatus('We could not find your order session. Please use the download link in your email, or contact hello@mortgagesmoke.com.','error');
+accept.disabled=true;decline.disabled=true;accept.textContent='Adding your course…';setStatus('Adding your course…','info');
+fetch(cfg.SUPABASE_URL+'/functions/v1/upsell',{method:'POST',headers:{'Content-Type':'application/json',apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY},body:JSON.stringify({session_id:sid})})
+.then(function(r){return r.json().catch(function(){return{};}).then(function(d){
+if(d.url){window.location.href=d.url;return;}
+if(d.redirect){window.location.href=d.redirect;return;}
+throw new Error(d.error||'The course could not be added.');});})
+.catch(function(err){accept.disabled=false;decline.disabled=false;accept.textContent='Yes — Add The FLIP Method - Companion Course for $37.00';setStatus((err.message||'Something went wrong.')+' Your book order is unaffected — you can continue to your download below.','error');});
+});
+})();
+</script>
+</div></div>
+<footer>
+<p><a href="/">Home</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+<p><strong>MortgageSmoke</strong> · Beacham Holdings LLC<br>15985 Preserve Marketplace Blvd, Odessa, FL 33556<br><a href="mailto:hello@mortgagesmoke.com">hello@mortgagesmoke.com</a> · <a href="tel:+17272708673">(727) 270-8673</a></p>
+<p>Education only — not a lender, mortgage broker, bank, debt-relief company, or credit-repair service. No payoff, savings, or income result is guaranteed.</p>
+</footer>
+</body></html>

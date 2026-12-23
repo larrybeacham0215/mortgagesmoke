@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Your Downloads | MortgageSmoke</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.6;-webkit-font-smoothing:antialiased}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;text-align:center;padding:14px 16px}.top b{color:#fff;letter-spacing:.14em;text-transform:uppercase;font-size:14px}.top span{color:#f5a300}
+.wrap{max-width:760px;margin:0 auto;padding:26px 16px 44px}
+.card{background:#fff;border-radius:18px;padding:34px 36px 30px;box-shadow:0 18px 44px rgba(0,0,0,.38)}
+h1{font-size:clamp(28px,3.6vw,38px);line-height:1.14;letter-spacing:-.015em;font-weight:800;margin:0 0 14px;color:#12233a}
+h2{font-size:22px;letter-spacing:-.01em;color:#12233a;margin:26px 0 10px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#b97a00;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+.eyebrow:before{content:"";width:26px;height:2px;background:#f5a300;border-radius:2px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 0}
+input[type=text],input[type=email]{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #ccd6e2;border-radius:9px;font:inherit;background:#fff;color:#1a2533;outline:none}
+input[type=text]:focus,input[type=email]:focus{border-color:#f5a300;box-shadow:0 0 0 3px rgba(245,163,0,.25)}
+.btn{display:inline-block;background:#f5a300;color:#1a1200;font-weight:900;padding:16px 26px;border-radius:10px;text-decoration:none;border:0;cursor:pointer;font:inherit;text-transform:uppercase;letter-spacing:.04em;text-align:center}
+.btn:hover{background:#ffc44d}.btn:disabled{opacity:.65;cursor:wait}
+.btn.secondary{background:#fff;color:#12233a;border:2px solid #12233a}
+.small{font-size:.9rem;color:#5a6b7f}
+.status{display:none;margin-top:14px;padding:12px;border-radius:8px;font-weight:700}
+.status[data-kind=error]{background:#fdecec;color:#8a1f1f}
+.status[data-kind=info]{background:#eef2f9;color:#12233a}
+.status[data-kind=success]{background:#e7f4e4;color:#1e5c1e}
+footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 18px 36px}
+footer p{margin:4px 0}footer a{color:#ffc44d;text-decoration:none}footer a:hover{text-decoration:underline}
+audio,video{width:100%;margin:6px 0 14px}video{aspect-ratio:16/9;background:#12233d;border-radius:10px}
+.ebook-cover{display:block;width:min(260px,72vw);height:auto;margin:16px 0;border-radius:6px;box-shadow:0 10px 30px rgba(18,35,61,.25)}
+.locked{border:2px dashed #f0cf8a;background:#fff7e6;border-radius:12px;padding:22px;margin:22px 0}.locked h2{margin-top:0}.price{font-size:1.35rem;font-weight:800;color:#b97a00}
+.bookmark{background:#eef2f9;border:2px solid #12233a;border-radius:12px;padding:18px 20px;margin:20px 0}.bookmark strong{color:#12233a}.bookmark p{margin:6px 0}
+@media(max-width:560px){.card{padding:24px 20px}}
+</style></head>
+<body><div class="top"><b>Mortgage<span>Smoke</span></b></div>
+<div class="wrap"><div class="card">
+<p class="eyebrow">Your private access page</p>
+<h1 id="heading">Your downloads</h1>
+<div class="bookmark" role="note">
+<p><strong>⭐ Bookmark this page now</strong> so you can come back to your purchases anytime.</p>
+<p><strong>On a computer:</strong> press <strong>Ctrl + D</strong> (Windows) or <strong>Command + D</strong> (Mac).</p>
+<p><strong>On a phone:</strong> tap <strong>Share</strong> or the browser menu, then choose <strong>Add Bookmark</strong> or <strong>Add to Home Screen</strong>.</p>
+<p class="small">This private link is your key — keep it for yourself and don't share it.</p>
+</div>
+<p id="intro">Loading your private access page…</p>
+<div id="content"></div>
+<div class="status" id="status" role="status"></div>
+<p class="small">Keep this link private — it is your key to your purchases. Trouble opening a file? Email <a href="mailto:hello@mortgagesmoke.com">hello@mortgagesmoke.com</a> or call <a href="tel:+17272708673">(727) 270-8673</a>.</p>
+<script src="/assets/app/config.js"></script>
+<script>
+(function(){
+var cfg=window.MFM_CONFIG||{};
+var q=new URLSearchParams(window.location.search);
+var t=q.get('t')||'',sid=q.get('session_id')||'',unlocked=q.get('unlocked')||'';
+var content=document.getElementById('content'),intro=document.getElementById('intro'),status=document.getElementById('status'),heading=document.getElementById('heading');
+function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function fail(m){intro.textContent='';status.textContent=m;status.setAttribute('data-kind','error');status.style.display='block';}
+if(!t&&!sid){fail('This link is missing its access key. Please open the private link from your order email.');return;}
+var url=cfg.SUPABASE_URL+'/functions/v1/access?'+(t?'t='+encodeURIComponent(t):'session_id='+encodeURIComponent(sid));
+var tries=0;
+function load(){
+tries++;
+fetch(url,{headers:{apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY}})
+.then(function(r){return r.json().catch(function(){return{};}).then(function(d){
+if(d.pending&&tries<10){intro.textContent='Finishing your order…';setTimeout(load,3000);return;}
+if(!d.ok){fail(d.error||'This link is not valid. Please use the link from your order email.');return;}
+heading.textContent=d.first_name?('Welcome, '+d.first_name):'Your downloads';
+intro.textContent='Everything you have purchased is below. Anything locked can be added right here.'; if(unlocked&&(d.items||[]).indexOf(unlocked)<0&&tries<10){intro.textContent='Payment received — unlocking your purchase…';setTimeout(load,3000);}
+var h='';
+if(d.ebook){h+='<h2 id="ebook">'+esc(d.ebook.title)+'</h2><img class="ebook-cover" src="/book-checkout/flip-method-cover.svg" alt="The FLIP Method book cover" width="640" height="874"><p><a class="btn" href="'+esc(d.ebook.download)+'">Download the PDF</a></p><p class="small">On a phone: open the PDF, tap Share, then Save to Files (iPhone) or Download (Android).</p>';}
+if(d.audiobook){h+='<h2 id="audiobook">The FLIP Method - Audiobook</h2>';
+if(d.audiobook.full&&d.audiobook.full.download)h+='<p><a class="btn secondary" href="'+esc(d.audiobook.full.download)+'">Download full audiobook</a></p>';
+(d.audiobook.chapters||[]).forEach(function(c){h+='<p><strong>Chapter '+esc(c.n)+': '+esc(c.title)+'</strong></p>'+(c.play?'<audio controls preload="none" src="'+esc(c.play)+'"></audio>':'')+(c.download?'<p class="small"><a href="'+esc(c.download)+'">Download chapter</a></p>':'');});}
+if(d.course){h+='<h2 id="course">The FLIP Method - Companion Course</h2>';
+(d.course.lessons||[]).forEach(function(l){h+='<p><strong>Lesson '+esc(l.n)+': '+esc(l.title)+'</strong>'+(l.goes_with?' <span class="small">('+esc(l.goes_with)+')</span>':'')+'</p>'+(l.play?'<video controls playsinline preload="metadata" src="'+esc(l.play)+'"></video>':'')+(l.sheet?'<p class="small"><a href="'+esc(l.sheet)+'">Download worksheet</a></p>':'');});}
+(d.locked||[]).forEach(function(l){
+ var isAudio=l.item==='audiobook';
+ h+='<section class="locked" id="'+esc(l.item)+'"><h2>🔒 '+(isAudio?'The FLIP Method - Audiobook':'The FLIP Method - Companion Course')+'</h2>'
+ +(isAudio?'<p>Listen chapter by chapter in your browser, or download the full audiobook to your device.</p>':'<p>Watch the companion-course lessons and download the worksheets, right on this page.</p>')
+ +'<p class="price">$'+(l.price_cents/100).toFixed(2)+' one-time</p>'
+ +'<p><button type="button" class="btn unlock-btn" data-item="'+esc(l.item)+'">Unlock '+(isAudio?'The FLIP Method - Audiobook':'The FLIP Method - Companion Course')+' — $'+(l.price_cents/100).toFixed(0)+'</button></p>'
+ +'<p class="small">Secure checkout by Stripe. After payment you return to this page and it is unlocked.</p></section>';
+});
+if(!h)h='<p>No items found on this account yet. If you just ordered, wait a minute and refresh, or check your order email.</p>';
+content.innerHTML=h;
+content.querySelectorAll('.unlock-btn').forEach(function(b){b.addEventListener('click',function(){
+ b.disabled=true;b.textContent='Opening secure checkout…';
+ fetch(cfg.SUPABASE_URL+'/functions/v1/access',{method:'POST',headers:{apikey:cfg.SUPABASE_ANON_KEY,Authorization:'Bearer '+cfg.SUPABASE_ANON_KEY,'Content-Type':'application/json'},body:JSON.stringify({t:d.token||t,item:b.getAttribute('data-item')})})
+ .then(function(r){return r.json();}).then(function(x){
+   if(x.url){window.location.href=x.url;return;}
+   if(x.redirect){window.location.href=x.redirect;return;}
+   b.disabled=false;b.textContent='Try again';fail(x.error||'Checkout could not start. Please try again.');
+ }).catch(function(){b.disabled=false;b.textContent='Try again';fail('Checkout could not start. Please try again.');});
+});});
+if(window.location.hash){var el=document.querySelector(window.location.hash);if(el)el.scrollIntoView();}
+});})
+.catch(function(){if(tries<10){setTimeout(load,3000);}else{fail('We could not load your downloads. Please refresh, or contact hello@mortgagesmoke.com.');}});
+}
+load();
+})();
+</script>
+</div></div>
+<footer>
+<p><a href="/">Home</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+<p><strong>MortgageSmoke</strong> · Beacham Holdings LLC<br>15985 Preserve Marketplace Blvd, Odessa, FL 33556<br><a href="mailto:hello@mortgagesmoke.com">hello@mortgagesmoke.com</a> · <a href="tel:+17272708673">(727) 270-8673</a></p>
+<p>Education only — not a lender, mortgage broker, bank, debt-relief company, or credit-repair service. No payoff, savings, or income result is guaranteed.</p>
+</footer>
+</body></html>
