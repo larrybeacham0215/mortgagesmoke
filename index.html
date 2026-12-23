@@ -70,7 +70,7 @@ img{max-width:100%;display:block}h1,h2,h3,.cond{font-family:Oswald,"Arial Narrow
 .topbar{position:sticky;top:0;z-index:50;background:var(--navy);border-bottom:3px solid var(--gold);padding:8px 16px}
 .topbar-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .topbar img{height:52px;width:auto}
-.topbar .tag{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:#aebfd6;text-align:right}
+.topbar .tag{font-size:13px;letter-spacing:.02em;color:#d7e2f0;text-align:right;font-weight:600}.logo-oneliner{color:#f5c04e;font-size:16px;font-weight:700;letter-spacing:.02em;margin:-12px auto 22px;text-align:center}
 .hero{background:radial-gradient(1100px 620px at 78% 18%,#1d3d63 0%,var(--navy) 68%);color:#eef3fa;padding:64px 0 0;border-bottom:3px solid var(--gold)}
 .hero-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center;max-width:1280px;margin:0 auto;padding:0 28px}
 .hero-copy{text-align:center;padding-bottom:8px}
@@ -136,7 +136,7 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
 footer{background:var(--navy);color:#8fa3bc;text-align:center;font-size:12.5px;line-height:1.7;padding:34px 22px 44px;margin-top:44px;border-top:3px solid var(--gold)}
 footer .fbrand{font-family:Oswald,sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
 footer .fbrand span{color:var(--gold)}
-@media(max-width:860px){#guide{scroll-margin-top:92px}.hero-logo{display:none}.homeowner-intro{font-size:16.5px;margin-bottom:26px}.hero-grid{grid-template-columns:1fr;gap:18px;padding:0 16px}.hero{padding-top:24px}.hero-copy{padding-bottom:0}.hero h1{font-size:40px;line-height:1.08}.hero-copy p{display:none}.hero-cta{display:none}.eyebrow{font-size:12px;margin-bottom:10px}.videoframe{border-radius:16px;margin-bottom:6px}.statbar{margin-top:14px}.statbar .cell{padding:14px}.videoframe .vhead{font-size:15px;padding:11px 14px}video{aspect-ratio:16/9}.vbtn{font-size:16px;padding:14px 18px;margin:12px 14px 14px}.vcap{padding:8px 14px 13px;font-size:12.5px}.statbar-in{grid-template-columns:1fr}.statbar .cell{border-left:0;border-top:1px solid #27405f}.statbar .cell:first-child{border-top:0}.grid{grid-template-columns:1fr}.topbar .tag{display:none}.topbar-in{justify-content:center}.panel-body,.card{padding-left:22px;padding-right:22px}main{padding-top:44px}}
+@media(max-width:860px){#guide{scroll-margin-top:148px}.topbar{padding:6px 16px 10px}.topbar-in{flex-direction:column;gap:0}.topbar img{height:88px}.topbar .tag{display:block!important;text-align:center;font-size:13px;line-height:1.35;margin-top:-6px}.hero-logo,.logo-oneliner{display:none}.homeowner-intro{font-size:16.5px;margin-bottom:26px}.hero-grid{grid-template-columns:1fr;gap:14px;padding:0 16px}.hero{padding-top:16px}.hero-copy{padding-bottom:0}.hero h1{font-size:40px;line-height:1.08}.hero-copy p{display:none}.hero-cta{display:none}.eyebrow{font-size:12px;margin-bottom:10px}.videoframe{border-radius:16px;margin-bottom:6px}.statbar{margin-top:14px}.statbar .cell{padding:14px}.videoframe .vhead{font-size:15px;padding:11px 14px}video{aspect-ratio:16/9}.vbtn{font-size:16px;padding:14px 18px;margin:12px 14px 14px}.vcap{padding:8px 14px 13px;font-size:12.5px}.statbar-in{grid-template-columns:1fr}.statbar .cell{border-left:0;border-top:1px solid #27405f}.statbar .cell:first-child{border-top:0}.grid{grid-template-columns:1fr}.topbar-in{justify-content:center}.panel-body,.card{padding-left:22px;padding-right:22px}main{padding-top:44px}}
 
 /* join-quality components */
 h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
@@ -216,13 +216,14 @@ main:has(>#p2.on){padding-top:0;max-width:none;padding-left:0;padding-right:0}
 </head><body class="capture">
 <header class="topbar"><div class="topbar-in">
 <img id="logoImg" alt="MortgageSmoke.com">
-<div class="tag">Helping homeowners<br>burn the mortgage sooner</div>
+<div class="tag">Helping homeowners burn the mortgage sooner.</div>
 </div></header>
 
 <section class="hero" id="hero">
   <div class="hero-grid">
     <div class="hero-copy">
       <img class="hero-logo" id="heroLogoImg" alt="MortgageSmoke.com">
+      <div class="logo-oneliner">Helping homeowners burn the mortgage sooner.</div>
       <h1>Explore a New Career in <span class="gold">Real Estate Finance</span></h1>
       <a class="hero-cta" href="#guide">Download the Career Roadmap ↓</a>
     </div>
