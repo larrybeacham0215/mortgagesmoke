@@ -396,8 +396,15 @@ setTimeout(()=>go('p2'),900);
 const q=new URLSearchParams(location.search).get('page');if(q&&document.getElementById(q))go(q);
 </script><script>
 const ASSETS={"logo": ["assets/logo-0.b64", "assets/logo-1.b64"], "poster": ["assets/poster-0.b64"], "video": ["assets/video-0.b64", "assets/video-1.b64", "assets/video-2.b64", "assets/video-3.b64", "assets/video-4.b64", "assets/video-5.b64", "assets/video-6.b64", "assets/video-7.b64", "assets/video-8.b64", "assets/video-9.b64", "assets/video-10.b64", "assets/video-11.b64"], "guide": ["assets/guide-0.b64", "assets/guide-1.b64"], "bookposter": ["assets/bookposter-0.b64"], "bookvideo": ["assets/bookvideo-0.b64", "assets/bookvideo-1.b64", "assets/bookvideo-2.b64", "assets/bookvideo-3.b64", "assets/bookvideo-4.b64", "assets/bookvideo-5.b64", "assets/bookvideo-6.b64", "assets/bookvideo-7.b64", "assets/bookvideo-8.b64", "assets/bookvideo-9.b64", "assets/bookvideo-10.b64"]};
-async function loadAsset(name,type){let s='';for(const u of ASSETS[name]){s+=await (await fetch(u)).text();}const bin=atob(s);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type}));}
-(async()=>{const logoSrc=await loadAsset('logo','image/png');document.getElementById('logoImg').src=logoSrc;document.getElementById('heroLogoImg').src=logoSrc;const v=document.getElementById('daveVideo');v.poster=await loadAsset('poster','image/jpeg');v.src=await loadAsset('video','video/mp4');document.getElementById('guideLink').href=await loadAsset('guide','application/pdf');if(new URLSearchParams(location.search).get('guide')==='1')document.getElementById('guideLink').click();const bv=document.getElementById('bookVideo');bv.poster=await loadAsset('bookposter','image/jpeg');bv.src=await loadAsset('bookvideo','video/mp4');})();
+async function loadAsset(name,type){const parts=await Promise.all(ASSETS[name].map(async u=>{for(let a=0;a<3;a++){try{const r=await fetch(u);if(r.ok)return await r.text();}catch(e){}await new Promise(r=>setTimeout(r,600*(a+1)));}throw new Error('load '+u);}));const bin=atob(parts.join('').replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type}));}
+const v=document.getElementById('daveVideo');
+loadAsset('poster','image/jpeg').then(s=>{v.poster=s;}).catch(()=>{});
+loadAsset('video','video/mp4').then(s=>{v.src=s;v.load();}).catch(()=>{});
+loadAsset('logo','image/png').then(s=>{document.getElementById('logoImg').src=s;document.getElementById('heroLogoImg').src=s;}).catch(()=>{});
+loadAsset('guide','application/pdf').then(s=>{const g=document.getElementById('guideLink');g.href=s;if(new URLSearchParams(location.search).get('guide')==='1')g.click();}).catch(()=>{});
+const bv=document.getElementById('bookVideo');
+loadAsset('bookposter','image/jpeg').then(s=>{bv.poster=s;}).catch(()=>{});
+loadAsset('bookvideo','video/mp4').then(s=>{bv.src=s;bv.load();}).catch(()=>{});
 </script><script>
 (()=>{const v=document.getElementById('bookVideo'),bar=document.getElementById('bookVideoProgress'),lab=document.getElementById('bookVideoLabel'),cc=document.getElementById('bookVideoCC');
 v.addEventListener('timeupdate',()=>{if(v.duration){const p=v.currentTime/v.duration;bar.style.width=(p*100)+'%';lab.textContent='The FLIP Method — '+Math.round(p*100)+'% watched';}});
