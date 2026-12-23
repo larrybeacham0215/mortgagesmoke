@@ -272,14 +272,14 @@ main:has(>#p2.on){padding-top:0;max-width:none;padding-left:0;padding-right:0}
         <div class="bookstage">
           <p class="eyebrow" style="color:var(--gold2)">You're in — check your inbox</p>
           <div class="readfirst">Watch this <span>first</span></div>
-          <p>Your <strong>Career Roadmap</strong> is on its way. Before it arrives, Debra will introduce you to <strong>the book your future clients will read</strong> — the front door of this entire career.</p>
+          <p>Your <strong>Career Roadmap</strong> is on its way. Before it arrives, Debra will show you <strong>why MortgageSmoke was born</strong> — and why the book is where this career begins.</p>
           <div class="hero-video">
             <video id="bookVideo" controls playsinline preload="metadata" aria-label="The FLIP Method book explainer video">
               <track kind="captions" label="English" srclang="en" src="assets/book-captions.vtt" default>
             </video>
             <div class="hero-video-meta">
               <div class="hero-video-track" aria-hidden="true"><span id="bookVideoProgress"></span></div>
-              <span id="bookVideoLabel">The FLIP Method — about 1 minute</span>
+              <span id="bookVideoLabel">Why MortgageSmoke — about 2 minutes</span>
               <button class="ccbtn" id="bookVideoCC" type="button" aria-pressed="true">CC: On</button>
             </div>
           </div>
@@ -395,7 +395,7 @@ setTimeout(()=>go('p2'),900);
 });
 const q=new URLSearchParams(location.search).get('page');if(q&&document.getElementById(q))go(q);
 </script><script>
-const ASSETS={"logo": ["assets/logo-0.b64", "assets/logo-1.b64"], "poster": ["assets/poster-0.b64"], "video": ["assets/video-0.b64", "assets/video-1.b64", "assets/video-2.b64", "assets/video-3.b64", "assets/video-4.b64", "assets/video-5.b64", "assets/video-6.b64", "assets/video-7.b64", "assets/video-8.b64", "assets/video-9.b64", "assets/video-10.b64", "assets/video-11.b64"], "guide": ["assets/guide-0.b64", "assets/guide-1.b64"], "bookposter": ["assets/bookposter-0.b64"], "bookvideo": ["assets/bookvideo-0.b64", "assets/bookvideo-1.b64", "assets/bookvideo-2.b64", "assets/bookvideo-3.b64", "assets/bookvideo-4.b64", "assets/bookvideo-5.b64", "assets/bookvideo-6.b64", "assets/bookvideo-7.b64", "assets/bookvideo-8.b64", "assets/bookvideo-9.b64", "assets/bookvideo-10.b64"]};
+const ASSETS={"logo": ["assets/logo-0.b64", "assets/logo-1.b64"], "poster": ["assets/poster-0.b64"], "video": ["assets/video-0.b64", "assets/video-1.b64", "assets/video-2.b64", "assets/video-3.b64", "assets/video-4.b64", "assets/video-5.b64", "assets/video-6.b64", "assets/video-7.b64", "assets/video-8.b64", "assets/video-9.b64", "assets/video-10.b64", "assets/video-11.b64"], "guide": ["assets/guide-0.b64", "assets/guide-1.b64"], "bookposter": ["assets/bookposter-0.b64"], "bookvideo": ["assets/bookvideo-0.b64", "assets/bookvideo-1.b64", "assets/bookvideo-2.b64", "assets/bookvideo-3.b64", "assets/bookvideo-4.b64"]};
 async function loadAsset(name,type){const parts=await Promise.all(ASSETS[name].map(async u=>{for(let a=0;a<3;a++){try{const r=await fetch(u);if(r.ok)return await r.text();}catch(e){}await new Promise(r=>setTimeout(r,600*(a+1)));}throw new Error('load '+u);}));const bin=atob(parts.join('').replace(/\s/g,''));const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type}));}
 const v=document.getElementById('daveVideo');
 loadAsset('poster','image/jpeg').then(s=>{v.poster=s;}).catch(()=>{});
