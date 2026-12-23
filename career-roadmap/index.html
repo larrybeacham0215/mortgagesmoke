@@ -214,6 +214,10 @@ main:has(>#p2.on){padding-top:0;max-width:none;padding-left:0;padding-right:0}
 @media(max-width:820px){#p2 section{padding:56px 0}#p2 .grid3{grid-template-columns:1fr}#p2 .statbar-in{grid-template-columns:1fr 1fr}#p2 .statbar .cell:nth-child(odd){border-left:0}#p2 .statbar .cell{border-top:1px solid #27405f}}
 @media(max-width:640px){#p2 .wrap,#p2 .narrow{padding:0 16px}#p2 section{padding:48px 0}#p2 h2{font-size:29px;line-height:1.12}#p2 .lede{font-size:16px;margin-top:16px}#p2 .welcome{padding:18px 0 40px}#p2 .bookstage{padding:26px 18px 24px}#p2 .bookstage .readfirst{font-size:32px}#p2 .bookstage p{font-size:15.5px;line-height:1.55;margin-top:16px}#p2 .hero-video{margin-top:20px}#p2 .hero-video-meta{font-size:12.5px;gap:8px 10px}#p2 .hero-video-track{flex-basis:110px}#p2 .bookcap{padding:18px 18px 22px}#p2 .statbar{padding:0 16px}#p2 .statbar .cell{padding:18px 10px}#p2 .statbar .big{font-size:19px}#p2 .grid3{margin-top:32px;gap:16px}#p2 .grid3 .card{padding:26px 20px}}
 </style>
+<script>document.documentElement.dataset.route={'/thank-you':'p2','/next-steps':'p3'}[location.pathname.replace(/\/+$/,'')]||'p1';</script>
+<style>html[data-route="p2"] #hero,html[data-route="p3"] #hero{display:none}
+html[data-route="p2"] #p1,html[data-route="p3"] #p1{display:none!important}
+html[data-route="p2"] #p2,html[data-route="p3"] #p3{display:block}</style>
 </head><body class="capture">
 <header class="topbar"><div class="topbar-in">
 <img id="logoImg" alt="MortgageSmoke.com">
