@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>MortgageSmoke — Private Preview Capture Funnel</title>
+<style>
+:root{--navy:#071B3A;--navy2:#0b2a52;--orange:#f57c14;--orange2:#e63e12;--ink:#16233a;--mut:#5a6a82;--bg:#f4f6fa;--line:#dde4ee}
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+.preview-bar{background:#fff3e0;border-bottom:2px solid var(--orange);color:#7a3b00;text-align:center;padding:9px 14px;font-size:13.5px;font-weight:600}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 20px 26px;text-align:center}
+.logo-card{display:inline-block;max-width:min(340px,86vw)}
+.logo-card img{width:100%;height:auto;display:block}
+.tag{margin:14px auto 0;max-width:720px;color:#cfe0f5;font-size:15.5px;line-height:1.5}
+.steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 12px 0}
+.steps button{border:1.5px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
+.steps button.on{background:linear-gradient(90deg,var(--orange),var(--orange2));border-color:transparent}
+main{max-width:880px;margin:0 auto;padding:26px 16px 60px}
+.page{display:none}.page.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 28px #071B3A12;margin-bottom:20px}
+h1{font-size:clamp(26px,4.6vw,40px);line-height:1.15;margin:0 0 12px;color:var(--navy)}
+h1 .flame{background:linear-gradient(90deg,var(--orange),var(--orange2));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{color:var(--navy);margin:0 0 10px;font-size:22px}
+p{line-height:1.6;color:#2c3c56}
+video{width:100%;border-radius:14px;background:var(--navy);display:block}
+.note{font-size:13px;color:var(--mut);line-height:1.55}
+.warn{background:#fff8ec;border:1px solid #f3cf9a;border-radius:12px;padding:12px 14px;font-size:13.5px;color:#6e4300;line-height:1.55}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card{padding:20px}}
+.feat{border:1px solid var(--line);border-radius:14px;padding:16px}
+.feat b{color:var(--navy)}
+label{font-weight:700;font-size:14px;color:var(--navy);display:block;margin:14px 0 6px}
+input{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:10px;font-size:16px}
+input:focus{outline:2px solid var(--orange);border-color:transparent}
+.cta{display:block;width:100%;text-align:center;border:0;cursor:pointer;background:linear-gradient(90deg,var(--orange),var(--orange2));color:#fff;font-weight:800;font-size:17px;padding:16px;border-radius:12px;margin-top:18px;text-decoration:none}
+.cta.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.price{font-size:44px;font-weight:900;color:var(--navy)} .price small{font-size:15px;color:var(--mut);font-weight:600}
+ul{line-height:1.75;color:#2c3c56;padding-left:20px}
+.badge{display:inline-block;background:#ffe9d6;color:#9a4a00;font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;border-radius:999px;padding:5px 12px;margin-bottom:10px}
+footer{text-align:center;color:var(--mut);font-size:12.5px;line-height:1.6;padding:0 18px 44px;max-width:820px;margin:0 auto}
+#form-msg{display:none;margin-top:14px}
+details{margin-top:14px}summary{cursor:pointer;font-weight:700;color:var(--navy)}
+pre{white-space:pre-wrap;background:#0b1e3a;color:#d7e6fb;border-radius:12px;padding:16px;font-size:12.5px;line-height:1.6;overflow:auto}
+</style></head><body>
+<div class="preview-bar">PRIVATE PREVIEW — MortgageSmoke rebrand concept. Nothing here is live, published, or collecting information.</div>
+<header>
+  <div class="logo-card"><img id="logoImg" alt="MortgageSmoke.com logo — a mortgage document in flames"></div>
+  <p class="tag">The agency that finds and trains <b style="color:#fff">Mortgage Payoff Specialists</b> — independent remote professionals who introduce homeowners to education, while our preferred partner's team handles every consultation.</p>
+  <nav class="steps" aria-label="Funnel steps">
+    <button class="on" data-go="p1">1 · Capture</button>
+    <button data-go="p2">2 · $4.99 Ebook</button>
+    <button data-go="p3">3 · Step One / Two / $100</button>
+  </nav>
+</header>
+<main>
+
+<!-- PAGE 1 : CAPTURE -->
+<section class="page on" id="p1">
+  <div class="card">
+    <span class="badge">A new career category</span>
+    <h1>Real estate has agents. Insurance has agents. <span class="flame">Mortgage payoff now has specialists.</span></h1>
+    <p>Watch Dave explain the independent remote role of a <b>Mortgage Payoff Specialist</b> — no state license required, no closing calls, no selling. You open the door to education; our preferred partner's specialists handle every consultation and enrollment conversation.</p>
+    <video id="daveVideo" controls preload="metadata" playsinline>
+      
+      <track kind="captions" src="assets/dave-captions.vtt" srclang="en" label="English" default>
+    </video>
+    <p class="note">Dave, your career guide · 3:36 · Captions on (CC button). Placeholder visual over Dave's recorded audio — final scene video not yet produced.</p>
+    <div class="warn"><b>Audio/script mismatch to decide:</b> this recording still says the two original lines (“free educational resources” and “Specialists handle every call…”). The prepared swaps — “educational resources” and “our preferred partner's specialists handle every call” — are in the script file only and are <b>not yet recorded</b>. Captions match the audio as recorded.</div>
+  </div>
+
+  <div class="card">
+    <h2>Get your free Career Entry Guide</h2>
+    <p>The roadmap Dave mentioned: what a Mortgage Payoff Specialist actually does day to day, how getting started works, what training covers, and the honest next step when you're ready. Sent to your email — no license, no experience in finance required to read it.</p>
+    <div class="grid">
+      <div class="feat"><b>📍 The role, plainly</b><p class="note">Education-first and faceless by design — position the book, never chase friends, family, or strangers.</p></div>
+      <div class="feat"><b>🧭 The roadmap</b><p class="note">From first read to trained specialist: the sequence, the tools, and who handles what.</p></div>
+      <div class="feat"><b>💼 Independent, remote</b><p class="note">Your hours, your practice, from phone or laptop — a business you build, not a job you clock into.</p></div>
+      <div class="feat"><b>🤝 Partner-backed</b><p class="note">Homeowners who want to talk speak with our preferred partner's staffed specialists — not you.</p></div>
+    </div>
+    <form id="optin" novalidate>
+      <label for="fname">First name</label>
+      <input id="fname" name="first_name" autocomplete="given-name" placeholder="Your first name">
+      <label for="email">Email address</label>
+      <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <button class="cta" type="submit">Send My Free Career Entry Guide →</button>
+      <div id="form-msg" class="warn"></div>
+      <p class="note" style="text-align:center;margin-top:12px">Preview only — this form collects and sends nothing. When wired: name + email → Brevo list “MortgageSmoke Career Leads” → guide delivery email → redirect to the $4.99 ebook page. Unsubscribe anytime; we never sell your information.</p>
+    </form>
+    <a id="guideLink" class="cta ghost" href="#" download="MPS-Career-Entry-Guide-MortgageSmoke.pdf">Download the Career Entry Guide (PDF) ↓</a>
+    <p class="note" style="text-align:center;margin-top:10px">Preview direct download of the rebranded 1-page guide. When wired, this same PDF is the email-delivery asset after opt-in.</p>
+  </div>
+  <p class="note" style="text-align:center">Earnings note: compensation is earned when a homeowner you introduce chooses to enroll. Results depend on effort and consistency, and this is an independent-contractor business opportunity, not employment.</p>
+</section>
+
+<!-- PAGE 2 : $4.99 EBOOK -->
+<section class="page" id="p2">
+  <div class="card">
+    <span class="badge">You're in — check your inbox</span>
+    <h1>Before the guide arrives: read the book <span class="flame">your future clients will read.</span></h1>
+    <p>Every Mortgage Payoff Specialist starts the same way — by understanding the education homeowners receive. <b>The FLIP Method</b> is the front door: the book that shows a family how their mortgage really works and introduces the payoff strategy, so the conversation starts before anyone picks up a phone.</p>
+    <div class="grid">
+      <div class="feat"><b>📖 What you'll learn</b><ul><li>How each payment splits between interest and principal — and why it matters</li><li>The emerging alternate-financing strategy, in plain language</li><li>How payoff can accelerate without extra payments or budget changes</li></ul></div>
+      <div class="feat"><b>🎯 Why specialists read it first</b><ul><li>You'll position exactly what you've read yourself</li><li>You'll hear the questions homeowners ask — and who answers them</li><li>It's the same front door your practice will be built on</li></ul></div>
+    </div>
+    <p style="text-align:center;margin:22px 0 0"><span class="price">$4.99</span> <small style="color:var(--mut)">one-time · instant ebook delivery</small></p>
+    <button class="cta" data-go="p3">Get The FLIP Method Ebook — $4.99 →</button>
+    <button class="cta ghost" data-go="p3">No thanks — continue to Step One</button>
+    <p class="note" style="text-align:center;margin-top:12px">Preview only — no checkout is connected and nothing can be purchased here. When wired: existing $4.99 book checkout (Stripe, Mortgage Free Movement account) with the usual optional add-ons, then on to Step One.</p>
+  </div>
+</section>
+
+<!-- PAGE 3 : BRIDGE -->
+<section class="page" id="p3">
+  <div class="card">
+    <span class="badge">Your next two steps</span>
+    <h1>See it clearly, <span class="flame">then decide.</span></h1>
+    <p>Two short videos walk you from curiosity to a confident yes or no. No pressure either way — a career decision deserves a clear picture.</p>
+    <div class="grid">
+      <div class="feat"><b>▶ Step One — The Opportunity</b><p class="note">Why this category is emerging now, who it fits, and what it is <i>not</i>: not a job, not cold calling, not selling. Builds the confidence to look closer.</p><button class="cta ghost" type="button" onclick="alert('Preview: Step One video would play here (existing Debra Step One v17).')">Watch Step One</button></div>
+      <div class="feat"><b>▶ Step Two — How It Works</b><p class="note">The full picture: training, launch kit, how homeowners are served by our preferred partner, weekly compensation under written terms, and the $100 start.</p><button class="cta ghost" type="button" onclick="alert('Preview: Step Two video would play here (existing Debra Step Two).')">Watch Step Two</button></div>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Remote MPS Certification Training + Launch Kit</h2>
+    <p style="margin:6px 0"><span class="price">$100</span> <small style="color:var(--mut)">one-time · no setup fee from us (third-party costs may apply)</small></p>
+    <ul>
+      <li>Professional training that takes you from new to launched, step by step</li>
+      <li>Launch kit: your own front-door setup, built for you to position the book</li>
+      <li>Real human support while you get started</li>
+      <li>Weekly compensation under written terms when homeowners you introduce enroll — conditional on results, never guaranteed</li>
+    </ul>
+    <div class="warn"><b>90-day guarantee, disclosed plainly:</b> complete the modules and checklist, actively apply the training for 90 days with documented activity, and if you earn no income you may request a full refund within 90 days of completing the course.</div>
+    <button class="cta" type="button" onclick="alert('Preview only: this would open the existing $100 two-step checkout. Nothing is live or purchasable here.')">Start My Training — $100 →</button>
+    <p class="note" style="text-align:center;margin-top:12px">Preview only — checkout not connected. When wired: existing join-site two-step checkout (details, then Stripe), then congratulations page + course access email.</p>
+    <details><summary>Wire spec (for build, not for prospects)</summary>
+<pre>PAGE 1 CAPTURE (this preview p1)
+- Dave video (final scene cut TBD; audio decision: re-record 2 swaps or keep as-is)
+- Form: first_name + email → Brevo list "MortgageSmoke Career Leads"
+  + Supabase lead row (source=capture, utm passthrough)
+- On submit: delivery email with Career Entry Guide PDF
+  (asset ready: assets/MPS-Career-Entry-Guide-MortgageSmoke.pdf,
+  rebranded 2026-12-23 from MPS-Career-Entry-Guide.pdf; direct
+  download link also on p1 for preview)
+  → redirect PAGE 2
+PAGE 2 EBOOK OFFER (p2)
+- $4.99 FLIP Method ebook → existing Stripe book checkout
+  (optional $12 audiobook add-on / $37 companion upsell per current funnel)
+- Decline link → PAGE 3. Purchase success → PAGE 3 with buyer tag in Brevo.
+PAGE 3 BRIDGE (p3)
+- Step One video (Debra v17) → Step Two video → $100 two-step checkout
+  (existing join.mortgagefreemovement.com flow) → congratulations + course login.
+- Guarantee + conditional-earnings copy as shown; partner named only in training.
+OPEN DECISIONS: domain/trademark, Dave swaps re-record,
+whether MortgageSmoke replaces or sits beside Mortgage Free
+Movement, Stripe descriptor/brand for the new name.</pre></details>
+  </div>
+</section>
+</main>
+<footer>MortgageSmoke is a private rebrand concept under review by Beacham Holdings LLC — not a live offer. Mortgage Payoff Specialists are independent contractors; this is education and training, not employment, a franchise, or a license. Earnings are conditional on effort, consistency, and homeowner enrollment. Our preferred partner's specialists handle all homeowner consultations and enrollments.</footer>
+<script>
+function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
+document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
+window.scrollTo({top:0,behavior:'smooth'});}
+document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
+document.getElementById('optin').addEventListener('submit',e=>{e.preventDefault();
+const n=document.getElementById('fname').value.trim(),m=document.getElementById('email').value.trim(),box=document.getElementById('form-msg');
+box.style.display='block';
+if(!n||!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){box.textContent='Preview check: please enter a first name and a valid email — nothing was submitted.';return;}
+box.textContent='Preview only: "'+n+'" <'+m+'> would now receive the Career Entry Guide by email. Nothing was collected or sent. Continuing to the ebook page…';
+setTimeout(()=>go('p2'),1600);});
+const q=new URLSearchParams(location.search).get('page');if(q&&document.getElementById(q))go(q);
+</script><script>
+const ASSETS={"logo": ["assets/logo-0.b64", "assets/logo-1.b64"], "poster": ["assets/poster-0.b64"], "video": ["assets/video-0.b64", "assets/video-1.b64", "assets/video-2.b64", "assets/video-3.b64", "assets/video-4.b64", "assets/video-5.b64", "assets/video-6.b64"], "guide": ["assets/guide-0.b64", "assets/guide-1.b64"]};
+async function loadAsset(name,type){let s='';for(const u of ASSETS[name]){s+=await (await fetch(u)).text();}const bin=atob(s);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type}));}
+(async()=>{document.getElementById('logoImg').src=await loadAsset('logo','image/png');const v=document.getElementById('daveVideo');v.poster=await loadAsset('poster','image/jpeg');v.src=await loadAsset('video','video/mp4');document.getElementById('guideLink').href=await loadAsset('guide','application/pdf');})();
+</script></body></html>
