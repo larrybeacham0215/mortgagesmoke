@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agency Order Queue | Mortgage Free Movement</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f4f7fb;color:#1a2533;line-height:1.5}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;padding:14px 20px}.top b{color:#fff;letter-spacing:.06em;text-transform:uppercase}.top span{color:#f5a300}
+.wrap{max-width:980px;margin:0 auto;padding:28px 18px 56px}.card{background:#fff;border:1px solid #dde5ef;border-radius:16px;padding:24px;margin-bottom:16px;box-shadow:0 8px 26px rgba(13,27,46,.07)}
+h1{margin:0 0 6px;font-size:30px}.sub{color:#43566e}.fine{font-size:13px;color:#5a6b7f}
+.pill{display:inline-block;border-radius:99px;padding:3px 12px;font-weight:800;font-size:12px;background:#fff3d6;color:#7a5200}
+.pill.done{background:#e7f4ec;color:#14532d}.pill.wait{background:#fdecec;color:#8a1f1f}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 13px;border:1px solid #ccd6e2;border-radius:8px;font:inherit}
+button{background:#f5a300;color:#1a1200;border:0;border-radius:9px;padding:12px 20px;font:inherit;font-weight:800;cursor:pointer}
+button.secondary{background:#eef3fa;color:#0d1b2e}
+table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px 0;vertical-align:top;border-bottom:1px solid #eef3fa}td:first-child{font-weight:700;width:210px;color:#33465e}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.row>div{flex:1;min-width:200px}
+.status{display:none;margin:16px 0;padding:13px 15px;border-radius:10px;background:#eef3fa}.status.err{background:#fdecec;color:#8a1f1f}.status.ok{background:#e7f4ec;color:#14532d}
+.hidden{display:none!important}details{margin-top:12px}summary{cursor:pointer;font-weight:800;color:#b97a00}
+</style></head>
+<body>
+<div class="top"><b>Mortgage Free <span>Movement</span></b></div>
+<div class="wrap">
+ <h1>Agency setup order queue</h1>
+ <p class="sub">Done For You orders, oldest first. Paid → intake → build → test → handover. Status changes email the customer automatically; marking <strong>delivered</strong> requires the live site URL and sends the “your site is ready” email (once — tick resend to send again). Completion promise: up to 2 business days after intake + invites + verified RYU link + Stripe activation. SOP: <em>docs/agency-setup-sop.md</em> in the repo.</p>
+ <p class="status" id="status" role="status"></p>
+ <form id="signin-form" class="card hidden">
+  <h2 style="margin-top:0">Sign in</h2>
+  <p class="sub">Larry's course account only.</p>
+  <label>Email</label><input id="si-email" type="email" autocomplete="email" required>
+  <label>Password</label><input id="si-pw" type="password" autocomplete="current-password" required>
+  <p><button type="submit">Sign in</button></p>
+  <p class="fine">Password not accepted or never saved? Enter Larry's course email above and tap <button type="button" id="forgot" style="background:none;color:#b97a00;padding:0;font-size:inherit;text-decoration:underline">Forgot password</button>. Save the new password from the Mortgage Free Movement email and you will return here.</p>
+ </form>
+ <div id="queue"></div>
+</div>
+<script src="//assets/app/config.js"></script>
+<script src="/assets/app/auth.js?v=2"></script>
+<script>
+(function(){
+ var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
+ var statusEl=document.getElementById('status');
+ var STATUSES=['paid_awaiting_intake','awaiting_accounts','intake_submitted','ready_to_build','in_progress','awaiting_customer','in_review','delivered','cancelled'];
+ function show(m,k){statusEl.style.display='block';statusEl.className='status '+(k||'');statusEl.textContent=m;}
+ function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function session(){return window.MFMAuth.session();}
+ var AUTH_HASH=window.MFMAuth.parseAuthHash();
+ async function agency(payload,retried){
+   var s=await window.MFMAuth.ensureSession(false);
+   if(!s)return {ok:false,status:401,data:{error:'Please sign in.'}};
+   var r=await fetch(SB+'/functions/v1/agency',{method:'POST',
+     headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},
+     body:JSON.stringify(payload)});
+   if(r.status===401&&!retried){await window.MFMAuth.ensureSession(true);return agency(payload,true);}
+   return {ok:r.ok,status:r.status,data:await r.json().catch(function(){return{};})};
+ }
+ async function load(){
+   if(AUTH_HASH.error)show('That sign-in link has expired or was already used. Sign in below or request a fresh password link.','err');
+   if(window.MFMAuth.passwordSetupRequired()){document.getElementById('signin-form').classList.remove('hidden');show('No sign-in password has been saved yet. Tap Forgot password, open the newest email, and save one.','err');return;}
+   var s=await window.MFMAuth.ensureSession(false);
+   if(!s||!s.access_token){document.getElementById('signin-form').classList.remove('hidden');return;}
+   var r=await agency({action:'admin_list'});
+   if(!r.data.ok){
+     if(r.status===401){window.MFMAuth.clearSession();document.getElementById('signin-form').classList.remove('hidden');}
+     show(r.data.error||'Could not load the queue.','err');return;
+   }
+   statusEl.style.display='none';
+   var orders=r.data.orders||[];
+   var open=orders.filter(function(o){return o.status!=='delivered'&&o.status!=='cancelled';}).length;
+   var html='<p class="sub"><strong>'+open+' open</strong> · '+orders.length+' total</p>';
+   if(!orders.length)html+='<div class="card">No agency orders yet. Paid orders land here automatically.</div>';
+   orders.forEach(function(o){
+     var cls=o.status==='delivered'?'done':(o.status==='paid_awaiting_intake'||o.status==='awaiting_customer')?'wait':'';
+     html+='<div class="card"><div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center">'
+       +'<strong style="font-size:19px">'+esc(o.order_number)+'</strong>'
+       +'<span class="pill '+cls+'">'+esc(o.status.replace(/_/g,' '))+'</span>'
+       +'<span class="fine">'+esc(o.email)+' · $'+((o.amount_cents||6700)/100).toFixed(2)
+       +' · paid '+esc((o.paid_at||o.created_at||'').slice(0,10))
+       +(o.intake_submitted_at?' · intake '+esc(o.intake_submitted_at.slice(0,10)):' · no intake yet')+'</span></div>';
+     if(o.intake){
+       html+='<details><summary>Intake details</summary><table>'
+         +Object.keys(o.intake).map(function(k){return '<tr><td>'+esc(k)+'</td><td>'+esc(o.intake[k])+'</td></tr>';}).join('')
+         +'</table></details>';
+     }
+     html+='<div class="row"><div><label>Status</label><select id="st-'+o.id+'">'
+       +STATUSES.map(function(s){return '<option'+(s===o.status?' selected':'')+'>'+s+'</option>';}).join('')
+       +'</select></div><div style="flex:2"><label>Live site URL (required to mark delivered)</label><input id="url-'+o.id+'" value="'+esc(o.delivered_site_url||'')+'" placeholder="https://theirsite.com"></div></div>'
+       +'<div class="row"><div style="flex:2"><label>Admin notes (internal)</label><input id="nt-'+o.id+'" value="'+esc(o.admin_notes||'')+'" placeholder="Invites sent, waiting on Stripe verification…"></div>'
+       +'<div style="flex:2"><label>Handover note (included in ready email, optional)</label><input id="hn-'+o.id+'" placeholder="e.g. Domain connected; remove our access anytime"></div></div>'
+       +'<div class="row"><div><label style="font-weight:600"><input type="checkbox" id="rs-'+o.id+'" style="width:auto"> Resend customer email</label>'
+       +(o.completion_email_sent_at?'<p class="fine">Ready email sent '+esc(o.completion_email_sent_at.slice(0,16).replace('T',' '))+' UTC</p>':'<p class="fine">Ready email not sent yet</p>')
+       +'</div><div style="flex:0"><button type="button" data-save="'+o.id+'">Save + notify</button></div></div></div>';
+   });
+   document.getElementById('queue').innerHTML=html;
+   document.querySelectorAll('[data-save]').forEach(function(b){
+     b.onclick=async function(){
+       var id=b.getAttribute('data-save');
+       var r2=await agency({action:'admin_update',id:id,
+         status:document.getElementById('st-'+id).value,
+         delivered_site_url:document.getElementById('url-'+id).value,
+         handover_notes:document.getElementById('hn-'+id).value,
+         resend_email:document.getElementById('rs-'+id).checked,
+         admin_notes:document.getElementById('nt-'+id).value});
+       if(r2.data.ok){show('Order updated.'+(r2.data.email&&r2.data.email.ok?' Customer email sent.':(r2.data.email&&r2.data.email.skipped?' No email sent ('+r2.data.email.skipped+').':' Customer email FAILED — check Brevo and resend.')),r2.data.email&&!r2.data.email.ok&&!r2.data.email.skipped?'err':'ok');load();}
+       else show(r2.data.error||'Update failed.','err');
+     };
+   });
+ }
+ document.getElementById('signin-form').addEventListener('submit',async function(e){
+   e.preventDefault();
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('si-email').value),pw=document.getElementById('si-pw').value;
+   var r=await window.MFMAuth.signIn(email,pw);
+   if(r.ok&&r.data.access_token){document.getElementById('signin-form').classList.add('hidden');load();}
+   else show('Sign-in failed. If no password was ever saved from a reset link, tap Forgot password below and save one.','err');
+ });
+ document.getElementById('forgot').onclick=async function(){
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('si-email').value);
+   if(!email)return show('Enter the course email above first, then tap Forgot password.','err');
+   var btn=document.getElementById('forgot');btn.disabled=true;show('Sending a fresh set/reset-password link…');
+   var redirect='/course/?next='+encodeURIComponent('/agency-setup/admin/');
+   var r=await window.MFMAuth.recover(email,redirect);btn.disabled=false;
+   if(r.ok)show('A fresh link is on its way from Mortgage Free Movement <hello@mortgagesmoke.com>. Open the newest email and save the password; you will return here.','ok');
+   else if(r.status===429)show('Too many reset emails were requested. Wait a few minutes and check spam/promotions.','err');
+   else show('That reset email could not be sent just now.','err');
+ };
+ load();
+})();
+</script>
+</body></html>

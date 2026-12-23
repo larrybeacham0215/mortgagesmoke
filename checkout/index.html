@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Enroll — Remote MPS Certification Training + Launch Kit | MortgageSmoke</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,Helvetica,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.55;-webkit-font-smoothing:antialiased}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;text-align:center;padding:14px 16px}.top b{color:#fff;letter-spacing:.14em;text-transform:uppercase;font-size:14px}.top span{color:#f5a300}
+.wrap{max-width:1020px;margin:0 auto;padding:26px 16px 44px}
+.order{display:grid;grid-template-columns:1.02fr .98fr;background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.38)}
+.summary{padding:34px 36px 30px;display:flex;flex-direction:column}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#b97a00;font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:11px;margin:0 0 14px}
+.eyebrow:before{content:"";width:26px;height:2px;background:#f5a300;border-radius:2px}
+h1{font-size:clamp(28px,3.6vw,38px);line-height:1.14;letter-spacing:-.015em;font-weight:800;margin:0 0 14px;color:#12233a}
+h1 .accent{display:block;color:#b97a00}
+.lede{margin:0;color:#40536a;font-size:16px;line-height:1.6}
+.price-row{display:flex;align-items:center;gap:16px;margin:22px 0 6px;padding:18px 0;border-top:1px solid #e2e9f2;border-bottom:1px solid #e2e9f2}
+.price{font-size:54px;line-height:1;font-weight:900;letter-spacing:-.02em;color:#b97a00}
+.price-note{display:flex;flex-direction:column;gap:2px;line-height:1.35}
+.price-note b{color:#12233a;font-size:16px}
+.price-note span{color:#5a6b7f;font-size:14px;font-weight:600}
+.mini{list-style:none;margin:18px 0 4px;padding:0}
+.mini li{position:relative;padding-left:28px;margin:10px 0;color:#2c3e55}
+.mini li:before{content:"✓";position:absolute;left:0;top:0;width:19px;height:19px;border-radius:50%;background:#fff7e6;color:#b97a00;font-weight:900;font-size:12px;display:flex;align-items:center;justify-content:center}
+.guarantee{display:flex;gap:12px;align-items:flex-start;background:#fff7e6;border:1px solid #f0cf8a;border-radius:12px;padding:15px 17px;margin-top:auto}
+.guarantee .shield{font-size:20px;line-height:1.3}
+.guarantee b{display:block;color:#12233a;margin-bottom:2px}
+.guarantee p{margin:0;color:#40536a;font-size:14px;line-height:1.55}
+.panel{background:#10263f;color:#fff;padding:30px 30px 26px;display:flex;flex-direction:column}
+.panel h2{margin:0 0 4px;font-size:23px;letter-spacing:-.01em}
+.panel .sub{color:#aebfd6;margin:0 0 18px;font-size:14px}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 6px}
+.step{border:1px solid #33506f;border-radius:10px;padding:11px 13px;color:#aebfd6;font-size:12.5px;line-height:1.45}
+.step b{display:flex;align-items:center;color:#fff;font-size:14px;margin-bottom:3px}
+.step.active{border-color:#f5a300;background:#17324f}
+.step .num{display:inline-flex;width:22px;height:22px;flex:0 0 22px;border-radius:50%;background:#f5a300;color:#1a1200;font-weight:900;align-items:center;justify-content:center;margin-right:8px;font-size:13px}
+.step:not(.active) .num{background:#33506f;color:#fff}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 0}
+input[type=text],input[type=email]{display:block;width:100%;margin-top:7px;padding:13px 14px;border:1px solid #ccd6e2;border-radius:9px;font:inherit;background:#fff;color:#1a2533;outline:none}
+input[type=text]:focus,input[type=email]:focus{border-color:#f5a300;box-shadow:0 0 0 3px rgba(245,163,0,.25)}
+.agree{display:flex;gap:10px;font-weight:400;font-size:13px;line-height:1.5;color:#dbe6f3;margin-top:18px}
+.agree a{color:#ffc44d}.agree input{margin-top:3px;flex:0 0 auto;width:16px;height:16px;accent-color:#f5a300}
+button{width:100%;background:#f5a300;color:#1a1200;border:0;border-radius:10px;padding:16px;font:inherit;font-weight:900;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;margin-top:20px}
+button:hover{background:#ffc44d}button:disabled{opacity:.65;cursor:wait}
+.secure{text-align:center;color:#aebfd6;font-size:13px;line-height:1.55;margin:14px 0 0}
+.status{display:none;margin-top:14px;padding:12px;border-radius:8px;background:#fff;color:#8a1f1f;font-weight:700}
+.details{background:#fff;border-radius:18px;padding:36px 40px 30px;box-shadow:0 18px 44px rgba(0,0,0,.28);margin-top:22px}
+.details h2{font-size:22px;letter-spacing:-.01em;color:#12233a;margin:30px 0 10px;padding-left:14px;border-left:4px solid #f5a300;line-height:1.25}
+.details h2:first-child{margin-top:0}
+.details ul{margin:8px 0;padding-left:22px;color:#2c3e55}
+.details li{margin:8px 0;line-height:1.6}
+.fine{font-size:13px;color:#5a6b7f;line-height:1.65}
+.gold{background:#fff7e6;border:1px solid #f0cf8a;border-radius:14px;padding:22px 24px;margin:24px 0}
+.gold h2{margin-top:0;border-left:0;padding-left:0}
+.gold p{margin:0;color:#2c3e55;line-height:1.65}
+.bottom-form{border:1px solid #e2e9f2;border-radius:14px;background:#f7fafd;margin-top:28px;padding:24px 26px 22px;max-width:600px}
+.bottom-form h2{border-left:0;padding-left:0;margin-top:0}
+.bottom-form label{color:#1a2533}
+.bottom-form input[type=text],.bottom-form input[type=email]{border-color:#b9c7d8}
+.bottom-form .agree{color:#40536a}.bottom-form .agree a{color:#b97a00}
+.bottom-form .secure{color:#5a6b7f;text-align:left}
+.bottom-form .status{background:#fdecec}
+footer{text-align:center;color:#aebfd6;font-size:13px;line-height:1.7;padding:0 18px 36px}
+footer p{margin:4px 0}footer a{color:#ffc44d;text-decoration:none}footer a:hover{text-decoration:underline}
+@media(max-width:820px){.wrap{padding:14px 10px 36px}.order{grid-template-columns:1fr}.summary{padding:24px 22px 20px}.panel{padding:24px 22px}.details{padding:26px 22px}.price{font-size:46px}.mini{display:none}.guarantee{margin-top:16px}.steps{grid-template-columns:1fr 1fr}.bottom-form{padding:20px}}
+@media(max-width:420px){h1{font-size:27px}.price-row{gap:12px}.price{font-size:42px}.steps{grid-template-columns:1fr}}
+</style></head>
+<body><div class="top"><b>Mortgage Free <span>Movement</span></b></div>
+<div class="wrap">
+<section class="order" aria-label="Order form">
+ <div class="summary">
+  <p class="eyebrow">Secure enrollment</p>
+  <h1>Remote MPS Certification Training <span class="accent">+ Launch Kit</span></h1>
+  <p class="lede">Learn the faceless system: position The FLIP Method book as the front door, make front-end book sales when customers buy, and let our preferred partner's specialists handle every homeowner conversation for the back end.</p>
+  <div class="price-row"><span class="price">$100</span><span class="price-note"><b>One-time enrollment</b><span>No subscription · No required upsells</span></span></div>
+  <ul class="mini">
+   <li>Orientation + Modules 1–8, completion checklists included</li>
+   <li>Launch Kit: positioning, classifieds, content &amp; tracking assets</li>
+   <li>Resell rights: FLIP book, add-on &amp; homeowner companion course</li>
+   <li>Real human support: access to Larry as a certified MPS</li>
+  </ul>
+  <div class="guarantee"><div class="shield">🛡️</div><div><b>90-day written guarantee</b><p>Complete the training, apply it for 90 days, and if you earn no income you may request a full refund within 90 days of completing the course.</p></div></div>
+ </div>
+ <div class="panel">
+  <h2>Complete your enrollment</h2>
+  <p class="sub">Two quick steps. You're on Step 1.</p>
+  <div class="steps">
+   <div class="step active"><b><span class="num">1</span>Your details</b>Name &amp; course login email</div>
+   <div class="step"><b><span class="num">2</span>Payment</b>Secure card checkout via Stripe</div>
+  </div>
+  <form class="checkout-form" novalidate>
+   <label>First name<input class="first" type="text" autocomplete="given-name" required placeholder="Your first name"></label>
+   <label>Email (your course login email)<input class="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+   <label class="agree"><input class="agree-box" type="checkbox" required><span>I agree to the <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>, and I understand this is education only, no income is guaranteed, and results vary.</span></label>
+   <button type="submit">Continue to Step 2: Payment · $100</button>
+   <p class="status" role="status" aria-live="polite"></p>
+   <p class="secure">🔒 Step 2 opens Stripe's secure hosted checkout. We never see or store your card details.</p>
+  </form>
+ </div>
+</section>
+
+<section class="details">
+<h2>What's included</h2>
+<ul>
+<li>Orientation + Modules 1–8 with lessons, action steps, and completion checklists</li>
+<li>Launch Kit assets: faceless positioning, classifieds playbook, content and source-tracking checklists</li>
+<li>Course login by email: access is tied to the email you enroll with</li>
+<li>Completion tracking toward the guarantee below</li>
+<li>Resell rights for The FLIP Method book, authorized add-on(s), and the homeowner companion-course upsell. The Remote MPS training itself is not for resale</li>
+</ul>
+<h2>How you can earn</h2>
+<ul>
+<li><strong>Front end: product sales through your own checkout:</strong> position the FLIP Method book where motivated homeowners already are, with add-on/upsell offers behind it. When sales occur, you keep <strong>100% of every sale price</strong> before processor fees, refunds/chargebacks, taxes, and your costs; payouts follow your processor’s schedule. The course teaches you how to set this up: faceless, no chasing friends and family, no cold calling, no direct selling.</li>
+<li><strong>Back end: $1,000 per enrolled homeowner:</strong> the book connects homeowners to our preferred partner and tracks back to you. Only when a homeowner qualifies, enrolls, and onboards under the partner’s written terms can you earn <strong>$1,000, paid weekly</strong>. Recruiting is not required and is not part of the earnings described here.</li>
+</ul>
+<p class="fine">No sale, enrollment, income amount, or timeline is promised. What you earn, if anything, depends on your effort, experience, consistency, buyer/homeowner decisions, partner qualification, and market conditions; results vary, no income is guaranteed, and many participants may earn little or nothing. We charge no setup fee; your own third-party costs (domain, email, processor fees, taxes) may apply. Optional services may be offered inside the training; none is required to access the training you bought.</p>
+<div class="gold"><h2 style="margin-top:0">Our 90-day guarantee</h2><p>Complete all modules and the completion checklist, then actively apply the training for 90 days with documented activity. If you have earned no income from applying it, you may request a full refund of your $100 enrollment within 90 days of completing the course. To claim, email <a href="mailto:hello@mortgagesmoke.com">hello@mortgagesmoke.com</a> with your documentation. Approved refunds are returned to your original payment method within 10 business days.</p></div>
+
+<div class="bottom-form">
+<h2>Ready to enroll? $100 one time</h2>
+<p class="fine"><strong>Step 1:</strong> your details below. <strong>Step 2:</strong> secure payment on Stripe.</p>
+<form class="checkout-form" novalidate>
+ <label>First name<input class="first" type="text" autocomplete="given-name" required placeholder="Your first name"></label>
+ <label>Email (your course login email)<input class="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+ <label class="agree"><input class="agree-box" type="checkbox" required><span>I agree to the <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>, and I understand this is education only, no income is guaranteed, and results vary.</span></label>
+ <button type="submit">Continue to Step 2: Payment · $100</button>
+ <p class="status" role="status" aria-live="polite"></p>
+ <p class="secure">🔒 Payment is processed securely by Stripe on Stripe's hosted checkout page. After payment, we email your course access to the email above.</p>
+</form>
+</div>
+<p class="fine">Education only. Mortgage Free Movement (Beacham Enterprises) is not a lender, mortgage broker, bank, debt-relief company, or credit-repair service, and does not provide personalized financial, legal, or tax advice. No income is guaranteed. Results vary and depend on effort, experience, consistency, and market conditions; many participants may earn little or nothing. The guarantee above is a refund of the $100 enrollment under its stated conditions. It is not a promise of income or of any mortgage payoff timeline.</p>
+<p class="fine">Questions before you enroll? Use the live chat on this page or email hello@mortgagesmoke.com.</p>
+</section>
+</div>
+<footer><p><a href="/">Home</a> · <a href="/checkout/">Enroll</a> · <a href="/course/">Course login</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+<p>Beacham Enterprises · 15985 Preserve Marketplace Blvd, Odessa, FL 33556 · hello@mortgagesmoke.com</p></footer>
+<script src="/assets/app/config.js"></script><script src="/assets/app/ad-tracking.js?v=1"></script><script>
+document.querySelectorAll('.checkout-form').forEach(function(form){
+ form.addEventListener('submit',async function(e){
+  e.preventDefault();
+  var s=form.querySelector('.status'),b=form.querySelector('button[type=submit]');
+  var first=form.querySelector('.first').value.trim(),email=form.querySelector('.email').value.trim();
+  function show(m){s.style.display='block';s.textContent=m;}
+  s.style.display='none';
+  if(!first)return show('Please enter your first name.');
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email))return show('Please enter a valid email.');
+  if(!form.querySelector('.agree-box').checked)return show('Please tick the agreement box to continue.');
+  b.disabled=true;b.textContent='Opening Step 2: secure payment…';
+  try{
+   var r=await fetch(window.MFM_CONFIG.SUPABASE_URL+'/functions/v1/create-course-checkout',{method:'POST',headers:{'Content-Type':'application/json',apikey:window.MFM_CONFIG.SUPABASE_ANON_KEY},body:JSON.stringify(Object.assign({first_name:first,email:email},(function(){try{var a=window.mfmGetAdAttribution&&window.mfmGetAdAttribution();return a&&a.ad?{ad:a.ad,utm_source:a.utm_source||'',utm_campaign:a.utm_campaign||'',visitor_id:a.visitor_id||''}:{};}catch(e){return {};}})()))});
+   var d=await r.json();
+   if(d.ok&&d.url){location.href=d.url;return;}
+   show(d.error||'Checkout could not start. Please try again.');
+  }catch(err){show('Checkout could not start. Please check your connection and try again.');}
+  b.disabled=false;b.textContent='Continue to Step 2: Payment · $100';
+ });
+});
+</script><script src="/assets/app/live-chat.js?v=15" defer></script></body></html>

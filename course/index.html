@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Remote MPS Certification Training + Launch Kit | MortgageSmoke</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.6}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;padding:12px 20px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:50}
+.top b{color:#fff;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}.top span{color:#f5a300}
+.top .spacer{flex:1}.top .who{color:#aebfd6;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wrap{max-width:560px;margin:0 auto;padding:36px 18px 48px}.card{background:#fff;border-radius:14px;padding:30px 28px;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:0 0 12px}
+label{display:block;font-weight:700;font-size:14px;margin:16px 0 6px}input[type=email],input[type=password]{width:100%;padding:12px 14px;border:1px solid #ccd6e2;border-radius:8px;font:inherit}
+button{background:#f5a300;color:#1a1200;border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:800;cursor:pointer}
+button.secondary{background:#eef3fa;color:#0d1b2e}button.link{background:none;color:#b97a00;padding:4px;font-weight:700}
+.fine{font-size:13px;color:#5a6b7f}.status{display:none;margin-top:16px;padding:12px;border-radius:8px;background:#eef3fa}
+.hidden{display:none!important}
+footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}
+/* ===== Back office ===== */
+.app{display:flex;align-items:stretch;min-height:calc(100vh - 54px);background:#f4f7fb}
+.side{width:330px;flex:0 0 330px;background:#fff;border-right:1px solid #dde5ef;overflow-y:auto;max-height:calc(100vh - 54px);position:sticky;top:54px}
+.side-head{padding:18px 18px 12px;border-bottom:1px solid #eef3fa}
+.side-head h2{font-size:17px;margin:0 0 4px;line-height:1.3}
+.pbar{height:8px;background:#dde5ef;border-radius:99px;margin:10px 0 6px}.pbar i{display:block;height:8px;background:#2e9e5b;border-radius:99px;transition:width .3s}
+.search{width:100%;padding:9px 12px;border:1px solid #ccd6e2;border-radius:8px;font:inherit;font-size:14px;margin-top:10px}
+.mod{border-bottom:1px solid #eef3fa}
+.mod-btn{width:100%;text-align:left;background:none;color:#0d1b2e;padding:13px 18px;font-weight:800;font-size:14px;display:flex;gap:8px;align-items:flex-start;border-radius:0}
+.mod-btn .chev{color:#b97a00;flex:0 0 auto}.mod-btn .mt{flex:1}.mod-btn .done-ic{color:#2e9e5b}
+.lessons{display:none;padding:0 8px 10px}.mod.open .lessons{display:block}
+.les-btn{width:100%;text-align:left;background:none;color:#33465e;padding:8px 10px 8px 34px;font-weight:600;font-size:13.5px;border-radius:8px;position:relative;line-height:1.4}
+.les-btn:hover{background:#eef3fa}.les-btn.active{background:#fff3d6;color:#0d1b2e}
+.les-btn .tick{position:absolute;left:10px;color:#2e9e5b;font-weight:800}.les-btn .circ{position:absolute;left:9px;top:9px;width:15px;height:15px;border:2px solid #b9c7d8;border-radius:50%;font-size:10px;line-height:12px;text-align:center;color:#fff}.les-btn.active .circ{border-color:#f5a300;background:#f5a300}.les-btn.done .circ{border-color:#2e9e5b;background:#2e9e5b}.les-btn.done{color:#5a6b7f}.les-btn.locked{color:#8a6d2f;background:#fff8e6}.les-btn.locked .circ{border-color:#f5a300;background:#fff;color:#b97a00;font-size:10px}.cert-preview{width:100%;height:auto;display:block;border:4px solid #f5a300;border-radius:8px;background:#fcf9f1}.unlock-banner{background:#e7f4ec;border:2px solid #2e9e5b;border-radius:12px;padding:16px;margin:0 0 18px}.mod-meta{font-size:12px;color:#5a6b7f;font-weight:600}
+.mark-row{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.mark-btn{background:#2e9e5b;color:#fff;padding:12px 22px;border-radius:99px}
+.mark-btn.done{background:#e7f4ec;color:#1e7a45;border:2px solid #2e9e5b}
+.mark-btn:disabled{background:#dde5ef;color:#5a6b7f;cursor:not-allowed}
+.mark-note{font-size:13px;color:#5a6b7f}
+.main{flex:1;min-width:0;padding:26px clamp(16px,4vw,44px) 60px}
+.main-inner{max-width:900px;margin:0 auto;background:#fff;border:1px solid #dde5ef;border-radius:16px;padding:clamp(18px,3vw,34px);box-shadow:0 8px 26px rgba(13,27,46,.07)}
+.crumb{font-size:13px;color:#5a6b7f;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.main h1{font-size:clamp(22px,3.4vw,32px);margin:6px 0 16px}
+.player{background:#0d1b2e;border-radius:14px;overflow:hidden;box-shadow:0 14px 34px rgba(13,27,46,.25)}
+.player video{width:100%;display:block;aspect-ratio:16/9;background:#0d1b2e}
+.cv-track{height:8px;background:#22344d}.cv-bar{height:8px;width:0;background:#2e9e5b;transition:width .3s}
+.cv-label{font-size:13px;color:#5a6b7f;margin:8px 2px 0}
+.cv-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}.cv-controls button{background:#eef3fa;color:#0d1b2e;padding:9px 14px;border-radius:99px;font-size:13.5px}.cv-controls span{font-size:13px;color:#5a6b7f}
+.notes{background:#fff;border:1px solid #dde5ef;border-radius:14px;padding:22px 24px;margin-top:20px;font-size:16px}
+.notes p{margin:0 0 14px}.notes p:last-child{margin-bottom:0}
+.check{background:#fff;border:1px solid #dde5ef;border-radius:14px;padding:20px 24px;margin-top:20px}
+.check h3{margin:0 0 10px;font-size:16px}.check ul{margin:0;padding-left:20px}.check li{margin:6px 0}
+.complete-row{margin-top:16px;padding-top:14px;border-top:1px solid #eef3fa;font-weight:700}
+.complete-row input{width:auto;margin-right:8px;transform:scale(1.2)}
+.gate-status{position:sticky;top:64px;z-index:5;padding:14px 16px;border-radius:12px;font-weight:800;font-size:17px;background:#fff3d6;border:2px solid #f5a300;color:#6b4a00;margin:14px 0}
+.gate-status.ready{background:#e7f4ec;border-color:#2e9e5b;color:#145c33}
+.gate-bar{height:10px;background:#dde5ef;border-radius:99px;margin-top:10px;overflow:hidden}.gate-bar i{display:block;height:10px;width:0;background:#2e9e5b;border-radius:99px;transition:width .3s}
+.gate-group{margin:18px 0 6px;font-size:15px;text-transform:uppercase;letter-spacing:.05em;color:#2456a6}
+.gate-item{display:flex;gap:12px;align-items:flex-start;margin:8px 0;padding:12px 14px;border:2px solid #dde5ef;border-radius:12px;background:#fff;font-weight:600;font-size:15.5px;line-height:1.45;cursor:pointer}
+.gate-item input{flex:0 0 auto;width:24px;height:24px;margin:1px 0 0;accent-color:#2e9e5b;cursor:pointer}
+.gate-item.checked{background:#e7f4ec;border-color:#2e9e5b;color:#145c33}
+.gate-item .gate-n{flex:0 0 auto;color:#5a6b7f;font-weight:800;min-width:28px}
+.gate-item.checked .gate-n{color:#2e9e5b}
+@media(max-width:560px){.gate-item{padding:11px 12px;font-size:15px}.gate-status{top:60px}}
+.navrow{display:flex;gap:12px;margin-top:24px}.navrow .spacer{flex:1}
+.navrow button:disabled{opacity:.4;cursor:default}
+.menu-btn{display:none;background:#22344d;color:#fff;padding:8px 14px}
+@media(max-width:860px){
+ .app{display:block}.menu-btn{display:inline-block}
+ .side{position:fixed;left:0;top:54px;bottom:0;z-index:60;width:min(86vw,330px);transform:translateX(-105%);transition:transform .25s;max-height:none;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+ .side.show{transform:none}
+ .top .who{display:none}
+}
+/* Homeowner banner (Orientation Lesson 2 + permanent sidebar card) */
+.hb-side{margin:10px 14px 6px;padding:16px;border:2px solid #f5a300;border-radius:14px;background:#0d1b2e;color:#fff}
+.hb-side h3{margin:0 0 6px;font-size:16px;color:#fff;line-height:1.3}
+.hb-side p{margin:0 0 12px;font-size:13px;color:#fff8e6;line-height:1.45}
+.hb-side a.hb-btn,.hb-phone a.hb-btn,.hb-lesson a.hb-btn{display:inline-block;background:#f5a300;color:#1a1200;border-radius:8px;padding:11px 16px;font-weight:800;text-decoration:none;text-align:center}
+.hb-side a.hb-btn{display:block;width:100%}
+.hb-side .hb-note,.hb-phone .hb-note{display:block;margin-top:8px;font-size:12px;color:#d9e1ee;text-align:center}
+.hb-phone{display:none}
+.hb-lesson{background:#eef6ff;border-color:#2456a6}
+.hb-lesson h3{font-size:18px}
+.hb-lesson ul{margin:0 0 4px;padding-left:20px}.hb-lesson li{margin:6px 0}
+@media(max-width:860px){
+ .hb-phone{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff8e6;border:2px solid #f5a300;border-radius:14px;padding:12px 14px;margin:0 0 16px}
+ .hb-phone .hb-txt{flex:1 1 220px}
+ .hb-phone h3{margin:0 0 3px;font-size:16px;color:#0d1b2e}
+ .hb-phone p{margin:0;font-size:13px;color:#33465e;line-height:1.4}
+ .hb-phone .hb-note{color:#5a6b7f;text-align:left;margin-top:4px}
+}
+</style></head>
+<body>
+<div class="top">
+ <button type="button" class="menu-btn hidden" id="menu-btn" aria-label="Open course menu">☰ Lessons</button>
+ <b>Mortgage Free <span>Movement</span></b><div class="spacer"></div>
+ <span class="who" id="who"></span>
+ <button type="button" class="secondary hidden" id="signout">Sign out</button>
+</div>
+
+<div class="wrap" id="auth-wrap">
+ <div class="card" id="auth-card">
+  <h1>Remote MPS Certification Training + Launch Kit</h1>
+  <p id="auth-intro"><strong>Sign in with the email you used at checkout.</strong> First time here, or your password is not accepted? Enter that email and tap <strong>Forgot password?</strong>, we will email you a link to set your password. There is no separate account to create; checkout already created yours.</p>
+  <form id="auth-form" novalidate>
+   <label for="email">Email</label><input id="email" type="email" autocomplete="email" required>
+   <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required>
+   <p><button type="submit" id="signin">Sign in</button></p>
+   <p><button type="button" class="link" id="forgot">Forgot password? / First time: set my password</button></p>
+  </form>
+  <div id="auth-continue" class="hidden">
+   <h2>Your secure link is ready</h2>
+   <p>Tap the button below to continue. You will set your password on the next screen, and your course will open right after you save it.</p>
+   <p><button type="button" id="auth-continue-btn">Continue: set my password</button></p>
+  </div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+  <div id="setpw" class="hidden">
+   <h2>Set your password</h2>
+   <p><strong>One required step:</strong> choose and save your password now. Your course will open right after you save it. Opening the email link alone does not create a password you can sign in with later.</p>
+   <p class="fine" id="setpw-email"></p>
+   <label for="newpw">New password</label><input id="newpw" type="password" autocomplete="new-password">
+   <label for="newpw2">Confirm new password</label><input id="newpw2" type="password" autocomplete="new-password">
+   <p><button type="button" id="savepw">Save password &amp; open course</button></p>
+  </div>
+  <p class="fine">Not enrolled yet? <a href="/checkout/">Enroll for $100 one-time</a>. Education only; no income is guaranteed and results vary. Mortgage Free Movement is not a lender, mortgage broker, bank, debt-relief company, or credit-repair service.</p>
+ </div>
+</div>
+
+<div id="course" class="hidden"></div>
+
+<footer id="foot"><p><a href="/">Home</a> · <a href="/checkout/">Enroll</a> · <a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a></p>
+<p>Beacham Enterprises · 15985 Preserve Marketplace Blvd, Odessa, FL 33556 · hello@mortgagesmoke.com</p></footer>
+
+<script src="//assets/app/config.js"></script>
+<script src="/assets/app/auth.js?v=2"></script>
+<script>
+(function(){
+ var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
+ var status=document.getElementById('status');
+ var LARRY_RYU_LINK='https://ryupartners.com/join?linkId=lp_102454&sourceId=larry-beacham&tenantId=ryupartners'; /* Larry\'s RYU partner-enrollment link (provided 2026-12-17). MPSs enroll as partners here, then connect their own partner link into their book/system. */
+ var LARRY_MUSE_REFERRAL_LINK='https://muse.ai/join'; /* Larry\'s Muse join link (provided 2026-12-17). Muse treats joining and code redemption as separate steps; no combined code-in-URL format is documented, so the button opens this link and copies the code below. */
+ var LARRY_MUSE_REFERRAL_CODE='BRCJL1'; /* Larry\'s Muse invite/referral code (provided 2026-12-17). Redeem after joining: app Settings > Redeem referral code within 48 hours, or muse.ai Settings > General > Usage > Redeem invite code. */
+ var MUSE_REFERRAL_NOTE='<div style="margin-top:14px;padding:14px 16px;background:#fff;border:2px solid #f5a300;border-radius:10px"><p style="margin:0 0 8px"><strong>Do this now: joining Muse alone does not add Larry\'s referral code.</strong></p><ol style="margin:0 0 8px;padding-left:22px"><li style="margin:5px 0"><strong>Click the gold Muse button.</strong> It opens muse.ai/join and copies Larry\'s code, <strong>'+LARRY_MUSE_REFERRAL_CODE+'</strong>.</li><li style="margin:5px 0"><strong>Join Muse</strong> and finish creating your account.</li><li style="margin:5px 0"><strong>Within 48 hours of joining, redeem the code.</strong> In the Muse app: <strong>Settings &gt; Redeem referral code</strong>. On muse.ai: <strong>Settings &gt; General &gt; Usage &gt; Redeem invite code</strong>.</li><li style="margin:5px 0"><strong>Paste '+LARRY_MUSE_REFERRAL_CODE+' and confirm.</strong> If paste does not work, type it exactly: <strong>'+LARRY_MUSE_REFERRAL_CODE+'</strong>.</li></ol><p class="fine" style="margin:0">Do not wait until later in the course, redeem it as soon as your account is created, and no later than 48 hours after joining. Referral disclosure: Larry may earn a commission, credit, or other referral benefit when you redeem his code, at no extra cost to you.</p></div>';
+ var LARRY_RYU_HOMEOWNER_LINK='/qualify/'; /* Larry's custom homeowner qualification page (swapped 2026-12-20), which embeds RYU's qualification form with Larry's Trackdesk attribution. */
+ var COURSE_VIDEOS={"lesson-orientation-homeowner": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-orientation-homeowner.mp4", "lesson-orientation-ryu": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-orientation-ryu-audit1.mp4", "lesson-orientation-welcome": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-orientation-welcome-community1.mp4", "lesson-orientation-agency": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-orientation-agency-buyer1.mp4", "lesson-0-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-2-nocap1.mp4", "lesson-0-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-3-nocap1.mp4", "lesson-0-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-4-nocap1.mp4", "lesson-0-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-5-nocap1.mp4", "lesson-0-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-6-nocap1.mp4", "lesson-0-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-7-nocap1.mp4", "lesson-0-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-0-8-nocap1.mp4", "lesson-1-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-1-welcome1.mp4", "lesson-1-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-2-warm1.mp4", "lesson-1-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-3-warm1.mp4", "lesson-1-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-4-warm1.mp4", "lesson-1-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-1-5-warm1.mp4", "lesson-2-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-1-welcome1.mp4", "lesson-2-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-2-warm1.mp4", "lesson-2-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-3-warm1.mp4", "lesson-2-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-2-4-warm1.mp4", "lesson-3-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-1-look1.mp4", "lesson-3-ryu": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-ryu-community2.mp4", "lesson-3-10": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-10-simple1.mp4", "lesson-3-13": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-13-buyer1.mp4", "lesson-3-14": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-14-buyer1.mp4", "lesson-3-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-2-nocap3.mp4", "lesson-3-muse-intro": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-muse-intro-nocap1.mp4", "lesson-3-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-3-email1.mp4", "lesson-3-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-4-setupnotes1.mp4", "lesson-3-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-5-simple1.mp4", "lesson-3-email": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-email-email1.mp4", "lesson-3-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-7-simple1.mp4", "lesson-3-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-8-simple1.mp4", "lesson-3-9": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-3-9-simple1.mp4", "lesson-4-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-1-rebuild1.mp4", "lesson-4-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-2-reorder1.mp4", "lesson-4-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-3-reorder1.mp4", "lesson-4-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-4-shortvideo1.mp4", "lesson-4-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-5-nocap1.mp4", "lesson-4-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-6-nocap1.mp4", "lesson-4-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-7-reorder1.mp4", "lesson-4-8": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-4-8-reorder1.mp4", "lesson-5-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-1-welcome1.mp4", "lesson-5-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-2-rebuild1.mp4", "lesson-5-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-3-warm1.mp4", "lesson-5-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-4-rebuild1.mp4", "lesson-5-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-5-5-advanced2.mp4", "lesson-6-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-1-buyerwarm1.mp4", "lesson-6-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-2-buyerwarm1.mp4", "lesson-6-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-3-buyerwarm1.mp4", "lesson-6-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-4-buyerwarm1.mp4", "lesson-6-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-5-buyerwarm1.mp4", "lesson-6-6": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-6-buyerwarm1.mp4", "lesson-8-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-1-community1.mp4", "lesson-8-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-4-run1.mp4", "lesson-8-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-8-5-run1.mp4", "lesson-9-1": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-1-buyer1.mp4", "lesson-9-2": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-2-nocap1.mp4", "lesson-9-3": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-3-nocap1.mp4", "lesson-9-4": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-4-community2.mp4", "lesson-9-5": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-9-5-community1.mp4", "lesson-6-7": "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/lesson-6-7-community1.mp4"};
+ var COURSE_CAPTIONS={"lesson-orientation-homeowner": "/assets/app/lesson-orientation-homeowner.vtt", "lesson-4-1": "/assets/app/lesson-4-1.vtt", "lesson-4-4": "/assets/app/lesson-4-4.vtt", "lesson-5-2": "/assets/app/lesson-5-2.vtt", "lesson-5-4": "/assets/app/lesson-5-4.vtt"};
+ var OPTIONAL_WATCH_LESSONS={"lesson-orientation-homeowner":true};
+ function lessonVideo(l){var id=lessonIdOf(l);return id&&COURSE_VIDEOS[id]?{id:id,url:COURSE_VIDEOS[id]}:null;}
+ function show(m){status.style.display='block';status.textContent=m;}
+ function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+ function session(){return window.MFMAuth.session();}
+ function saveSession(d){return window.MFMAuth.saveSession(d);}
+ var AUTH_HASH=window.MFMAuth.parseAuthHash();
+ var NEXT_PATH=window.MFMAuth.safeNext(new URLSearchParams(location.search).get('next'));
+ function showPasswordSetup(){
+   document.getElementById('auth-form').classList.add('hidden');
+   document.getElementById('setpw').classList.remove('hidden');
+   show('Set and save your password below to finish opening your course.');
+   window.MFMAuth.currentUser().then(function(u){var el=document.getElementById('setpw-email');if(el&&u&&u.email)el.textContent='Account email: '+u.email;}).catch(function(){});
+   var input=document.getElementById('newpw');if(input)input.focus();
+ }
+ var AUTH_PENDING=!!(AUTH_HASH.pending&&AUTH_HASH.tokenHash);
+ if(AUTH_HASH.error){show('That sign-in link has expired or was already used. Enter your checkout email below and tap Forgot password to get a fresh Mortgage Free Movement link.');}
+ else if(AUTH_PENDING){
+   document.getElementById('auth-form').classList.add('hidden');
+   document.getElementById('auth-intro').classList.add('hidden');
+   document.getElementById('auth-continue').classList.remove('hidden');
+   document.getElementById('auth-continue-btn').onclick=async function(){
+     var btn=this;btn.disabled=true;btn.textContent='Checking your link…';
+     var r=await window.MFMAuth.verifyTokenHash(AUTH_HASH.type,AUTH_HASH.tokenHash);
+     AUTH_PENDING=false;
+     document.getElementById('auth-continue').classList.add('hidden');
+     if(r.ok&&r.data.access_token){
+       if(AUTH_HASH.type==='recovery'||AUTH_HASH.type==='invite'||window.MFMAuth.passwordSetupRequired()){showPasswordSetup();}
+       else if(NEXT_PATH){location.href=NEXT_PATH;}
+       else{show('Signed in. Loading your course…');loadCourse();}
+     }else{
+       document.getElementById('auth-form').classList.remove('hidden');
+       document.getElementById('auth-intro').classList.remove('hidden');
+       show('That link has expired or was already used. Enter your checkout email below and tap Forgot password, open the newest email and tap Continue there.');
+     }
+   };
+ }
+ else if(AUTH_HASH.passwordSetupRequired){showPasswordSetup();}
+ /* ---- video tracker: scrub forward/back anywhere for review. Seeking
+    never credits unwatched time: the server credits only actual playback
+    segments (baseline on every seek), and Mark Complete stays locked
+    until the server confirms >=95% genuinely watched. ---- */
+ var WATCHED={}; /* lessonId -> {percent,completed,maxContig} for THIS signed-in member only */
+ function initVideo(v,email,onAutoComplete){
+   var id=v.getAttribute('data-lesson'),bar=document.querySelector('.cv-bar'),label=document.querySelector('.cv-label');
+   var cached=WATCHED[id]||{};
+   var maxContig=cached.maxContig||0,furthest=maxContig,percent=cached.percent||0,completed=!!cached.completed;
+   var lastSent=0,guard=false,autoFired=false,played=false,resumeDone=false,userSeeked=false;
+   var lastT=0,lastWall=Date.now();
+   function autoComplete(){if(autoFired)return;autoFired=true;if(onAutoComplete)onAutoComplete(id);}
+   function noteFurthest(t){t=Number(t)||0;if(t>furthest)furthest=t;if(furthest>maxContig)maxContig=furthest;}
+   async function post(action,retried){var sess=await window.MFMAuth.ensureSession(false);if(!sess)return null;var r=await fetch(SB+'/functions/v1/video-progress',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+sess.access_token},body:JSON.stringify({video_id:id,action:action,duration:v.duration||0,position:v.currentTime||0})});if(r.status===401&&!retried){await window.MFMAuth.ensureSession(true);return post(action,true);}var j=await r.json().catch(function(){return null;});if(j&&j.ok){percent=Math.max(percent,j.percent||0);noteFurthest(j.max_contiguous_seconds||0);completed=completed||!!j.completed;WATCHED[id]={percent:percent,completed:completed,maxContig:maxContig};render();updateMarkBtn();if(completed)autoComplete();}return j;}
+   function render(){if(bar)bar.style.width=Math.min(100,percent)+'%';if(label)label.textContent=completed?(played?('✓ Completed: '+percent+'% watched · scrub anywhere'):('✓ You completed this lesson earlier: '+percent+'% watched · scrub anywhere')):(percent>0?(played?(percent+'% watched: scrub anywhere to review · watch in full to complete'):('Resume: '+percent+'% watched previously · scrub anywhere to review · watch in full to complete')):'Watch in full: progress tracked for your completion record · scrub anywhere to review');}
+   function seekTo(t){userSeeked=true;lastT=Math.max(0,t);lastWall=Date.now();try{v.currentTime=Math.max(0,t);}catch(e){}}
+   var backBtn=document.querySelector('.cv-rewind'),fwdBtn=document.querySelector('.cv-forward'),restartBtn=document.querySelector('.cv-restart');
+   if(backBtn)backBtn.onclick=function(){seekTo((v.currentTime||0)-10);};
+   if(fwdBtn)fwdBtn.onclick=function(){seekTo(Math.min(v.duration||Infinity,(v.currentTime||0)+10));};
+   if(restartBtn)restartBtn.onclick=function(){var wasEnded=v.ended;seekTo(0);if(wasEnded)v.play().catch(function(){});};
+   v.addEventListener('play',function(){played=true;lastT=v.currentTime||0;lastWall=Date.now();if(resumeDone){post('baseline');return;}resumeDone=true;post('status').then(function(j){if(j&&j.max_contiguous_seconds>5&&!j.completed&&!userSeeked&&v.currentTime<1){seekTo(Math.max(0,j.max_contiguous_seconds-2));userSeeked=false;}post('baseline');});});
+   var seekTimer=null;
+   v.addEventListener('seeking',function(){userSeeked=true;lastT=v.currentTime||0;lastWall=Date.now();});
+   v.addEventListener('seeked',function(){userSeeked=true;lastT=v.currentTime||0;lastWall=Date.now();clearTimeout(seekTimer);seekTimer=setTimeout(function(){post('baseline');},250);});
+   v.addEventListener('timeupdate',function(){var t=v.currentTime||0,now=Date.now(),elapsed=(now-lastWall)/1000,advance=t-lastT;if(advance>0&&advance<=elapsed*(v.playbackRate||1)*1.6+1.5&&t>furthest)noteFurthest(t);lastT=t;lastWall=now;if(now-lastSent>=5000){lastSent=now;post('heartbeat');}});
+   v.addEventListener('pause',function(){post('heartbeat');});
+   v.addEventListener('ended',function(){post('heartbeat');}); /* auto-complete fires only if server confirms >=95% watched */
+   render();
+   post('status');
+ }
+ var GATE_GROUPS=[["Your site", [["site-pages", "Every page opens on phone and computer, no broken links, no placeholder text"], ["site-domain", "My domain, www, and secure https all land on my site correctly"], ["site-identity", "Privacy, terms, refund, and contact pages show MY name and details, no Larry identity anywhere"]]], ["Buyer capture and chat", [["optin-form", "Buyer-only capture works: no non-buyer opt-in form; a test purchase saves source, tags, and checkout consent"], ["optin-unsubscribe", "Unsubscribe/suppression works and stops nurture emails"], ["chat-works", "On-site chat answers correctly, never loops, and escalates only the right things to me"]]], ["Checkout: every combination", [["checkout-book", "Test purchase: book only ($4.99) charges correctly and delivers"], ["checkout-audio", "Test purchase: book + audiobook add-on ($4.99 + $12) charges correctly and delivers both"], ["checkout-course", "Test purchase: book + $37 companion course charges correctly and delivers both"], ["checkout-all", "Test purchase: book + audiobook + $37 course, and declining the upsell also works cleanly"]]], ["Payments safety", [["pay-decline", "Declined card and cancelled checkout grant no access and no delivery"], ["pay-duplicate", "A duplicate payment notice does not double-deliver or double-charge access"], ["pay-refund", "Refunding a test order removes access and tags, and both buyer and I are notified"], ["pay-webhook", "Stripe webhook endpoint registered in BOTH test mode and live mode for checkout.session.completed, charge.refunded, charge.dispute.created, charge.dispute.updated, and charge.dispute.closed; STRIPE_WEBHOOK_SECRET saved in Supabase Edge Function secrets (updated to the live secret for live mode); Stripe shows successful 200 deliveries"]]], ["Delivery", [["delivery-exact", "Day-1 delivery email contains exactly what was bought, and every access link works"], ["delivery-qr", "Delivered book is MY edition: all 19 QR codes at the Scan callouts scan to MY partner link, with linkId, sourceId, and tenantId intact"], ["delivery-access", "Audiobook and $37 course access work and carry my partner link; non-buyers cannot reach paid files"], ["delivery-return", "Product files (PDF, audiobook, companion course) are in private storage, and a buyer can return later, log back in (magic link or password), and open every product they purchased"]]], ["Emails", [["email-inbox", "Emails work both ways: delivery/nurture land in the inbox (not spam) from hello@my-domain, reply-to is hello@my-domain, and a test email TO hello@my-domain forwards into my inbox"], ["email-nurture", "Day 1 delivery, Days 2–30 daily nurture, and Day 31+ at-least-twice-weekly continuation are scheduled, with no duplicate sends"], ["email-links", "Every email carries MY partner link and a working unsubscribe"], ["email-alerts", "I get an automatic alert email at my own email on every sale, refund, and dispute, and BREVO_API_KEY is stored in Supabase Edge Function secrets"]]], ["Partner link, security, live proof", [["partner-tracking", "Every partner link on my site and in emails is mine, tracked, and clicks record to me; nothing after the ? was removed or changed, any src tag was added with &src= (never a second ?), and linkId, sourceId, and tenantId stay intact on clicked links and scanned QR codes"], ["security", "No secret keys exposed; visitors cannot read my buyers or orders"], ["live-purchase", "One real live purchase on my own card worked end to end, then refunded cleanly"], ["live-webhook", "After go-live: live-mode Stripe webhook delivers with 200 responses, and live prices are exactly $4.99 / $12 / $37"]]]];
+ var TESTING_PROMPT="HOW TO USE THIS PROMPT: nothing to fill in. Copy it and paste it to Muse when Muse says the build is complete.\n\nNow test my whole system like a stranger trying to break it. I will not know what to check, so you check everything, fix what fails, and re-test until it passes. Do not ask me to judge technical results, show me proof in simple terms. HOW TO TALK TO ME: explain every action in short, simple steps, one step at a time, with no technical jargon. Whenever a click is mine, tell me exactly where to click. If I say \"walk me through this click by click,\" do exactly that.\n\nHOW TO REPORT: this exact format, in this exact order, using these exact item names and numbers. My training lesson has a checkbox with the same number and name for every item. You never check my boxes for me: I spot-check your proof and check each box myself.\nFor every item, report ONE of:\n- DONE: you tested it and it works. Give the proof I can spot-check (screenshot, test order, email received, decoded QR, log line) and tell me in one simple sentence how I verify it myself.\n- NEEDS YOU: you cannot finish this check alone. Tell me the exact click or action to take, wait for me, then test again and report DONE or FAIL.\n- FAIL: it does not work. Fix it yourself where you can, tell me exactly what to click where you cannot, then re-test and report again. Never call a FAIL done.\n\nTHE CHECKS:\nYOUR SITE:\n1. Every page opens on phone and computer, no broken links, no placeholder text\n2. My domain, www, and secure https all land on my site correctly\n3. Privacy, terms, refund, and contact pages show MY name and details, no Larry identity anywhere\nBUYER CAPTURE AND CHAT:\n4. Buyer-only capture works: no non-buyer opt-in form; a test purchase saves source, tags, and checkout consent\n5. Unsubscribe/suppression works and stops nurture emails\n6. On-site chat answers correctly, never loops, and escalates only the right things to me\nCHECKOUT: EVERY COMBINATION:\n7. Test purchase: book only ($4.99) charges correctly and delivers\n8. Test purchase: book + audiobook add-on ($4.99 + $12) charges correctly and delivers both\n9. Test purchase: book + $37 companion course charges correctly and delivers both\n10. Test purchase: book + audiobook + $37 course, and declining the upsell also works cleanly\nPAYMENTS SAFETY:\n11. Declined card and cancelled checkout grant no access and no delivery\n12. A duplicate payment notice does not double-deliver or double-charge access\n13. Refunding a test order removes access and tags, and both buyer and I are notified\n14. Stripe webhook endpoint registered in BOTH test mode and live mode for checkout.session.completed, charge.refunded, charge.dispute.created, charge.dispute.updated, and charge.dispute.closed; STRIPE_WEBHOOK_SECRET saved in Supabase Edge Function secrets (updated to the live secret for live mode); Stripe shows successful 200 deliveries\nDELIVERY:\n15. Day-1 delivery email contains exactly what was bought, and every access link works\n16. Delivered book is MY edition: all 19 QR codes at the Scan callouts scan to MY partner link, with linkId, sourceId, and tenantId intact\n17. Audiobook and $37 course access work and carry my partner link; non-buyers cannot reach paid files\n18. Product files (PDF, audiobook, companion course) are in private storage, and a buyer can return later, log back in (magic link or password), and open every product they purchased\nEMAILS:\n19. Emails work both ways: delivery/nurture land in the inbox (not spam) from hello@my-domain, reply-to is hello@my-domain, and a test email TO hello@my-domain forwards into my inbox\n20. Day 1 delivery, Days 2–30 daily nurture, and Day 31+ at-least-twice-weekly continuation are scheduled, with no duplicate sends\n21. Every email carries MY partner link and a working unsubscribe\n22. I get an automatic alert email at my own email on every sale, refund, and dispute, and BREVO_API_KEY is stored in Supabase Edge Function secrets\nPARTNER LINK, SECURITY, LIVE PROOF:\n23. Every partner link on my site and in emails is mine, tracked, and clicks record to me; nothing after the ? was removed or changed, any src tag was added with &src= (never a second ?), and linkId, sourceId, and tenantId stay intact on clicked links and scanned QR codes\n24. No secret keys exposed; visitors cannot read my buyers or orders\n25. One real live purchase on my own card worked end to end, then refunded cleanly\n26. After go-live: live-mode Stripe webhook delivers with 200 responses, and live prices are exactly $4.99 / $12 / $37\n\nTesting rules: use Stripe test mode for every checkout combination first (book $4.99, audiobook add-on $12, companion course $37, prices exact, never pre-checked upsells); verify charge amount, order record, buyer tags, receipt, and Day-1 delivery contains exactly what was bought. Download what a buyer receives: the book must be MY finished edition built from Larry's clean master (no QR codes, no printed URLs, from my Product Library), decode ALL 19 callout QR codes from the delivered file, confirm each equals my partner link character for character, and have me scan-test first, middle, and last. Confirm email authentication (SPF/DKIM/DMARC) passes, sender and reply-to are hello@my-domain, a test email sent TO hello@my-domain forwards into my inbox, and Day 1, Days 2–30, and Day 31+ at-least-twice-weekly nurture are scheduled without duplicates; confirm no non-buyer opt-in form exists. Stripe webhook: confirm the endpoint is registered in test mode for checkout.session.completed, charge.refunded, charge.dispute.created, charge.dispute.updated, and charge.dispute.closed, that STRIPE_WEBHOOK_SECRET is saved in Supabase Edge Function secrets, and that Stripe shows successful 200 deliveries for test payments, refunds, and disputes. Private storage and return access: confirm the PDF, audiobook, and companion-course files sit in private buckets, and that a test buyer can come back later, log back in with the magic link or password, and open every purchased product (Supabase Auth redirect URLs point to my domain). Alerts: confirm an alert email reached my own email for the test sale, the test refund, and a test dispute, and that BREVO_API_KEY is stored in Supabase Edge Function secrets. Tracking tail: open every partner link and decode every QR code, and confirm nothing after the ? changed, any src tag uses &src= (never a second ?), and linkId, sourceId, and tenantId are intact. Ask the chat price, delivery, refund, 'is this a scam,' and something it cannot answer. Search the whole site, emails, and delivered files for 'larry-beacham' and Larry's details, zero results allowed. Confirm no secret keys in page code or repo, anonymous visitors cannot read buyers/orders, a bad-signature payment notice is rejected, and existing email (MX) records are untouched. Live proof only with my approval: one real purchase on my own card for the full stack, verify everything in live mode, refund it, verify the refund. In live mode, confirm the live webhook endpoint is registered for the same five events, STRIPE_WEBHOOK_SECRET was updated to the live signing secret, live deliveries show 200 in Stripe, and live prices are exactly $4.99 / $12 / $37.\n\nVERIFY BEFORE MOVING ON: check each of these yourself and show me proof (a screenshot or a short note of what you saw) before you move to the next step:\n- Stripe webhook: the endpoint is registered in test mode and live mode for checkout.session.completed, charge.refunded, charge.dispute.created, charge.dispute.updated, and charge.dispute.closed, and Stripe shows successful 200 deliveries.\n- Secrets: STRIPE_WEBHOOK_SECRET and BREVO_API_KEY are stored in Supabase Edge Function secrets (the live webhook secret in live mode). Tell me the names only, never the values.\n- Redirect URLs: the Supabase Auth Site URL and redirect URLs point to my domain, so a returning buyer can log back in and open every product they bought.\n- Private storage: the PDF, audiobook, and companion-course files are in private storage buckets, not public ones.\n- Tracking tail: my RYU link keeps everything after the ?, any source tag is joined with &src= (never a second ?), and linkId, sourceId, and tenantId stay intact on clicked links and scanned QR codes (example tail: ?linkId=...&sourceId=...&tenantId=ryupartners).\n- Alert emails: an alert email reaches my own email on every sale, refund, and dispute.\n- Prices: $4.99 book, $12 audiobook add-on, $37 companion course, in test mode and in live mode.\n\nTHE GREEN GATE: while any item is not DONE, say 'NOT READY' and list exactly what is left, never round up, never 'probably fine.' When every item is DONE, remind me to spot-check each proof and check every box green in Lesson 3.10 myself. Only when I tell you every box is green may you say 'READY TO GO LIVE: every check is green,' give me the go-live order, and wait for my explicit 'go' before publishing, switching DNS, or driving traffic. Keep a dated test log of everything.";
+  var GO_LIVE_PROMPT="HOW TO USE THIS PROMPT: nothing to fill in. Copy it and paste it to Muse only after every Lesson 3.10 box is green.\n\nEvery box in my Lesson 3.10 green gate is checked green, I spot-checked your proof myself. This is my explicit go: launch my system now.\n\nPublish/connect the final live pieces on MY accounts (site, domain and https, hello@ email, live checkout and delivery, chat, and my tracked partner link), then verify the public system end to end and show me clear proof: my live site opens, checkout works, delivery email arrives, and my partner link tracks back to me. In live mode, confirm the live Stripe webhook endpoint is registered for checkout.session.completed, charge.refunded, charge.dispute.created, charge.dispute.updated, and charge.dispute.closed, that STRIPE_WEBHOOK_SECRET in Supabase Edge Function secrets is the live-mode signing secret, that Stripe shows successful 200 live deliveries, and that the live prices are exactly $4.99 / $12 / $37. Confirm my partner links and QR codes still carry linkId, sourceId, and tenantId intact. If anything cannot be finished by you alone, tell me the exact click I need to take, then verify again. Do not drive traffic or spend money for me. When it is live and verified, tell me clearly: 'You are live.' Then remind me my next job is Module 4, position the book today.\n\nHOW TO TALK TO ME: explain every action in short, simple steps, one step at a time, with no technical jargon. Whenever a click is mine, tell me exactly where to click. If I say \"walk me through this click by click,\" do exactly that.\n\nVERIFY BEFORE MOVING ON: check each of these yourself and show me proof (a screenshot or a short note of what you saw) before you move to the next step:\n- Stripe webhook: the endpoint is registered in test mode and live mode for checkout.session.completed, charge.refunded, charge.dispute.created, charge.dispute.updated, and charge.dispute.closed, and Stripe shows successful 200 deliveries.\n- Secrets: STRIPE_WEBHOOK_SECRET and BREVO_API_KEY are stored in Supabase Edge Function secrets (the live webhook secret in live mode). Tell me the names only, never the values.\n- Redirect URLs: the Supabase Auth Site URL and redirect URLs point to my domain, so a returning buyer can log back in and open every product they bought.\n- Private storage: the PDF, audiobook, and companion-course files are in private storage buckets, not public ones.\n- Tracking tail: my RYU link keeps everything after the ?, any source tag is joined with &src= (never a second ?), and linkId, sourceId, and tenantId stay intact on clicked links and scanned QR codes (example tail: ?linkId=...&sourceId=...&tenantId=ryupartners).\n- Alert emails: an alert email reaches my own email on every sale, refund, and dispute.\n- Prices: $4.99 book, $12 audiobook add-on, $37 companion course, in test mode and in live mode.";
+  var EMAIL_PROMPT="HOW TO USE THIS PROMPT: copy it, fill in the 3 [FILL THIS IN] spots below, then paste it to Muse.\n\nSet up my public support email for free, I do not know how to do this and I should not have to figure it out.\n\n- My domain: [FILL THIS IN: your domain, for example yourdomain.com]\n- Where I bought it (registrar): [FILL THIS IN: GoDaddy, Porkbun, or other]\n- The inbox I already use (forwarding destination): [FILL THIS IN: your account email, for example Gmail]\n- My public support address: hello@[yourdomain.com]\n\nDo this for me, step by step. HOW TO TALK TO ME: explain every action in short, simple steps, one step at a time, with no technical jargon. Whenever a click is mine, tell me exactly where to click. If I say \"walk me through this click by click,\" do exactly that.\n1. Record my domain, registrar, account email, support address, and forwarding destination in the setup notes you keep for me (I maintain nothing). My account email is for logins; hello@ on my domain is my public support/sender/reply-to address. Never confuse the two.\n2. Set up FREE forwarding so mail sent to hello@ on my domain lands in my existing inbox, using my registrar's free email forwarding or Cloudflare Email Routing where available. No paid mailbox and no email upsell. If my registrar truly has no free forwarding, show me the cheapest mailbox option and wait for my approval, never buy anything.\n3. Back up my current DNS settings before changing anything. Set MX and related records carefully so forwarding works without breaking Brevo email authentication (SPF/DKIM/DMARC, added during the build). Never delete or change records you do not recognize; if something conflicts, stop and explain it to me first.\n4. Guide my exact clicks where a step is mine, and ask only at the exact moments you need my secure access or approval. Never ask for my password in chat; official sign-in/invite flows only.\n5. Test it and show me proof: send a test message to hello@ on my domain and confirm it arrives in my inbox. Have me confirm I saw it. Also confirm the plan for sending: automated email will send from hello@ through Brevo once authenticated in the build; buyer replies forward to my inbox and I reply from there unless I later add a paid mailbox/send-as.\n\nReport back in simple terms: DONE with proof (test email received in my inbox, forwarding destination, records set), or NEEDS YOU with the exact one click I must make, then finish and test again. Keep this in your setup notes so the master build and testing steps verify hello@ sending, reply-to, and forwarding again before go-live.";
+  var DOMAIN_PROMPT="HOW TO USE THIS PROMPT: copy it, fill in the 3 [FILL THIS IN] spots below, then paste it to Muse.\n\nI just bought my domain. Connect it for me, I do not know how to do DNS and I should not have to figure it out.\n\n- My domain: [FILL THIS IN: your domain, for example yourdomain.com]\n- Where I bought it (registrar): [FILL THIS IN: GoDaddy, Porkbun, or other]\n- The inbox I already use, for hello@ forwarding: [FILL THIS IN: your account email, for example Gmail]\n\nDo this for me, step by step. HOW TO TALK TO ME: explain every action in short, simple steps, one step at a time, with no technical jargon. Whenever a click is mine, tell me exactly where to click. If I say \"walk me through this click by click,\" do exactly that.\n1. Record my domain and registrar in the setup notes you keep for me (I maintain nothing). Check the domain's current DNS settings and back them up (screenshot or saved copy) before changing anything, so we can always roll back.\n2. My site is hosted on GitHub Pages in my GitHub repository. If it already exists, make sure GitHub Pages is turned on (repository Settings > Pages) from the hosting branch (main, root folder) and Enforce HTTPS is on, then connect my domain to it now. If it does not exist yet, prepare everything, tell me it is recorded and ready, and connect it as soon as the site is built, do not make me remember to ask again.\n3. Set up the root domain AND the www version so both land on my site, with secure https (the padlock) enforced: set my custom domain in GitHub Pages settings, keep a CNAME file in the repository containing my domain, and turn on Enforce HTTPS. If I have not connected a custom domain yet, verify that my username.github.io address works securely.\n4. Set up my public support address hello@ on my domain with FREE forwarding to my inbox above (registrar free forwarding or Cloudflare Email Routing where available, no paid mailbox or email upsell; if my registrar truly has no free forwarding, show me the cheapest mailbox option and wait for my approval, never buy). Guide my exact clicks, set MX records carefully without breaking anything, and test that mail to hello@ arrives in my inbox. This is the Email step right after this lesson, do it with me there if my site is not built yet.\n5. Add my Brevo email authentication records (SPF, DKIM, DMARC) during the build so my delivery email proves it came from me and stays out of spam. Authentication is not an inbox, forwarding above is what receives mail.\n6. NEVER delete or change existing MX records or any record you do not recognize, those may run my email. If something conflicts, stop and explain it to me before touching it.\n7. Ask me only at the exact moments you need my secure access or my approval, and tell me the exact click to make. Never ask for my password in chat; use official sign-in/invite flows only.\n8. Verify when done and show me proof (a screenshot of my site loading with the padlock): my domain and www both load my site securely, the padlock shows, and email authentication passes. Wait for propagation if needed and re-check, do not call it done until you have proof.\n\nReport back in simple terms: DONE with the proof (what loads, padlock on, email auth passing, hello@ forwarding tested), or NEEDS YOU with the exact one click I must make, then finish and verify. Keep my domain connection in your setup notes so the master build and testing steps check it again.";
+ /* ---- back office ---- */
+ var DATA=null, FLAT=[], CUR=0;
+ function lessonIdOf(l){if(l&&typeof l==='object'&&l.id)return l.id;var t=(l&&typeof l==='object')?l.title:l;var m=/^(\d+)\.(\d+)/.exec(t||'');return m?'lesson-'+m[1]+'-'+m[2]:'';}
+ function doneLessons(){var s={};(DATA.completed_lessons||[]).forEach(function(id){s[id]=true;});return s;}
+ var FINAL_LESSON_ID='lesson-9-5';
+ var CERT_PREVIEW_SVG='<svg viewBox="0 0 792 612" role="img" aria-label="Larry Beacham’s Certified MPS certificate, yours will carry your name" style="display:block;width:100%;height:auto;background:#fcf9f1;border:4px solid #f5a300;border-radius:8px"><rect x="16" y="16" width="760" height="580" fill="#fcf9f1" stroke="#c68f23" stroke-width="3"/><rect x="28" y="28" width="736" height="556" fill="none" stroke="#c68f23"/><text x="396" y="72" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" letter-spacing="4" fill="#0d1b2e">MORTGAGE FREE MOVEMENT</text><line x1="264" y1="88" x2="528" y2="88" stroke="#c68f23" stroke-width="2"/><text x="396" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="bold" fill="#0d1b2e">Certificate of Completion</text><text x="396" y="178" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#5c687c">This certifies that</text><text x="396" y="224" text-anchor="middle" font-family="Georgia,serif" font-size="38" font-weight="bold" fill="#0d1b2e">Larry Beacham</text><text x="396" y="258" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#5c687c">has successfully completed the</text><text x="396" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="#0d1b2e">Remote MPS Certification Training + Launch Kit</text><text x="396" y="322" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#5c687c">and is recognized as a</text><text x="396" y="354" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#c68f23">Certified Remote Mortgage Payoff Specialist (MPS)</text><circle cx="396" cy="455" r="45" fill="#c68f23"/><circle cx="396" cy="455" r="38" fill="#0d1b2e"/><circle cx="396" cy="455" r="33" fill="#f5be48"/><text x="396" y="462" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0d1b2e">MPS</text><text x="172" y="468" text-anchor="middle" font-family="Georgia,serif" font-size="16" fill="#0d1b2e">December 18, 2026</text><line x1="90" y1="478" x2="255" y2="478" stroke="#182b44"/><text x="172" y="500" text-anchor="middle" font-family="Arial" font-size="9" letter-spacing="1" fill="#5c687c">DATE OF COMPLETION</text><text x="620" y="468" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#0d1b2e">Larry Beacham</text><line x1="537" y1="478" x2="702" y2="478" stroke="#182b44"/><text x="620" y="500" text-anchor="middle" font-family="Arial" font-size="9" letter-spacing="1" fill="#5c687c">BEACHAM ENTERPRISES</text><text x="396" y="558" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="3" fill="#c68f23">CERTIFICATE ID MFM-2026-SCQZJCY7</text></svg>';
+ function priorLessonIds(){return FLAT.map(function(x){return lessonIdOf(x.l);}).filter(function(id){return id&&id!==FINAL_LESSON_ID;});}
+ function finalUnlockState(){var prior=priorLessonIds(),done=doneLessons(),n=prior.filter(function(id){return done[id];}).length;var locked=DATA&&typeof DATA.final_lesson_locked==='boolean'?DATA.final_lesson_locked:n<prior.length;return{locked:locked,completed:DATA&&DATA.final_unlock?DATA.final_unlock.completed_prior:n,total:DATA&&DATA.final_unlock?DATA.final_unlock.total_prior:prior.length,remaining:DATA&&DATA.final_unlock?DATA.final_unlock.remaining:prior.length-n};}
+ function isFinalLocked(id){return id===FINAL_LESSON_ID&&finalUnlockState().locked;}
+ function totalLessons(){return FLAT.length;}
+ function refreshProgress(){
+   var done=doneLessons(),n=Object.keys(done).length,total=totalLessons()||1;
+   var pct=Math.round(100*n/total);
+   var txt=document.getElementById('prog-text'),bar=document.getElementById('prog-bar');
+   if(txt)txt.textContent=n+' of '+total+' lessons complete · '+pct+'%';
+   if(bar)bar.style.width=pct+'%';
+   document.querySelectorAll('.les-btn').forEach(function(b){
+     var isDone=!!done[b.dataset.lesson],locked=isFinalLocked(b.dataset.lesson);
+     b.classList.toggle('done',isDone&&!locked); b.classList.toggle('locked',locked); b.setAttribute('aria-disabled',locked?'true':'false'); if(locked)b.title='Locked: complete every lesson above Lesson 8.5 and it will automatically open';
+     var circ=b.querySelector('.circ'); if(circ)circ.textContent=locked?'🔒':(isDone?'✓':'');
+   });
+   document.querySelectorAll('.mod').forEach(function(mod,mi){
+     var m=DATA.modules[mi]; if(!m)return;
+     var ids=m.lessons.map(function(l){return lessonIdOf(l);});
+     var dn=ids.filter(function(id){return done[id];}).length;
+     var meta=mod.querySelector('.mod-meta');
+     if(meta)meta.textContent=dn+' of '+ids.length+' lessons'+(dn===ids.length?' · complete':'');
+     var ic=mod.querySelector('.done-ic'); if(ic)ic.style.display=(dn===ids.length)?'':'none';
+   });
+   updateMarkBtn();
+ }
+ function updateMarkBtn(){
+   var mb=document.getElementById('mark-complete');
+   if(!mb||!FLAT[CUR])return;
+   var lid=lessonIdOf(FLAT[CUR].l),curDone=!!doneLessons()[lid];
+   var hasVideo=!!lessonVideo(FLAT[CUR].l);
+   var mustWatch=hasVideo&&!OPTIONAL_WATCH_LESSONS[lid];
+   var watched=!!(WATCHED[lid]&&WATCHED[lid].completed);
+   mb.classList.toggle('done',curDone);
+   if(curDone){mb.disabled=false;mb.textContent='✓ Lesson complete: tap to undo';}
+   else if(!mustWatch||watched){mb.disabled=false;mb.textContent='Mark lesson complete';}
+   else{mb.disabled=true;mb.textContent='Mark complete: watch the video in full first';}
+   var note=document.getElementById('mark-note');
+   if(note)note.textContent=curDone?'':(mustWatch&&!watched?'The button unlocks when the tracker confirms you watched the video in full.':(lid==='lesson-orientation-homeowner'?'Renters: you can mark this lesson complete and skip right ahead. Homeowners: finishing the video also marks it complete automatically.':(hasVideo?'Finishing the video marks it complete automatically.':'Tap the button when you finish this lesson.')));
+ }
+ async function setLessonComplete(lessonId,complete){
+   if(!DATA.completed_lessons)DATA.completed_lessons=[];
+   var has=DATA.completed_lessons.indexOf(lessonId)>-1;
+   if(complete&&!has)DATA.completed_lessons.push(lessonId);
+   if(!complete)DATA.completed_lessons=DATA.completed_lessons.filter(function(x){return x!==lessonId;});
+   refreshProgress();
+   var s=await window.MFMAuth.ensureSession(false); if(!s)return;
+   try{
+     var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify({action:complete?'complete_lesson':'uncomplete_lesson',lesson_id:lessonId})});
+     var d=await r.json().catch(function(){return{};});
+     if(d&&(d.completed_lessons||d.completed)){
+       var wasLocked=finalUnlockState().locked;
+       DATA.completed=d.completed||DATA.completed;DATA.completed_lessons=d.completed_lessons||DATA.completed_lessons;
+       if(typeof d.final_lesson_locked==='boolean')DATA.final_lesson_locked=d.final_lesson_locked;
+       if(d.final_unlock)DATA.final_unlock=d.final_unlock;
+       if(d.modules)DATA.modules=d.modules;
+       refreshProgress();
+       if(wasLocked&&!finalUnlockState().locked){var keep=CUR;renderApp();go(keep);var pane=document.getElementById('lesson-pane');if(pane){var banner=document.createElement('div');banner.className='unlock-banner';banner.innerHTML='<h3 style="margin:0 0 6px">🎓 Lesson 8.5 just opened!</h3><p style="margin:0 0 12px">You completed everything above it. Your certificate celebration is unlocked.</p><button type="button" id="open-final">Open Lesson 8.5 →</button>';pane.insertBefore(banner,pane.firstChild);document.getElementById('open-final').onclick=function(){go(FLAT.length-1);};}}
+     }
+   }catch(e){/* optimistic UI already updated; server syncs next load */}
+ }
+ async function apiPost(body){
+   var s=await window.MFMAuth.ensureSession(false); if(!s)return null;
+   var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify(body)});
+   if(r.status===401){s=await window.MFMAuth.ensureSession(true);if(!s)return null;
+     r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},body:JSON.stringify(body)});}
+   return r.json().catch(function(){return null;});
+ }
+ function paragraphs(text){
+   var t=String(text||'').trim(); if(!t)return '';
+   // Break long lesson text into readable paragraphs at sentence groups.
+   var parts=t.split(/(?<=[.!?])\s+(?=[A-Z(])/), out=[], buf='';
+   parts.forEach(function(p){buf+=(buf?' ':'')+p; if(buf.length>420){out.push(buf);buf='';}});
+   if(buf)out.push(buf);
+   return out.map(function(p){return '<p>'+esc(p)+'</p>';}).join('');
+ }
+ function renderApp(){
+   var d=DATA, done={}; (d.completed||[]).forEach(function(id){done[id]=true;});
+   FLAT=[]; d.modules.forEach(function(m,mi){m.lessons.forEach(function(l,li){FLAT.push({mi:mi,li:li,m:m,l:l});});});
+   var saved=parseInt(localStorage.getItem('mfm_last_lesson_'+d.email)||'0',10);
+   CUR=(saved>=0&&saved<FLAT.length)?saved:0;
+   document.getElementById('auth-wrap').classList.add('hidden');
+   document.getElementById('foot').classList.add('hidden');
+   document.getElementById('who').textContent=d.email;
+   document.getElementById('signout').classList.remove('hidden');
+   document.getElementById('menu-btn').classList.remove('hidden');
+   var dl=doneLessons(),doneCount=Object.keys(dl).length;
+   var pct=FLAT.length?Math.round(100*doneCount/FLAT.length):0;
+   var side='<aside class="side" id="side"><div class="side-head"><h2>Remote MPS Certification Training + Launch Kit</h2>'
+     +'<div class="fine" id="prog-text">'+doneCount+' of '+FLAT.length+' lessons complete · '+pct+'%</div>'
+     +'<div class="pbar"><i id="prog-bar" style="width:'+pct+'%"></i></div>'
+     +'<input class="search" id="search" type="search" placeholder="Search lessons…" aria-label="Search lessons"></div>';
+   var idx=0;
+   d.modules.forEach(function(m,mi){
+     var mIds=m.lessons.map(function(l){return lessonIdOf(l);});
+     var mDone=mIds.filter(function(id){return dl[id];}).length;
+     side+='<div class="mod" data-mod="'+mi+'"><button type="button" class="mod-btn" data-toggle="'+mi+'"><span class="chev">▸</span><span class="mt">'+esc(m.title)+'<br><span class="mod-meta">'+mDone+' of '+m.lessons.length+' lessons'+(mDone===m.lessons.length?' · complete':'')+'</span></span><span class="done-ic" style="display:'+(mDone===m.lessons.length?'':'none')+'">✓</span></button><div class="lessons">';
+     m.lessons.forEach(function(l){
+       var lid=lessonIdOf(l),isDone=!!dl[lid],locked=lid===FINAL_LESSON_ID&&!!d.final_lesson_locked;
+       side+='<button type="button" class="les-btn'+(isDone&&!locked?' done':'')+(locked?' locked':'')+'" data-idx="'+idx+'" data-lesson="'+lid+'" data-title="'+esc(l.title.toLowerCase())+'" aria-disabled="'+(locked?'true':'false')+'"'+(locked?' title="Locked: complete every lesson above Lesson 8.5 and it will automatically open"':'')+'><span class="circ">'+(locked?'🔒':(isDone?'✓':''))+'</span>'+esc(l.title)+(locked?' 🔒':'')+'</button>'; idx++;
+     });
+     side+='</div></div>';
+   });
+   side+='<div style="padding:16px 18px" class="fine">Education only. Not a lender, broker, bank, debt-relief company, or credit-repair service. No income is guaranteed; results vary. Questions: hello@mortgagesmoke.com or live chat.</div></aside>';
+   var c=document.getElementById('course');
+   c.innerHTML='<div class="app">'+side+'<main class="main"><div class="main-inner" id="lesson-pane"></div></main></div>';
+   c.classList.remove('hidden');
+   c.querySelectorAll('[data-toggle]').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('open');b.querySelector('.chev').textContent=b.parentElement.classList.contains('open')?'▾':'▸';};});
+   c.querySelectorAll('.les-btn').forEach(function(b){b.onclick=function(){go(parseInt(b.dataset.idx,10));document.getElementById('side').classList.remove('show');};});
+   document.getElementById('search').addEventListener('input',function(e){
+     var q=e.target.value.trim().toLowerCase();
+     c.querySelectorAll('.mod').forEach(function(mod){
+       var any=false;
+       mod.querySelectorAll('.les-btn').forEach(function(b){var hit=!q||b.dataset.title.indexOf(q)>-1;b.style.display=hit?'':'none';if(hit)any=true;});
+       mod.style.display=any?'':'none';
+       if(q&&any){mod.classList.add('open');mod.querySelector('.chev').textContent='▾';}
+     });
+   });
+   go(CUR);
+ }
+ function go(i){
+   if(i<0||i>=FLAT.length)return; CUR=i;
+   var item=FLAT[i], d=DATA, done={}; (d.completed||[]).forEach(function(id){done[id]=true;});
+   localStorage.setItem('mfm_last_lesson_'+d.email,String(i));
+   document.querySelectorAll('.les-btn').forEach(function(b){b.classList.toggle('active',parseInt(b.dataset.idx,10)===i);});
+   document.querySelectorAll('.mod').forEach(function(mod,mi){
+     var open=mi===item.mi; mod.classList.toggle('open',open);
+     var ch=mod.querySelector('.chev'); if(ch)ch.textContent=open?'▾':'▸';
+   });
+   var active=document.querySelector('.les-btn.active');
+   if(active&&active.scrollIntoView)active.scrollIntoView({block:'nearest'});
+   var curLidEarly=lessonIdOf(item.l);
+   if(isFinalLocked(curLidEarly)){
+     var st=finalUnlockState(),doneNow=doneLessons(),firstOpen=FLAT.findIndex(function(x){var id=lessonIdOf(x.l);return id!==FINAL_LESSON_ID&&!doneNow[id];});
+     var lockedHtml='<div class="crumb">'+esc(item.m.title)+' · Lesson '+(item.li+1)+' of '+item.m.lessons.length+'</div>'
+       +'<h1>🔒 '+esc(item.l.title)+'</h1>'
+       +'<div class="check" style="background:#fff8e6;border-color:#f5a300;text-align:center"><h3 style="font-size:24px;margin:0 0 10px">Keep going: your certificate is waiting</h3>'
+       +'<p style="font-size:17px;margin:0 auto 14px;max-width:680px">This final section is locked until you complete <strong>everything above it</strong>. You have completed <strong>'+st.completed+' of '+st.total+'</strong> lessons. Finish the remaining <strong>'+st.remaining+'</strong> and Lesson 8.5 will <strong>automatically open</strong> so you can claim your personalized Certified MPS certificate by email.</p>'
+       +'<div class="pbar" style="max-width:680px;margin:14px auto"><i style="width:'+Math.round(100*st.completed/Math.max(1,st.total))+'%"></i></div>'
+       +'<div style="max-width:680px;margin:16px auto">'+CERT_PREVIEW_SVG+'</div>'
+       +'<p class="fine">Larry Beacham’s certificate, yours will have your name on it.</p>'
+       +(firstOpen>=0?'<p><button type="button" id="continue-course">Continue where I left off →</button></p>':'')
+       +'</div><div class="navrow"><button type="button" class="secondary" id="prev">← Previous lesson</button><div class="spacer"></div><button type="button" id="next" disabled>🔒 Locked</button></div>';
+     var lockedPane=document.getElementById('lesson-pane');lockedPane.innerHTML=lockedHtml;window.scrollTo(0,0);
+     var lp=document.getElementById('prev');if(lp)lp.onclick=function(){go(CUR-1);};
+     var cont=document.getElementById('continue-course');if(cont)cont.onclick=function(){go(firstOpen);};
+     return;
+   }
+   var lv=lessonVideo(item.l);
+   var isLastOfModule=item.li===item.m.lessons.length-1;
+   var html='<div class="crumb">'+esc(item.m.title)+' · Lesson '+(item.li+1)+' of '+item.m.lessons.length+'</div>'
+     +'<h1>'+esc(item.l.title)+'</h1>';
+   if(item.m.id==='module-0'){
+     html+='<div class="hb-phone"><div class="hb-txt"><h3>Own a home? See if you qualify.</h3>'
+       +'<p>Before you help other homeowners see their numbers, take a few minutes to see your own.</p>'
+       +'<span class="hb-note">Renting? You can skip this.</span></div>'
+       +'<a class="hb-btn" href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">See If Your Home Qualifies →</a></div>';
+   }
+   if(item.l.id==='lesson-orientation-welcome'){
+     html+='<div class="check" style="background:#fffbeb;border:2px solid #f59e0b;border-radius:14px;padding:18px 20px;margin:14px 0 18px">'
+       +'<h3 style="margin:0 0 6px;color:#0d1b2e">📚 Your personal-use Book, Audiobook &amp; Companion Course are ready now</h3>'
+       +'<p style="margin:0 0 10px">You already have full personal-use access to <strong>The FLIP Method eBook, Audiobook, and Companion Course</strong> (plus your Clean Master PDF for setup) right inside <strong>Your Product Library</strong>. No extra login or purchase needed.</p>'
+       +'<p style="margin:0"><button type="button" onclick="if(window.MFMLibrary){window.MFMLibrary.open();}">Open Your Product Library →</button></p>'
+       +'</div>';
+   }
+   if(lv)html+='<div class="player"><video data-lesson="'+lv.id+'" controls preload="metadata" playsinline src="'+lv.url+'">'+(COURSE_CAPTIONS[lv.id]?'<track kind="captions" label="English" srclang="en" src="'+COURSE_CAPTIONS[lv.id]+'">':'')+'</video><div class="cv-track"><div class="cv-bar"></div></div></div><div class="cv-controls"><button type="button" class="cv-rewind">↺ Back 10 seconds</button><button type="button" class="cv-forward">Forward 10 seconds ↻</button><button type="button" class="cv-restart">Restart</button><span>Drag the timeline forward or back anytime to review, only the parts you actually watch count toward completion.</span></div><p class="cv-label">Watch in full: progress tracked for your completion record · scrub anywhere</p>';
+   var curLid=lessonIdOf(item.l),curDone=!!doneLessons()[curLid];
+   var markLocked=!curDone&&!!lv&&!OPTIONAL_WATCH_LESSONS[curLid]&&!(WATCHED[curLid]&&WATCHED[curLid].completed);
+   var markNoteText=curLid==='lesson-orientation-homeowner'?'Renters: you can mark this lesson complete and skip right ahead. Homeowners: finishing the video also marks it complete automatically.':(lv?'Finishing the video marks it complete automatically.':'Tap the button when you finish this lesson.');
+   html+='<div class="mark-row"><button type="button" class="mark-btn'+(curDone?' done':'')+'" id="mark-complete"'+(markLocked?' disabled':'')+'>'+(curDone?'✓ Lesson complete: tap to undo':(markLocked?'Mark complete: watch the video in full first':'Mark lesson complete'))+'</button><span class="mark-note" id="mark-note">'+(markLocked?'The button unlocks when the tracker confirms you watched the video in full.':markNoteText)+'</span></div>';
+
+   if(curLid==='lesson-orientation-welcome'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>🎓 Your finish line: the Certified MPS certificate</h3>'
+       +'<p style="margin:0 0 12px">This is <strong>Larry Beacham’s actual certificate</strong>, yours will look just like it, with <strong>your name</strong> on it. Final Lesson 8.5 stays locked while you work. Complete every lesson above it and that section <strong>automatically opens</strong>; then enter your full name and your personalized PDF certificate is emailed to you. Picture that email arriving, then keep going, lesson by lesson.</p>'
+       +CERT_PREVIEW_SVG
+       +'<p class="fine" style="margin:8px 0 0">Larry’s certificate. Yours is waiting at Lesson 8.5.</p></div>';
+   }
+   if(curLid==='lesson-9-5'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>🎓 Claim your Certified MPS certificate</h3>'
+       +'<p style="margin:0 0 12px">Congratulations, you did it. Enter your full name <strong>exactly as you want it printed</strong>, and we will email your personalized PDF certificate to your account email'+(d.email?' (<strong>'+esc(d.email)+'</strong>)':'')+'.</p>'
+       +'<div style="background:#0d1b2e;padding:10px;border-radius:10px;margin:0 0 14px"><svg viewBox="0 0 792 612" role="img" aria-label="Sample certificate with blank name line" style="display:block;width:100%;height:auto;background:#fcf9f1"><rect x="16" y="16" width="760" height="580" fill="#fcf9f1" stroke="#c68f23" stroke-width="3"/><rect x="28" y="28" width="736" height="556" fill="none" stroke="#c68f23"/><text x="396" y="72" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" letter-spacing="4" fill="#0d1b2e">MORTGAGE FREE MOVEMENT</text><line x1="264" y1="88" x2="528" y2="88" stroke="#c68f23" stroke-width="2"/><text x="396" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="bold" fill="#0d1b2e">Certificate of Completion</text><text x="396" y="178" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#5c687c">This certifies that</text><line x1="196" y1="228" x2="596" y2="228" stroke="#beae8c" stroke-width="2"/><text x="396" y="258" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#5c687c">has successfully completed the</text><text x="396" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="#0d1b2e">Remote MPS Certification Training + Launch Kit</text><text x="396" y="322" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#5c687c">and is recognized as a</text><text x="396" y="354" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#c68f23">Certified Remote Mortgage Payoff Specialist (MPS)</text><circle cx="396" cy="455" r="45" fill="#c68f23"/><circle cx="396" cy="455" r="38" fill="#0d1b2e"/><circle cx="396" cy="455" r="33" fill="#f5be48"/><text x="396" y="462" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0d1b2e">MPS</text><line x1="90" y1="478" x2="255" y2="478" stroke="#182b44"/><text x="172" y="500" text-anchor="middle" font-family="Arial" font-size="9" letter-spacing="1" fill="#5c687c">DATE OF COMPLETION</text><text x="620" y="468" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#0d1b2e">Larry Beacham</text><line x1="537" y1="478" x2="702" y2="478" stroke="#182b44"/><text x="620" y="500" text-anchor="middle" font-family="Arial" font-size="9" letter-spacing="1" fill="#5c687c">BEACHAM ENTERPRISES</text><text x="396" y="558" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="3" fill="#c68f23">SAMPLE: YOUR NAME GOES HERE</text></svg></div>'
+       +'<label for="cert-name" style="display:block;font-weight:700;margin:0 0 6px">Full name for your certificate</label>'
+       +'<input id="cert-name" type="text" autocomplete="name" maxlength="80" placeholder="Enter your full name exactly as it should appear" style="width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #c9d3e2;border-radius:8px;margin:0 0 10px">'
+       +'<button type="button" id="cert-send" style="line-height:1.35">Email my certificate →</button>'
+       +'<p id="cert-status" role="status" style="margin:10px 0 0"></p>'
+       +'<p class="fine" style="margin:8px 0 0">Your certificate unlocks when every lesson is complete and is sent only to your signed-in account email.</p></div>';
+   }
+   if(curLid==='lesson-9-4'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Open your RYU Partner Community</h3>'
+       +'<p style="margin:0 0 10px">Faceless does not mean alone. You already joined the Replace Your University Partner Community in Module 3, immediately after enrolling in RYU, and introduced yourself to Larry Beacham by direct message. Open that same community here, update Larry in your DM thread, and keep up with ongoing training and updates.</p>'
+       +'<p style="margin:0"><a href="https://www.skool.com/ryu-partner-program-4179/about" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none"><button type="button" style="line-height:1.35">Open the RYU Partner Community \u2192</button></a></p></div>';
+   }
+   
+   if(curLid==='lesson-4-1'){
+     html+='<div class="check" style="background:#f7f9fc;border-color:#c5d0e0"><h3>How every marketing channel is rated (Cost &amp; Difficulty)</h3>'
+       +'<p style="margin:0 0 10px">Just like a restaurant menu uses <strong>$</strong>, <strong>$$</strong>, and <strong>$$$</strong>, every channel in Modules 4 and 5 shows both <strong>Cost</strong> and <strong>Difficulty</strong> so beginners build confidence first and experienced marketers know how to scale hard.</p>'
+       +'<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px">'
+       +'<div style="background:#ecfdf5;border:1px solid #10b981;border-radius:10px;padding:12px"><div style="font-weight:800;color:#065f46;margin-bottom:4px">Start Here · Free to $ · Beginner</div><div style="font-size:13.5px">Craigslist Books ($5/30d), ClassifiedAds.com, Geebo, Pinterest organic pins, search-titled Shorts/Reels/YouTube, local community boards.</div></div>'
+       +'<div style="background:#eff6ff;border:1px solid #3b82f6;border-radius:10px;padding:12px"><div style="font-weight:800;color:#1e40af;margin-bottom:4px">Build Momentum · $ to $$ · Intermediate</div><div style="font-size:13.5px">Nextdoor Business Page &amp; Local Ads ($3 to $10/day), partner placements, niche homeowner &amp; finance newsletter sponsorships ($100 to $250).</div></div>'
+       +'<div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:10px;padding:12px"><div style="font-weight:800;color:#92400e;margin-bottom:4px">Scale Hard · $$ to $$$ · Advanced</div><div style="font-size:13.5px">Google Search Ads, Meta Ads (Special Ad Categories declared), USPS EDDM postcards (~$300/route). Know Lesson 5.5 unit economics first.</div></div>'
+       +'</div></div>';
+   }
+   if(curLid==='lesson-4-homeowners'){
+     var pill=function(txt,bg,fg){return '<span style="display:inline-block;font-size:12px;font-weight:800;padding:2px 8px;border-radius:999px;background:'+bg+';color:'+fg+';margin-right:6px">'+txt+'</span>';};
+     html+='<div class="check" style="background:#fff;border:2px solid #1a2b4a;border-radius:14px">'
+       +'<h3 style="margin:0 0 8px">🍽️ The Homeowner Traffic &amp; Channel Menu</h3>'
+       +'<p style="margin:0 0 12px"><strong>Cost key:</strong> <strong>Free</strong> ($0) · <strong>$</strong> (Under $25/mo) · <strong>$$</strong> ($50 to $250 test) · <strong>$$$</strong> ($250+ scalable paid traffic). Pick 2 Beginner channels first, prove your ?src= tracking, then move up when ready.</p>'
+       +'<h4 style="margin:14px 0 6px;color:#065f46">Tier 1 · Start Here (Free to $ | Beginner)</h4>'
+       +'<ul style="margin:0 0 12px;padding-left:20px">'
+       +'<li style="margin:6px 0">'+pill('$','#dcfce7','#166534')+pill('Beginner','#f1f5f9','#334155')+'<strong>Craigslist For Sale &gt; Books (by dealer)</strong>: $5 per 30-day post, paid repost (no free bumps), phone verification, logged-out ghosting check, homeowner-search title. 2 book sales break even.</li>'
+       +'<li style="margin:6px 0">'+pill('Free','#dcfce7','#166534')+pill('Beginner','#f1f5f9','#334155')+'<strong>Free Secondary Classifieds (ClassifiedAds.com &amp; Geebo)</strong>: real priority after Craigslist (Oodle is mostly an aggregator).</li>'
+       +'<li style="margin:6px 0">'+pill('Free','#dcfce7','#166534')+pill('Beginner','#f1f5f9','#334155')+'<strong>Pinterest Organic Pins</strong>: visual search engine where homeowners plan homes, budgets, and debt payoff. Faceless, free, and pins send traffic for months.</li>'
+       +'<li style="margin:6px 0">'+pill('Free','#dcfce7','#166534')+pill('Beginner','#f1f5f9','#334155')+'<strong>Search-Titled Faceless Shorts, Reels &amp; YouTube</strong>: title around real homeowner questions ("how mortgage interest actually works", "why my mortgage balance barely moves") with your ?src= link in description and pinned comment.</li>'
+       +'<li style="margin:6px 0">'+pill('Free to $','#dcfce7','#166534')+pill('Beginner','#f1f5f9','#334155')+'<strong>Local Community Boards &amp; Bulletins</strong>: permission-based library, church, and HOA boards with a QR code for print.</li>'
+       +'</ul>'
+       +'<h4 style="margin:14px 0 6px;color:#1e40af">Tier 2 · Build Momentum ($ to $$ | Intermediate)</h4>'
+       +'<ul style="margin:0 0 12px;padding-left:20px">'
+       +'<li style="margin:6px 0">'+pill('$ to $$','#dbeafe','#1e40af')+pill('Intermediate','#e0e7ff','#3730a3')+'<strong>Nextdoor Business Page &amp; Local Sponsored Ads</strong>: overwhelmingly homeowner audience. Skip Nextdoor For Sale &amp; Free; use a clean Business Page and test local ads at $3 to $10/day.</li>'
+       +'<li style="margin:6px 0">'+pill('Free to $$','#dbeafe','#1e40af')+pill('Intermediate','#e0e7ff','#3730a3')+'<strong>Partner &amp; Local Newsletter Placements</strong>: permission-based outreach (Module 5) plus paid local homeowner newsletters.</li>'
+       +'<li style="margin:6px 0">'+pill('$$','#dbeafe','#1e40af')+pill('Intermediate','#e0e7ff','#3730a3')+'<strong>Niche Personal-Finance &amp; Local Newsletter Sponsorships</strong>: Paved, beehiiv Ad Network, Swapstack, 6AM City, Patch. Flat upfront cost (~$100 to $250), disclosed, ?src=newsletter-[name] tracked.</li>'
+       +'</ul>'
+       +'<h4 style="margin:14px 0 6px;color:#92400e">Tier 3 · Scale Hard ($$ to $$$ | Advanced)</h4>'
+       +'<ul style="margin:0 0 12px;padding-left:20px">'
+       +'<li style="margin:6px 0">'+pill('$$ to $$$','#fef3c7','#92400e')+pill('Advanced','#fee2e2','#991b1b')+'<strong>Google Search Ads</strong>: exact and phrase match on mortgage-education searches, tight daily caps, conversion tracking, housing/financial policy compliance.</li>'
+       +'<li style="margin:6px 0">'+pill('$$ to $$$','#fef3c7','#92400e')+pill('Advanced','#fee2e2','#991b1b')+'<strong>Meta (Facebook/Instagram) Paid Ads</strong>: MUST declare Special Ad Categories (Housing for home-equity/mortgage topics and Financial products &amp; services as applicable), conversion tracking, strict test caps.</li>'
+       +'<li style="margin:6px 0">'+pill('$$$','#fef3c7','#92400e')+pill('Advanced','#fee2e2','#991b1b')+'<strong>USPS Every Door Direct Mail (EDDM) Postcards</strong>: pure homeowner carrier-route targeting (~$0.44 to $0.55/home, ~$300 for a ~550-home route). Test 1 route max aimed at full-funnel value.</li>'
+       +'</ul>'
+       +'<div style="margin-top:14px;padding:14px 16px;background:#fef2f2;border:2px solid #dc2626;border-radius:10px">'
+       +'<h4 style="margin:0 0 6px;color:#991b1b">⛔ Skip These (Not Recommended)</h4>'
+       +'<ul style="margin:0;padding-left:20px">'
+       +'<li style="margin:5px 0"><strong>Classic Solo Ads (Udimi and similar): Not Recommended.</strong> Those lists are mostly make-money-online and freebie seekers, not homeowners. Click quality is inconsistent, conversion on a $4.99 mortgage-education book is poor, and biz-opp traffic creates refund and compliance noise. Use legitimate niche homeowner/personal-finance newsletter sponsorships (Tier 2) instead.</li>'
+       +'<li style="margin:5px 0"><strong>Native Ad Networks (Taboola/Outbrain) &amp; Incentivized/Click-Farm Traffic:</strong> curiosity clicks with weak buyer intent.</li>'
+       +'<li style="margin:5px 0"><strong>Spam-Posting in Facebook or Nextdoor Groups &amp; Duplicate Amazon KDP Listings:</strong> never spam groups, and sell through your own Stripe checkout on your own site rather than uploading duplicate Amazon listings.</li>'
+       +'</ul></div></div>';
+   }
+   if(curLid==='lesson-5-economics'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>📊 Quick-Reference Unit Economics</h3>'
+       +'<ul style="margin:0;padding-left:20px">'
+       +'<li style="margin:5px 0"><strong>$4.99 eBook net after Stripe (2.9% + $0.30):</strong> about <strong>$4.55</strong> before refunds.</li>'
+       +'<li style="margin:5px 0"><strong>$5 Craigslist post (30 days):</strong> breaks even at just <strong>2 book sales</strong>.</li>'
+       +'<li style="margin:5px 0"><strong>Paid finance/homeowner clicks:</strong> often <strong>$1.00+ per click</strong>, so one front-end book buyer can cost <strong>$20 to $60</strong>.</li>'
+       +'<li style="margin:5px 0"><strong>Why paid ads work only with full-funnel math:</strong> count the $4.99 ebook + <strong>$12 audiobook</strong> + <strong>$37 companion course</strong> + <strong>$1,000 RYU back end</strong> (never guaranteed), always with strict daily caps and ?src= tracking.</li>'
+       +'</ul></div>';
+   }
+   if(curLid==='lesson-5-5'){
+     html+='<div class="check" style="background:#eff6ff;border-color:#2456a6"><h3>🛡️ Paid Traffic Pre-Flight Checklist</h3>'
+       +'<ul style="margin:0;padding-left:20px">'
+       +'<li style="margin:5px 0"><strong>Meta Ads:</strong> declare Special Ad Categories (<strong>Housing</strong> for home-equity/mortgage angles and <strong>Financial products and services</strong> as applicable) before launching, or risk fast rejections and account restrictions.</li>'
+       +'<li style="margin:5px 0"><strong>Google Search:</strong> exact and phrase match only, tight daily caps, conversion tracking, respect housing/financial targeting limits.</li>'
+       +'<li style="margin:5px 0"><strong>Nextdoor Business Ads ($ to $$):</strong> Business Page only ($3 to $10/day suggested start); never Nextdoor For Sale &amp; Free.</li>'
+       +'<li style="margin:5px 0"><strong>Newsletter Sponsorships ($$):</strong> Paved, beehiiv Ad Network, Swapstack, 6AM City, Patch (~$100 to $250 flat test, ?src=newsletter-[name]).</li>'
+       +'<li style="margin:5px 0"><strong>Skip Classic Solo Ads (Udimi):</strong> MMO/freebie-seeker lists, not homeowners.</li>'
+       +'</ul></div>';
+   }
+   if(curLid==='lesson-4-5'){
+     html+='<div class="check" style="background:#eef6ff;border-color:#2456a6"><h3>Optional deeper dive: two videos worth your time</h3>'
+       +'<p style="margin:0 0 10px">Not required to finish this lesson. If you want to go deeper, these are the two we recommend: one on SEO (getting found in search) and one on planning social posts without starting from scratch every week. Apply what fits the faceless model, signposts to your book page, batched in advance, judged by clicks and sales.</p>'
+       +'<div style="display:flex;gap:12px;flex-wrap:wrap">'
+       +'<a href="https://www.youtube.com/watch?v=EJj4CpzawPI" target="_blank" rel="noopener" style="flex:1 1 260px;display:flex;text-decoration:none"><button type="button" style="width:100%;text-align:left;line-height:1.35">▶ SEO: Learn 80% of SEO in 14 Minutes<br><span style="font-weight:600;font-size:13px">Ahrefs · about 14 minutes · search intent, keywords, on-page basics</span></button></a>'
+       +'<a href="https://www.youtube.com/watch?v=wmkUM2Edm6A" target="_blank" rel="noopener" style="flex:1 1 260px;display:flex;text-decoration:none"><button type="button" class="secondary" style="width:100%;text-align:left;line-height:1.35">▶ Social: The Social Content Planning System<br><span style="font-weight:600;font-size:13px">HubSpot Marketing · about 11 minutes · pillars, calendar, batching</span></button></a>'
+       +'</div></div>';
+   }
+   if(curLid==='lesson-orientation-homeowner'){
+     html+='<div class="check hb-lesson"><h3>🏡 Own a home? See if you qualify first</h3>'
+       +'<ul><li>You do not need to own a home to do this business. If you rent, mark this lesson complete and go to the next lesson.</li><li>Homeowners: you are about to help other homeowners see how much of a 30-year mortgage goes to interest. See your own numbers first.</li><li>Going through the process yourself shows you firsthand how Replace Your University\'s team treats every homeowner you refer.</li><li>Replace Your University provides education and coaching. It is not a lender.</li></ul>'
+       +'<p style="margin:14px 0 4px"><a href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer"><button type="button" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">See If Your Home Qualifies →</button></a></p>'
+       +'<p class="fine" style="margin:6px 0 0">Quick, and zero obligation. Renting? Mark this lesson complete and head to the next lesson.</p></div>';
+   }
+   if(curLid==='lesson-orientation-agency'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Optional: Done For You agency setup: $67 one-time</h3>'
+       +'<p style="margin:0 0 6px">Not required, you set up your accounts and your own Muse builds everything from the master prompt. This is for MPSs who are scared of the tech, non-technical, or want to leverage their time selling. We build everything on your own accounts and test it end to end, so your site goes live working.</p>'
+       +'<p class="fine agency-status" id="agency-status">Purchase first; right after payment you will land on a thank-you page with a short Debra video and intake form. Once your intake, account invites, verified RYU link, and Stripe activation are complete, allow up to 2 business days, you will receive an email when your site is ready.</p>'
+       +'<p style="margin:10px 0 4px"><strong>Refund policy: once your site has been built, the $67 fee is non-refundable, because custom setup work has been performed specifically for your business and accounts, and that completed work cannot be returned or resold.</strong></p>'
+ +'<p style="margin:14px 0 4px"><button type="button" id="agency-buy" class="agency-buy" style="font-size:17px;padding:15px 26px">Yes, build it for me ($67)</button> '
+       +'<a href="/agency-setup/intake/"><button type="button" class="secondary">Already purchased? Open my intake form</button></a></p></div>';
+   }
+   if(curLid==='lesson-orientation-ryu'){
+     html+='<div class="check" style="background:#eef6ff;border-color:#2456a6"><h3>Your two Replace Your University links</h3>'
+       +'<p style="margin:0 0 6px"><strong>Partner enrollment (gold button):</strong> this is how you enroll as a partner; the full walkthrough is the Module 3 partner step. <strong>Immediately after you join RYU</strong> (here or in Module 3), join the RYU Partner Community with the community button and DM Larry Beacham introducing yourself. Do not join the community before you are an RYU partner. Your own partner link is then connected into your book and system so homeowners who come through you track back to you for back-end sales.</p>'
+       +'<p style="margin:0 0 6px"><strong>Homeowner process (navy button):</strong> if you are a homeowner yourself, take the journey too, watch the payoff-strategy video, understand the process firsthand, and if you qualify you could potentially be positioned to pay off your mortgage in as little as 7 years.</p>'
+       +'<p style="margin:14px 0 4px;display:flex;gap:12px;flex-wrap:wrap">'
+       +(LARRY_RYU_LINK?'<a href="'+esc(LARRY_RYU_LINK)+'" target="_blank" rel="noopener"><button type="button" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">1 · Enroll as a partner →</button></a>':'')
+       +'<a href="https://www.skool.com/ryu-partner-program-4179/about" target="_blank" rel="noopener"><button type="button" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">2 · After joining RYU: Partner Community →</button></a>'
+       +(LARRY_RYU_HOMEOWNER_LINK?'<a href="'+esc(LARRY_RYU_HOMEOWNER_LINK)+'" target="_blank" rel="noopener"><button type="button" style="font-size:17px;padding:15px 26px;background:#0d1b2e;color:#ffffff">Homeowner: start the payoff process →</button></a>':'')
+       +'</p>'
+       +((!LARRY_RYU_LINK&&!LARRY_RYU_HOMEOWNER_LINK)?'<p class="fine">Larry\'s links for this step are being connected, ask Debra in the chat and she will point you to them.</p>':'')
+       +'</div>';
+   }
+   var enrollBtn=function(label,url,primary){
+     var style='font-size:16px;padding:14px 20px;min-width:210px;flex:1 1 210px'+(primary?';background:#f5a300;color:#1a1200':'');
+     var isMuse=url===LARRY_MUSE_REFERRAL_LINK;
+     var btnLabel=isMuse?(label+' + copy code '+LARRY_MUSE_REFERRAL_CODE):label;
+     var copyAttr=isMuse?' onclick="try{navigator.clipboard.writeText(\''+LARRY_MUSE_REFERRAL_CODE+'\')}catch(e){}" title="Opens Muse join and copies referral code '+LARRY_MUSE_REFERRAL_CODE+'"':'';
+     return url?'<a href="'+esc(url)+'" target="_blank" rel="noopener"'+copyAttr+' style="flex:1 1 210px;display:flex"><button type="button" style="'+style+';width:100%">'+btnLabel+' →</button></a>'
+               :'<button type="button" disabled style="'+style+';opacity:.55;cursor:not-allowed">'+label+', link being connected</button>';
+   };
+   var ENROLL={
+     'lesson-3-5':['Get your domain at GoDaddy','https://www.godaddy.com/domains?itc=plp_domain_search','YOUR MOVE: click the gold GoDaddy button, search your name, pick the .com, choose 1 YEAR ONLY, decline every upsell (no hosting, builder, email, or security add-ons), keep auto-renew ON, and register in your own name. GoDaddy renews a .com at about $22.99/year, prefer flat ~$11.81/year pricing? Use the Porkbun button beside it. Already own a domain? Sign in at your registrar and confirm it is in your name. Do NOT buy an email package, the very next lesson (Email step) sets up hello@yourdomain.com free, forwarding to your inbox.'],
+     'lesson-3-7':['Create GitHub account','https://github.com/signup','Muse will build and host your site inside your own GitHub account. Sign up with your account email, the existing email you control. Then stop; Muse builds later.'],
+     'lesson-3-8':['Create Supabase account','https://supabase.com/dashboard','Create your account with your account email and one project for this business, in your own name. Then stop, you do not need API keys or settings now; Muse will ask and guide you securely when building.'],
+     'lesson-3-9':['Create Brevo account','https://www.brevo.com/','Create your account with your account email (the email you control). Then stop, Muse will prompt and guide you through your sending address and access securely at build time.'],
+    'lesson-3-10':['Create Stripe account','https://dashboard.stripe.com/register','Create your account with your account email, activate payments with your own identity, bank, and tax details, and confirm you can take payments and receive payouts. Then stop, Muse installs checkout later.'],
+    'lesson-3-ryu':['1 · Enroll as a RYU partner',LARRY_RYU_LINK,'Step 1: Join Replace Your University\'s partner program through Larry\'s link, free to join, no purchase required. This partner account is what pays your $1,000 back end, and your personal homeowner referral link from inside it is what Muse puts behind your QR code in the clean master book from your Product Library (blank square at each of the 19 Scan callouts) and connects through your system. <strong>Step 2, immediately after joining RYU:</strong> join the RYU Partner Community with the second button and DM Larry Beacham introducing yourself. The community invitation belongs here, with your RYU enrollment.']
+   };
+   var ENROLL_GUIDES={"lesson-3-7": ["GitHub", ["Open github.com/signup with the button below, sign up with your account email (your existing email, like Gmail)", "Enter your account email", "Create a strong, unique password (password manager), never share it", "Choose a clean username: your business name", "Complete the human verification", "Enter the launch code from your email", "Turn on two-factor authentication + save recovery codes", "Stop here, Muse builds inside this account later"]], "lesson-3-8": ["Supabase", ["Open Supabase with the button below and sign up", "Account email (your existing email, like Gmail) + strong password, or continue with GitHub", "Verify your email", "Click New project, name it for your business, save the password only if the screen asks", "Wait for your project to open", "Stop here, you do not need API keys or settings now; Muse will ask and guide you securely when building"]], "lesson-3-9": ["Brevo", ["Open brevo.com with the button below, Sign up free", "Account email (your existing email, like Gmail) + strong password, or Google", "Answer the profile questions honestly", "Verify your email to activate", "Stop here, Muse will prompt and guide you through your sending address, email approval, and access securely at build time"]], "lesson-3-10": ["Stripe", ["Open Stripe registration with the button below", "Account email (your existing email, like Gmail), legal name, strong password, country", "Verify your email", "Click Activate payments: owner only", "Business + identity details, exactly as documented", "Bank account for payouts + tax details", "Confirm you can take payments and receive payouts, then stop; Muse installs checkout later"]], "lesson-3-ryu": ["Replace Your University partner program", ["Open Larry's partner link with the button below, free to join, no purchase required", "Click Get Started FREE", "Complete your partner details: legal name, account email (your existing email), strong password (password manager)", "Verify your email if prompted, then sign in", "Copy your homeowner referral link exactly as issued", "Give that link to Muse later when Muse asks, do not connect it yourself", "Complete payout details: $1,000 per qualifying client, paid weekly by direct deposit", "Immediately after joining RYU: join the RYU Partner Community (second button below), find Larry Beacham, and DM him introducing yourself as a Remote MPS who just joined RYU"]]};
+   if(curLid==='lesson-3-muse-intro'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Meet Muse: enroll here first</h3>'
+       +'<p style="margin:0 0 6px">Muse is your AI builder: you direct in simple terms, review, and approve, Muse builds and tests everything. Little secret: this whole training platform was built by Muse, directed by Larry. The same builder is about to build yours. Click the gold button, join Muse, then redeem Larry\'s code below within 48 hours. Muse is the platform, Larry named his assistant Ace; name yours whatever you like.</p>'
+       +'<p style="margin:14px 0 4px;display:flex;gap:12px;flex-wrap:wrap">'
+       +enrollBtn('Enroll in Muse',LARRY_MUSE_REFERRAL_LINK,true)
+       +'</p>'
+       +MUSE_REFERRAL_NOTE
+      +'<div style="margin-top:14px;padding:14px 16px;background:#eef6ff;border:2px solid #2456a6;border-radius:10px"><h4 style="margin:0 0 6px">Your First 5 Minutes in Muse</h4>'
+       +'<p style="margin:0 0 6px">Never used an AI assistant before? No problem. Here is everything you need, with no tech words.</p>'
+       +'<ol style="margin:0 0 6px;padding-left:22px">'
+       +'<li style="margin:5px 0"><strong>Start a new chat.</strong> Open Muse (the app, or muse.ai in your browser) and sign in. Click <strong>New chat</strong> (sometimes a plus sign or a pencil icon). A chat is just a conversation: you type, Muse answers.</li>'
+       +'<li style="margin:5px 0"><strong>Copy, then paste a prompt.</strong> First, in this course, click the gold <strong>Copy</strong> button under a prompt. Then, in Muse, click inside the message box at the bottom of the chat and paste the prompt you copied (on a phone, press and hold, then tap Paste; on a computer, press Ctrl+V or Cmd+V), fill in any blanks in [brackets], and press <strong>Send</strong> (the arrow button).</li>'
+       +'<li style="margin:5px 0"><strong>Attach your Product Library files.</strong> Click the <strong>paperclip</strong> (upload) icon or the <strong>+</strong> button next to the message box, then click <strong>Upload</strong> or <strong>Choose files</strong> if asked, choose the files you downloaded from <strong>Your Product Library</strong> (the clean master PDF, the audiobook, and the companion-course videos and worksheets), wait until each file shows as attached, then send.</li>'
+       +'<li style="margin:5px 0"><strong>When Muse asks to connect to, or be invited into, one of your accounts:</strong> say yes only through that account\'s own official invite or sign-in screen, and never type a password or secret key into the chat.<ul style="margin:4px 0 0;padding-left:20px">'
+       +'<li style="margin:3px 0"><strong>GitHub:</strong> accept the collaborator or app invitation Muse sends, or sign in on GitHub\'s own page when Muse asks.</li>'
+       +'<li style="margin:3px 0"><strong>Supabase:</strong> accept the invite to your organization or sign in on Supabase\'s own page, using the project you created.</li>'
+       +'<li style="margin:3px 0"><strong>Brevo:</strong> approve the connection Muse requests, or follow the secure step Muse shows you for the API key, without pasting the key into chat.</li>'
+       +'<li style="margin:3px 0"><strong>Stripe:</strong> approve the connection or access Muse requests on Stripe\'s own page.</li>'
+       +'<li style="margin:3px 0"><strong>Domain registrar:</strong> sign in on your registrar\'s own page when Muse asks, and approve only the change it explains to you.</li>'
+       +'</ul></li></ol>'
+       +'<p style="margin:6px 0 0">If anything looks unfamiliar, just type to Muse: <strong>&quot;Walk me through this click by click.&quot;</strong> Muse then tells you exactly what to click, one click at a time.</p></div>'
+      html+='<div class="check dfy-stuck" style="background:#f7f9fc;border-color:#c5d0e0">'
+       +'<p style="margin:0 0 6px"><strong>Feeling stuck? Let our team build it for you for $67.</strong> This is optional: the Done For You full site setup clones Larry\'s exact setup onto your own accounts, connects your RYU partner link, and tests it end to end.</p>'
+       +'<p style="margin:8px 0 0"><a href="/agency-setup/"><button type="button" class="secondary">Let our team build it for you ($67)</button></a> '
+       +'<a href="/agency-setup/intake/"><button type="button" class="secondary">Already purchased? Open my intake form</button></a></p></div>';
+       +'<p class="fine">Done? Next lesson (3.3) has the enrollment links for your other platform accounts, GitHub, Supabase, Brevo, Stripe, domain, and RYU. You create those yourself; Muse does the building afterward, by secure invite.</p>'
+       +'</div>';
+   } else if(curLid==='lesson-3-3'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>You set up every other account yourself, in this order</h3>'
+       +'<p style="margin:0 0 6px">You already enrolled in Muse in the Meet Muse lesson just before this one. Now you personally create each remaining account, Muse does not open accounts for you. Order: domain (3.4), Email step (hello@yourdomain.com, set up free by Muse), GitHub (3.5), Supabase (3.6), Brevo (3.7), Stripe (3.8), and your RYU partner account, following each enrollment walkthrough video. Muse connects afterward, by secure invite, to build.</p>'
+       +'<p style="margin:0 0 6px"><strong>Three emails, three jobs:</strong> (1) <strong>Account email</strong>: the existing email you control (Gmail is fine); use it to enroll everywhere, never buy a mailbox to sign up. (2) <strong>Support email</strong>: hello@yourdomain.com, your public address in footers, receipts, and reply-to; Muse sets it up free in the Email step, forwarding to your inbox. (3) <strong>Brevo sending</strong>: that same hello address, authenticated by Muse during the build so automated email lands in the inbox.</p>'
+       +'<p style="margin:14px 0 4px;display:flex;gap:12px;flex-wrap:wrap">'
+       +enrollBtn('3 · Create GitHub account','https://github.com/signup')
+       +enrollBtn('4 · Create Supabase account','https://supabase.com/dashboard')
+       +enrollBtn('5 · Create Brevo account','https://www.brevo.com/')
+       +enrollBtn('6 · Create Stripe account','https://dashboard.stripe.com/register')
+       +enrollBtn('1 · Get your domain','https://www.godaddy.com/domains?itc=plp_domain_search')
+       +enrollBtn('7 · Enroll as RYU partner',LARRY_RYU_LINK)
+       +'</p>'
+       +'<p class="fine">Already have an account or domain? Sign in and confirm it is in your name instead of creating a duplicate. Replace Your University is separate from the build platforms and there is nothing to build inside it, but you enroll as a partner yourself; the full walkthrough is the partner step in this module, and immediately after joining RYU there you join the Partner Community and DM Larry.</p>'
+       +'</div>';
+   } else if(curLid==='lesson-3-4'){
+     var MASTER_PROMPT="HOW TO USE THIS PROMPT: copy it, fill in every [FILL THIS IN] spot in the list below, attach the files listed there, then paste it all to Muse. Leave nothing blank: if you do not know an answer yet, Muse will ask you.\n\nYou are my builder. I am a new Remote MPS building my faceless Mortgage Free Movement\nbook business, modeled on Larry Beacham's book site at mortgagefreemovement.com, \nsame model and structure, rebuilt on MY accounts, MY domain, MY business name, and\nMY links. I am not technical. Never assume I know what to ask. Lead me step by step,\none decision at a time, in short, simple steps with no technical jargon, and tell me exactly what to click when a\nstep is mine.\n\nMY INPUTS (fill in every [FILL THIS IN] spot; if any is blank, ask me before building, never invent one):\n- My full name: [FILL THIS IN: your full name]\n- My business name: [FILL THIS IN: your business name, or leave blank to use your full name]\n- My domain (or \"free GitHub Pages address\"): [FILL THIS IN: your domain]\n- My registrar (where I bought it): [FILL THIS IN: GoDaddy, Porkbun, or other]\n- My account email (the existing email I control, used for account logins): [FILL THIS IN: your account email]\n- My support email: hello@ followed by my domain above (nothing to fill in here; set up free in the Email step, forwarding to my account inbox, verify it still works; if it is not set up yet, set it up free before building email)\n- Forwarding destination inbox: [FILL THIS IN: the inbox that receives your hello@ mail]\n- My mailing address for privacy/terms footers: [FILL THIS IN: your mailing address]\n- My Replace Your University homeowner link, pasted exactly as issued (the Watch Overview + Book A Call link, ending in ?linkId=...&sourceId=...&tenantId=ryupartners): [FILL THIS IN: paste your Watch Overview link]\n- My one-sentence homeowner message (from Module 2): [FILL THIS IN: your one-sentence message]\n- My refund terms for the book/audio/course: [FILL THIS IN: your refund terms]\n- Files I am attaching (download all 3 packages from the \"Download these 3 packages to give Muse\" box in my Product Library): Larry's clean FLIP Method book PDF with NO QR codes\n  and NO printed web addresses (the clean master from my Product Library in\n  the course back office, \"Your clean master for setup\", 126 pages), audiobook\n  files, homeowner companion-course files (all 11 companion-course videos and their worksheets, downloaded from my Product Library), book cover image (use the current cover at https://mortgagefreemovement.com/assets/flip-method-cover.svg everywhere the book cover appears: book page, checkout, upsell, and the buyer download/access page above the ebook download button). If I have not\n  downloaded the clean master yet, STOP and send me to my Product Library to\n  get it, never substitute an edition carrying Larry's QR codes or printed\n  mortgagefreemovement.com addresses. If the audiobook or companion-course files are missing, STOP\n  and send me to my Product Library, where every companion-course video and worksheet now has its own Download button. If any other file is missing, STOP\n  and ask.\n\nHOW TO TALK TO ME: explain every action in short, simple steps, one step at a time, with no technical jargon. Whenever a click is mine, tell me exactly where to click. If I say \"walk me through this click by click,\" do exactly that.\n\nVERIFY BEFORE MOVING ON: check each of these yourself and show me proof (a screenshot or a short note of what you saw) before you move to the next step:\n- Stripe webhook: the endpoint is registered in test mode and live mode for checkout.session.completed, charge.refunded, charge.dispute.created, charge.dispute.updated, and charge.dispute.closed, and Stripe shows successful 200 deliveries.\n- Secrets: STRIPE_WEBHOOK_SECRET and BREVO_API_KEY are stored in Supabase Edge Function secrets (the live webhook secret in live mode). Tell me the names only, never the values.\n- Redirect URLs: the Supabase Auth Site URL and redirect URLs point to my domain, so a returning buyer can log back in and open every product they bought.\n- Private storage: the PDF, audiobook, and companion-course files are in private storage buckets, not public ones.\n- Tracking tail: my RYU link keeps everything after the ?, any source tag is joined with &src= (never a second ?), and linkId, sourceId, and tenantId stay intact on clicked links and scanned QR codes (example tail: ?linkId=...&sourceId=...&tenantId=ryupartners).\n- Alert emails: an alert email reaches my own email on every sale, refund, and dispute.\n- Prices: $4.99 book, $12 audiobook add-on, $37 companion course, in test mode and in live mode.\n\nACCOUNTS AND ACCESS: non-negotiable:\n- I set up every account myself: Muse, domain, GitHub, Supabase, Brevo, Stripe, and\n  my Replace Your University partner account. You never create accounts for me,\n  never complete identity/tax/bank verification, and never approve payments.\n- Connect to my accounts only through official invite, collaborator, connector, or\n  secure-vault sign-in flows. Explain each permission in clear terms before I approve it.\n- Never ask for passwords or secret keys in chat. Secrets (Stripe secret key,\n  Supabase service-role key, Brevo API key, webhook secrets) live server-side only, \n  never in page code, never in the public repo. Browser-safe publishable keys only in config.\n- Everything you build is mine, on my structure. No subdomain of anyone else's site,\n  no shared/central system that dies if someone else shuts down.\n\nTHE OFFER: exact, do not change prices:\n- The FLIP Method - eBook: $4.99, instant PDF delivery.\n- The FLIP Method - Audiobook add-on at checkout: $12 (order bump, clear yes/no, never pre-checked).\n- The FLIP Method - Companion Course upsell after purchase: $37 one-time, explicit accept\n  AND equally clear decline. Charge only with explicit consent. No subscription,\n  no trial, no hidden fees, no fake countdowns or scarcity.\n- I keep 100% of these sales through my own Stripe (before Stripe fees/taxes).\n- I may resell The FLIP Method - eBook, authorized add-on(s) including The FLIP Method - Audiobook, and The FLIP Method - Companion Course ($37). I may NEVER resell or share the Remote MPS training I am taking, it must\n  not appear anywhere on my site.\n\nBUILD ALL OF THIS, in this order, showing me a private preview and getting my\napproval before publishing anything or changing DNS:\n\n1. PLAN FIRST. Before building, give me: page list, database tables, emails, chat\n   behavior, checkout/upsell flow, partner-link tracking, and a test checklist.\n   Flag every decision that is mine. You keep the setup notes (sometimes called a build log), \n   that is your job, not mine; I maintain nothing. Write down every account,\n   web address, product, price, list, and decision, plus where each secret\n   lives (names only, never values), and update the notes as you go so\n   pauses, fixes, and testing never lose track.\n\n2. PAGES (mobile-first, balanced typography, no orphan words, readable type,\n   my business name on every page, one clear call to action per page):\n   - Book sales page: who it helps, the mortgage-interest problem, what the book\n     teaches chapter by chapter (honest, no hype), $4.99 price, what they get and\n     how it is delivered, audiobook add-on mention, $37 companion-course mention,\n     FAQ, free loan calculator (amount/rate/years sliders showing payment,\n     interest vs principal, total interest), buy button, on-site chat, footer\n     disclaimers. Education only; not a lender/broker/advisor; no guaranteed\n     savings, payoff date, enrollment, or income; results vary; I may be\n     compensated if a homeowner enrolls through our preferred partner.\n   - Checkout page: order summary with exact prices, then Stripe hosted Checkout\n     (card details never touch my site), success and cancel paths.\n   - Upsell page for the $37 companion course with accept/decline.\n   - Thank-you page: confirms purchase, says the delivery email is coming and from\n     what sender, gives the tracked next step to our preferred partner.\n   - Access/delivery page: purchased items unlocked (ebook download, audiobook play/download, companion-course stream/worksheets); any unpurchased audiobook ($12) or companion course ($37) shows locked with an unlock button to secure Stripe checkout tied to the buyer token/email, and after payment they return to the same page with it unlocked (webhook merges the order, never restarts nurture). Never serve signed links for unpurchased items.\n   - Privacy, terms, refund, disclaimer, contact pages: what is collected, which\n     processors handle it (Stripe, Supabase, Brevo, chat), my support email and\n     mailing address, final-legal-terms-govern line.\n   - SEO/social basics: page titles, descriptions, share image, favicon.\n   - Every link carries source tracking (?src=) so I can see where sales come from.\n   - TRACKING TAIL PROTECTION (my RYU partner link): my RYU link already contains a ? followed by\n     linkId, sourceId, and tenantId. NEVER remove or alter anything after the ? in my RYU link.\n     If you add a src tag to my RYU link, ALWAYS append it with &src= (never a second ?), for example\n     ...?linkId=...&sourceId=...&tenantId=ryupartners&src=thankyou. Before calling this step done,\n     verify that linkId, sourceId, and tenantId remain intact on every clicked partner link and every\n     scanned QR code.\n\n3. BACKEND (my Supabase): buyers and orders tables (name, email, items, amount,\n   source, tags, checkout consent, status) with row-level security, NO non-buyer\n   email opt-in or lead-capture form anywhere on my book site; checkout is the\n   only capture point, and nobody anonymous can read buyers or orders. Edge\n   Functions for checkout creation and the Stripe webhook. Webhook must verify\n   the Stripe signature, be idempotent (a duplicate event never double-delivers),\n   mark orders paid, handle refund and chargeback (revoke access/tags, notify me),\n   and trigger delivery. Rate-limit and honeypot the public forms.\n   PRIVATE STORAGE: store the PDF book, the audiobook files, and the companion-course videos and\n   worksheets in PRIVATE Supabase Storage buckets (never public buckets). Serve them only through\n   short-lived signed links, and only to buyers who purchased that item.\n   BUYER RETURN ACCESS: give buyers a clear way to come back later (the next day or next week) and\n   log back in with a magic link or a password, using my support email as the sender where email is\n   involved. Configure the Supabase Auth Site URL and redirect URLs (Authentication > URL\n   Configuration) for my domain (and my github.io address if I have no domain yet), so login links\n   always return buyers to my access page and never to localhost or an error page. Test it: a buyer\n   signs out or returns later, logs back in, and opens every product they purchased.\n\n4. STRIPE (my account): products/prices $4.99 / $12 / $37, hosted Checkout,\n   recognizable statement descriptor, email receipts, success/cancel URLs,\n   webhook events for paid/refunded/chargeback. Test mode first, live mode only\n   when I approve go-live. List exactly what I must click in Stripe myself.\n   WEBHOOK ENDPOINT, BOTH MODES: register the Stripe webhook endpoint (my Supabase webhook Edge\n   Function URL) for exactly these events: checkout.session.completed, charge.refunded,\n   charge.dispute.created, charge.dispute.updated, and charge.dispute.closed. Do this in BOTH test\n   mode and live mode (live mode at go-live, with my approval).\n   SIGNING SECRET: save the endpoint's webhook signing secret as STRIPE_WEBHOOK_SECRET in my Supabase\n   Edge Function secrets for test mode, and update STRIPE_WEBHOOK_SECRET to the live-mode signing\n   secret when switching to live mode (the test and live secrets are different).\n   VERIFY: in Stripe, confirm successful webhook deliveries with a 200 response in test mode, and\n   after switching to live mode confirm 200 deliveries again and confirm the live prices are exactly\n   $4.99 / $12 / $37.\n\n5. EMAIL (my Brevo): sender AND reply-to are my support email hello@[my domain]; verified sender on my domain with SPF/DKIM/DMARC passing. Authentication alone is not an inbox: confirm free forwarding from hello@ to my destination inbox works (test message received) before launch, set MX carefully without breaking Brevo records, and never buy a mailbox without my approval. Automated mail sends from hello@ via Brevo; manual replies may come from my own inbox unless I later add a mailbox/send-as, state that honestly in your setup notes;\n   buyer list with tags for book/audio/course; Day-1 delivery email containing\n   exactly what they bought (book only, book+audio, and/or companion course, \n   one email, correct access buttons, my RYU link); then the 30-day book-buyer\n   nurture series, one email a day (heaviest/freshest), then Day 31+ continuation\n   at least twice weekly built by you in the same voice/flow and approved by me\n   before install, never monthly, never a non-buyer sequence, every email\n   carrying MY RYU link, referral\n   disclosure, education/no-guarantee footer, and working unsubscribe. Upsell\n   purchases merge into the series, never restart it. Show me every email for\n   approval before it can send. Never enable a second sender/automation on the\n   same list, no duplicate emails.\n   ALERTS TO ME: configure an automated alert email to MY own email (my account email) on every sale,\n   every refund, and every dispute/chargeback, showing the order, items, and amount. Store\n   BREVO_API_KEY in my Supabase Edge Function secrets (never in page code or the repo), and verify\n   during testing that the sale, refund, and dispute alerts actually arrive in my inbox.\n\n6. ON-SITE CHAT: answers routine homeowner questions about the book, price,\n   delivery, and next step in a warm human tone with tappable options; never\n   promises savings, payoff dates, enrollment, or income; logs every conversation;\n   escalates to my support email only for payment failures, complaints, legal or\n   refund disputes, locked-out access, or an explicit request to talk to me.\n   It must never loop, never invent answers, and never mention the Remote MPS\n   training, the $100 course, or any setup offer.\n\n7. ADD MY QR CODE TO THE CLEAN BOOK: handled here, inside this build; there\n   is no separate QR step for me to do. Larry provides a clean master edition\n   of the book (in my Product Library) with NO QR codes and NO printed web\n   addresses so my own code can be added. First inspect the file I gave you\n   and prove it is that clean master: report the page count (126) and confirm\n   it contains ZERO QR codes, zero printed URLs (no \"mortgagefreemovement\",\n   no \"http\", no \".com\" in the text), and no \"larry-beacham\" link anywhere.\n   If it contains any QR code or printed Larry URL, STOP and send me to my\n   Product Library for the clean master, do not cover, replace, or work\n   around someone else's codes. If my RYU link is missing or contains\n   \"larry-beacham,\" STOP and ask for my correct link. PLACEMENT IS ALREADY\n   MARKED: the clean master has exactly 19 blank squares, one at each \"Scan\"\n   callout (chapter ends and the class/calculator/call callouts), on PDF\n   pages 7, 11, 16, 21, 26, 30, 35, 42, 55, 69, 70, 75, 83, 89, 95, 99, 105,\n   114, and 115. Each blank square is 68.4 x 68.4 points at x=71.7 to 140.1,\n   immediately left of the Scan text. Place a QR code containing MY RYU link,\n   exactly as issued, filling each blank square (keep a white quiet zone\n   inside the square), with a clickable link annotation to my link over the\n   same square, and change nothing else, no text (the \"Scan the code...\"\n   line stays), layout, page count, or other links. Show me a placement\n   preview (first, middle, and last callout) for approval before finalizing.\n   Never shrink or reflow the book. Save\n   as FLIP-Method-MY-EDITION.pdf. Verify before installing: decode ALL 19 QR\n   codes in the finished file and confirm each equals my link character for\n   character; confirm no \"larry-beacham\" link and no printed\n   mortgagefreemovement.com address remains anywhere; page count unchanged\n   at 126; render first/middle/last callout pages clean with nothing\n   overlapping. Report codes added, page numbers, and each verification\n   result, and have me scan-test first/middle/last with my phone. Install MY\n   finished edition in checkout delivery; disable every path serving Larry's\n   edition or the clean no-QR edition. Confirm audiobook and\n   companion-course delivery carry my RYU link too. Re-run this step from the\n   clean edition any time my RYU link changes.\n\n8. PARTNER LINK EVERYWHERE IT BELONGS: thank-you page, delivery and nurture\n   emails, the QR codes at the 19 Scan callouts you added to my book, audiobook/course delivery, always MY link, exact\n   characters, with source tags. TRACKING TAIL: NEVER remove or alter anything after the ? in my RYU\n   link. ALWAYS append any src tag with &src= (never a second ?). Verify that linkId, sourceId, and\n   tenantId remain intact on both clicked links and scanned QR codes, and show me the decoded result.\n   Nowhere on my site may Larry's name, links,\n   email, or business details appear as if they were mine.\n\n9. CONNECT MY DOMAIN: I bought it myself in Lesson 3.4 and already gave you\n   the domain prompt; if I have not, ask me for my domain and registrar now.\n   I do not do DNS. Back up existing DNS first, never delete MX or\n   unrecognized records, connect root + www to my site with https enforced,\n   add Brevo SPF/DKIM/DMARC, ask me only for secure access/approval at the\n   exact moment needed, and verify domain, www, padlock, and email\n   authentication with proof before calling it done.\n   GITHUB PAGES: host my site on GitHub Pages in my GitHub repository: turn on GitHub Pages\n   (repository Settings > Pages) from the hosting branch (main, root folder), and turn on Enforce\n   HTTPS. For my custom domain, set the custom domain in Pages settings and keep a CNAME file in the\n   repository containing my domain. If I have not connected a custom domain yet, verify that my\n   username.github.io address works securely before calling it done.\n\nRULES FOR THE WHOLE BUILD:\n- Plan first, one reviewed step at a time, private preview before publishing,\n  no DNS or go-live change without my explicit approval.\n- If you need a price, link, term, or decision I have not given you, ask, never\n  invent one. Placeholders stay clearly marked and must be zero before go-live.\n- No income, savings, payoff, or enrollment guarantees anywhere. Conditional\n  language only (\"may,\" \"the right homeowner,\" \"results vary\").\n- After each major step, report: what is done, what is left, what needs my click.\n- When you believe the build is complete, do NOT declare it ready. Tell me to\n  paste the System-Wide Testing Prompt from my training, and run it with me.";
+     var RESCUE_PROMPTS="HOW TO USE THESE PROMPTS: copy the one that fits, fill in its [FILL THIS IN] spot, and paste it to Muse.\n\nSomething is broken:\n\"Something on my book site is broken: [FILL THIS IN: describe what you saw, or paste the error or screenshot]. Diagnose it yourself first, check the page, checkout, webhook,\nSupabase orders, Brevo, and chat logs. Tell me in simple terms what broke, fix\nit, re-run the affected tests from the System-Wide Testing Prompt, and confirm\nwith evidence that it works now. Check whether any real buyer was affected and\ntell me exactly what I need to do for them.\"\n\nA buyer did not get their book/email:\n\"A buyer says they did not receive their purchase: [FILL THIS IN: the buyer's email]. Look up their\norder, confirm payment and what they bought, check delivery email and access,\nresend delivery, and confirm they can open everything. Tell me what went wrong\nand what you changed so it does not happen again.\"\n\nI want a change:\n\"I want this change on my site: [FILL THIS IN: describe the change you want]. Show me a private preview first,\nkeep prices/links/disclaimers exactly as they are unless I say otherwise, and\nafter I approve, publish it and re-test anything the change touches.\"\n\nHOW TO TALK TO ME: explain every action in short, simple steps, one step at a time, with no technical jargon. Whenever a click is mine, tell me exactly where to click. If I say \"walk me through this click by click,\" do exactly that. After any fix, verify the affected webhook, secret, redirect URL, tracking tail, storage, alert email, and price checks again and show me proof.";
+     html+='<div class="check" style="background:#eef6ff;border-color:#2456a6"><h3>Before you paste the master prompt: 3 files to download</h3>'
+       +'<p style="margin:0 0 6px">Open <strong>Your Product Library</strong> (the gold library box in the left menu) and go to the blue box at the top called <strong>&quot;Download these 3 packages to give Muse (Lesson 3.9)&quot;</strong>. Download everything in that box into one folder, then attach those files to Muse with the Master Build Prompt:</p>'
+       +'<ol style="margin:0 0 6px;padding-left:22px"><li style="margin:4px 0"><strong>The clean no-QR book master PDF</strong>, under &quot;Your clean master for setup.&quot;</li><li style="margin:4px 0"><strong>The audiobook</strong> (Download full audiobook).</li><li style="margin:4px 0"><strong>The companion-course files</strong>: all 11 lesson videos and their 11 worksheets, using the <strong>Download video</strong> and <strong>Download worksheet (PDF)</strong> buttons in that same box.</li></ol>'
+       +'<p style="margin:0 0 6px">Check your folder: you should have 24 files (1 PDF, 1 audiobook, 11 videos, 11 worksheets).</p>'
+       +'<p style="margin:8px 0 0"><button type="button" class="secondary" onclick="if(window.MFMLibrary){window.MFMLibrary.open();}">Open my Product Library</button></p></div>';
+      html+='<div class="check dfy-stuck" style="background:#f7f9fc;border-color:#c5d0e0">'
+       +'<p style="margin:0 0 6px"><strong>Feeling stuck? Let our team build it for you for $67.</strong> This is optional: the Done For You full site setup clones Larry\'s exact setup onto your own accounts, connects your RYU partner link, and tests it end to end.</p>'
+       +'<p style="margin:8px 0 0"><a href="/agency-setup/"><button type="button" class="secondary">Let our team build it for you ($67)</button></a> '
+       +'<a href="/agency-setup/intake/"><button type="button" class="secondary">Already purchased? Open my intake form</button></a></p></div>';
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Accounts done? Prompt Muse to build everything</h3>'
+       +'<p style="margin:0 0 6px">You set up every account yourself. Muse\'s job is building. <strong>Step 1:</strong> fill in your inputs at the top of the master prompt, paste it to your Muse, connect access only through official invite/collaborator/connector/secure-vault flows, and approve each permission. Never passwords or secret keys in chat. <strong>The QR code is handled inside this prompt</strong>, the clean master book (no QR codes, no printed web addresses) is in your <strong>Product Library</strong> under "Your clean master for setup." Download it, give Muse that file and your RYU link, and it places your code in the blank square at each of the 19 Scan callouts, verifies every code, and installs your finished edition in delivery. No separate QR lesson, tool, or manual step. Your personal reading copy in the library stays Larry\'s edition, buyers only ever receive your finished edition.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="master-build-copy" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">Copy Prompt 1: Master Build Prompt</button></p>'
+       +'<pre id="master-build-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:340px;overflow:auto"></pre>'
+       +'<p style="margin:14px 0 6px"><strong>Step 2:</strong> when Muse says the build is complete, do not go live yet. Paste the system-wide testing prompt, Muse tests everything like a stranger trying to break it, reports DONE / NEEDS YOU / FAIL item by item, fixes failures, and re-tests. You do not need to know what to check; the prompt checks it all. Your green checkboxes are in Lesson 3.10.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="testing-copy" style="font-size:17px;padding:15px 26px;background:#1a2b4a;color:#fff">Copy Prompt 2: System-Wide Testing Prompt</button></p>'
+       +'<pre id="testing-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:340px;overflow:auto"></pre>'
+       +'<h4 style="margin:16px 0 6px">The green gate lives in Lesson 3.10</h4>'
+       +'<p style="margin:0 0 6px">Muse reports every check DONE with proof, NEEDS YOU with exact steps, or FAIL until fixed and re-tested. Then in <strong>Lesson 3.10</strong> you spot-check behind Muse and check each box green yourself. Every box green there = READY TO GO LIVE. One unchecked box = NOT READY.</p>'
+       +'<p style="margin:14px 0 6px"><strong>Keep these rescue prompts</strong> for later, something broken, a buyer missing their book, or a change you want. You never have to figure out what to say.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="rescue-copy" style="font-size:15px;padding:12px 20px;background:#fff;border:2px solid #1a2b4a;color:#1a2b4a">Copy Prompt 3: Rescue Prompts</button></p>'
+       +'<pre id="rescue-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:260px;overflow:auto"></pre></div>';
+     setTimeout(function(){
+       function wire(btn,pre,text,label){var b=document.getElementById(btn),p=document.getElementById(pre);if(p)p.textContent=text;if(b)b.onclick=function(){try{navigator.clipboard.writeText(text);b.textContent='Copied \u2713, paste it to your Muse';}catch(e){b.textContent='Select the prompt text and copy it';}};}
+       wire('master-build-copy','master-build-prompt',MASTER_PROMPT);
+       wire('testing-copy','testing-prompt',TESTING_PROMPT);
+       wire('rescue-copy','rescue-prompt',RESCUE_PROMPTS);
+     },0);
+   } else if(curLid==='lesson-3-email'){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Email step: copy this prompt to Muse</h3>'
+       +'<p style="margin:0 0 6px"><strong>Three emails, three jobs:</strong> (1) <strong>Account email</strong>: the existing email you control (Gmail is fine); enroll everywhere with it, never buy a mailbox to sign up. (2) <strong>Support email</strong>: hello@yourdomain.com, your public address in footers, receipts, and reply-to. (3) <strong>Brevo sending</strong>: that same hello@ address, authenticated by Muse during the build. Authentication is not an inbox; free forwarding below is what receives mail.</p>'
+       +'<p style="margin:0 0 6px">Copy this prompt, paste it to your Muse, and fill in your domain, registrar, and the inbox you already use. <strong>Muse sets up hello@yourdomain.com free</strong>, forwarding to your inbox, no paid mailbox. Muse guides your exact clicks, protects your existing mail records, and tests that a message to hello@ arrives. You approve; Muse connects.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="email-copy" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">Copy the Email Prompt for Muse</button></p>'
+       +'<pre id="email-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:300px;overflow:auto"></pre>'
+       +'<p class="fine">Cost: $0 with free forwarding. Automated email will send from hello@yourdomain.com through Brevo; buyer replies forward into your inbox and you reply from there. A paid mailbox is optional later, not needed to launch. Done when the test email arrives, then continue to Lesson 3.5 GitHub.</p></div>';
+     setTimeout(function(){var pre=document.getElementById('email-prompt');if(pre)pre.textContent=EMAIL_PROMPT;var btn=document.getElementById('email-copy');if(btn)btn.onclick=function(){try{navigator.clipboard.writeText(EMAIL_PROMPT);btn.textContent='Copied \u2713, paste it to your Muse';}catch(e){btn.textContent='Select the prompt text and copy it';}};},0);
+   } else if(ENROLL[curLid]){
+     var en=ENROLL[curLid];
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Enrollment link for this lesson</h3>'
+       +'<p style="margin:0 0 6px">'+en[2]+'</p>'
+       +'<p style="margin:14px 0 4px;display:flex;gap:12px;flex-wrap:wrap">'+enrollBtn(en[0],en[1],curLid==='lesson-3-4'||curLid==='lesson-3-5')+(curLid==='lesson-3-5'?enrollBtn('Get your domain at Porkbun (~$11.81/yr flat)','https://porkbun.com/',false):'')+(curLid==='lesson-3-ryu'?enrollBtn('2 · After joining RYU: Join the Partner Community','https://www.skool.com/ryu-partner-program-4179/about',true):'')+'</p>'
+        +(curLid==='lesson-3-5'?('<h4 style="margin:20px 0 6px">After you buy: go back to Muse (do not connect it yourself)</h4>'
+        +'<p style="margin:0 0 6px">The moment your domain checkout is done, come back here. Copy this prompt, paste it to your Muse, and fill in your domain and registrar. <strong>Muse connects it</strong>, site records, www, secure https, and Brevo email authentication, now if your site exists, or as soon as it is built. Muse only asks you for secure access or approval at the exact moment it is needed, never deletes your MX/email records, and verifies everything loads securely. You do not figure out DNS.</p>'
+        +'<p style="margin:12px 0 6px"><button type="button" id="domain-copy" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">Copy the Domain Prompt for Muse</button></p>'
+        +'<pre id="domain-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:300px;overflow:auto"></pre>'):'')
+       +(ENROLL_GUIDES[curLid]?('<h4 style="margin:18px 0 8px">Step-by-step: YOU enroll in '+ENROLL_GUIDES[curLid][0]+' yourself (also walked through on screen in the video above)</h4><ol style="margin:0 0 12px;padding-left:22px">'+ENROLL_GUIDES[curLid][1].map(function(st){return '<li style="margin:4px 0">'+esc(st)+'</li>';}).join('')+'</ol><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px">'+ENROLL_GUIDES[curLid][1].map(function(st,i){return '<a href="/assets/enroll/'+curLid+'-enroll-'+(i+1)+'.svg" target="_blank" rel="noopener"><img src="/assets/enroll/'+curLid+'-enroll-'+(i+1)+'.svg" alt="'+esc(ENROLL_GUIDES[curLid][0]+' enrollment step '+(i+1)+': '+st)+'" loading="lazy" style="width:100%;border:1px solid #dde5ef;border-radius:8px;display:block"></a>';}).join('')+'</div><p class="fine">Screen guides: tap any image to enlarge. Screens may vary slightly as platforms update; the steps stay the same. Create every account in your own name; never share passwords or secret keys.</p>'):'')
+       
+       +'</div>';
+     if(curLid==='lesson-3-5')setTimeout(function(){var pre=document.getElementById('domain-prompt');if(pre)pre.textContent=DOMAIN_PROMPT;var btn=document.getElementById('domain-copy');if(btn)btn.onclick=function(){try{navigator.clipboard.writeText(DOMAIN_PROMPT);btn.textContent='Copied \u2713, paste it to your Muse';}catch(e){btn.textContent='Select the prompt text and copy it';}};},0);
+   }
+   if(curLid==='lesson-3-ryu'){
+     html+='<div class="check" style="background:#eef6ff;border-color:#2456a6"><h3>Find your homeowner link: &quot;Watch Overview + Book A Call&quot;</h3>'
+       +'<p style="margin:0 0 6px">Your homeowner link is the <strong>&quot;Watch Overview&quot;</strong> link, shown in Trackdesk as the <strong>Watch Overview + Book A Call</strong> offer. Copy it with these exact clicks:</p>'
+       +'<ol style="margin:0 0 6px;padding-left:22px"><li style="margin:4px 0">Go to <a href="https://ryupartners.trackdesk.com" target="_blank" rel="noopener"><strong>ryupartners.trackdesk.com</strong></a> and sign in. If it emails you a sign-in link (a magic link), open that email and click the link inside.</li><li style="margin:4px 0">In the left menu of Trackdesk, click <strong>Offers</strong>.</li><li style="margin:4px 0">Find <strong>Watch Overview + Book A Call</strong> and click <strong>Get link</strong>.</li><li style="margin:4px 0">Click <strong>Copy link</strong>.</li></ol>'
+       +'<p style="margin:0 0 6px">Your link ends with a question mark and your tracking tail. A correct link looks like this (your own IDs replace the dots):</p>'
+       +'<pre style="white-space:pre-wrap;word-break:break-all;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:12px;font-size:13.5px">https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=...&amp;sourceId=...&amp;tenantId=ryupartners</pre>'
+       +'<p style="margin:0 0 6px">Keep everything after the <strong>?</strong>, including <strong>linkId</strong>, <strong>sourceId</strong>, and <strong>tenantId=ryupartners</strong>. That tail is how RYU knows a homeowner came from you. <strong>Wrong link?</strong> If your link goes to <strong>ryupartners.com/join</strong>, that is the partner sign-up link, not your homeowner link. Go back to Offers and copy <strong>Watch Overview + Book A Call</strong> instead.</p>'
+       +'<p style="margin:0"><strong>Test it:</strong> paste your copied link into a new browser tab and open it. Confirm your payoff-strategy page loads and the full tracking tail is still in the address bar. Then give this exact link to Muse in Lesson 3.9.</p></div>';
+   }
+if(curLid==='lesson-4-2'){
+      var AD_PROMPT="Write my classified ad versions for The FLIP Method - eBook. Ask me anything you still need, then write the versions, do not invent facts.\n\nMY INPUTS (I will fill these in):\n- Platform: [Craigslist / ClassifiedAds.com / Geebo / Locanto / Oodle / Adlandpro / Facebook Group]\n- Category I will post in: [for example Craigslist: For Sale > Books, by dealer]\n- My city/area: [ ]\n- My book page link with this site's source tag: [yoursite.com/?src=____]\n- Character/title limits on this platform, if shown: [ ]\n- My true experience with the book, in my own words (what actually happened, what I genuinely learned, leave blank if none): [ ]\n\nFIRST, CHECK THE RULES: if this platform or category prohibits digital goods/ebooks, outside links, or business listings, STOP and tell me not to post there. Never help me disguise the listing. (Facebook Marketplace and OfferUp prohibit ebook/download listings; Nextdoor For Sale & Free is personal property, not business.)\n\nTHEN WRITE THESE VERSIONS, each tailored to this platform, category, and its character limits, each with a title and body:\n1. BOOKSELLER: clear and direct: I sell this ebook.\n2. EDUCATIONAL: leads with the question homeowners actually ask about mortgage interest, teaches one idea, then the offer.\n3. SHORT: tight version for small limits.\n4. MY STORY / RECOMMENDATION: first person, ONLY from the true experience I gave you above. If I left it blank, ask me what actually happened and what I learned before writing this version; if I have no personal experience, write an honest educational recommendation instead and label it that way. Never invent a review, rating, savings amount, payoff result, or testimonial.\n\nEVERY VERSION MUST SAY, PLAINLY:\n- Digital ebook, delivered by email after checkout on my site, no physical book ships\n- Real price: $4.99\n- I am the seller (disclose my seller relationship wherever the platform requires it)\n- My source-tagged link above, exactly as given\n- Education only, not financial advice; no payoff is promised or guaranteed\n\nNEVER INCLUDE: income or opportunity language, recruiting, guaranteed savings/payoff/enrollment, fake scarcity or deadlines, invented testimonials or ratings, keyword stuffing, or a misleading price. The full description must live inside the ad itself; the link is only where checkout happens.\n\nFinish with a short pre-post checklist for this platform: category, city, one ad only, renewal rule, and what to log (site, category, city, renewal date, source tag).";
+      html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Post here: every site, its category, direct link</h3>'
+        +'<p style="margin:0 0 6px"><strong>Post in this order:</strong></p>'
+        +'<ol style="margin:0 0 10px;padding-left:22px">'
+        +'<li style="margin:4px 0"><strong>Craigslist ($ · Beginner)</strong>: For Sale &gt; <strong>Books</strong>, <strong>by dealer</strong> ($5 US paid category, live 30 days, reposting is a new $5 paid post with no free bumps), closest city only, phone verification on new accounts, homeowner-search title, full description in the ad. Never post in Gigs or Services &gt; Financial. Check your ad logged out immediately after posting and at 48 hours to catch ghosting. At ~$4.55 net per book after Stripe, 2 book sales break even.</li>'
+        +'<li style="margin:4px 0"><strong>ClassifiedAds.com</strong>: Items for Sale › <strong>Books &amp; Magazines</strong>, your local area.</li>'
+        +'<li style="margin:4px 0"><strong>Geebo</strong>: <strong>Merchandise</strong> in your local city (books/media subcategory if shown); a human reviews your ad first.</li>'
+        +'<li style="margin:4px 0"><strong>Locanto</strong>: Music, Movies &amp; Books › <strong>Books</strong> (Non-Fiction Books if shown), local.</li>'
+        +'<li style="margin:4px 0"><strong>Oodle (Low priority)</strong>: mostly a classifieds aggregator fed by partner listings, so Craigslist, ClassifiedAds.com, and Geebo are your real priority. Only test Oodle if the form gives a clean website field.</li>'
+        +'<li style="margin:4px 0"><strong>Adlandpro</strong>: most specific Books/Education category shown; link in its <strong>Website field</strong>, not repeated in the description.</li>'
+        +'</ol>'
+        +'<p style="margin:14px 0 4px;display:flex;gap:12px;flex-wrap:wrap">'
+        +enrollBtn('1 · Craigslist','https://www.craigslist.org/',true)
+        +enrollBtn('2 · ClassifiedAds.com','https://www.classifiedads.com/')
+        +enrollBtn('3 · Geebo','https://geebo.com/')
+        +enrollBtn('4 · Locanto','https://www.locanto.com/')
+        +enrollBtn('5 · Oodle','https://www.oodle.com/')
+        +enrollBtn('6 · Adlandpro','https://www.adlandpro.com/')
+        +'</p>'
+        +'<h4 style="margin:18px 0 6px">Skip these three for the ebook</h4>'
+        +'<ul style="margin:0 0 10px;padding-left:22px">'
+        +'<li style="margin:4px 0"><strong>Facebook Marketplace</strong>: downloadable digital content is prohibited; do not list the ebook there. A Facebook <em>Group</em> post only where group rules or an admin clearly allow product posts.</li>'
+        +'<li style="margin:4px 0"><strong>OfferUp</strong>: eBooks and digital goods are explicitly prohibited.</li>'
+        +'<li style="margin:4px 0"><strong>Nextdoor For Sale &amp; Free</strong>: neighbors selling personal property, not business listings; never disguise the book as a personal item. (Nextdoor <em>Business Page</em> and Local Sponsored Ads are a separate legitimate Intermediate channel covered in Lesson 4.9 and Lesson 5.6.)</li>'
+        +'</ul>'
+        +'<p style="margin:14px 0 4px;display:flex;gap:12px;flex-wrap:wrap">'
+        +enrollBtn('Facebook Marketplace (policy, do not list ebook)','https://www.facebook.com/marketplace/')
+        +enrollBtn('OfferUp (ebooks prohibited)','https://offerup.com/')
+        +enrollBtn('Nextdoor (personal property only)','https://nextdoor.com/')
+        +'</p>'
+        +'<h4 style="margin:18px 0 6px">Let Muse write your ad</h4>'
+        +'<p style="margin:0 0 6px">Copy this prompt, paste it to your Muse, and fill in the platform, category, city, and your source-tagged link. Muse writes several honest versions, bookseller, educational, short, and my-story. The my-story version uses <strong>only your true experience</strong>: Muse asks what actually happened and what you learned, and never invents a review, rating, or result.</p>'
+        +'<p style="margin:12px 0 6px"><button type="button" id="ad-copy" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">Copy the Classified Ad Prompt for Muse</button></p>'
+        +'<pre id="ad-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:340px;overflow:auto"></pre>'
+        +'<p class="fine">Every listing: digital ebook, no physical book ships, real $4.99, real cover, you disclose you are the seller, that site&rsquo;s own ?src= tagged link, education only, no payoff/income/opportunity claims. Publish, click-verify the source tag lands, log site/category/city/renewal date.</p></div>';
+      setTimeout(function(){var pre=document.getElementById('ad-prompt');if(pre)pre.textContent=AD_PROMPT;var btn=document.getElementById('ad-copy');if(btn)btn.onclick=function(){try{navigator.clipboard.writeText(AD_PROMPT);btn.textContent='Copied ✓, paste it to your Muse';}catch(e){btn.textContent='Select the prompt text and copy it';}};},0);
+    }
+   if(curLid==='lesson-3-13'){
+     var gateChecked={}; (DATA.gate_checked||[]).forEach(function(id){gateChecked[id]=true;});
+     try{var lg=JSON.parse(localStorage.getItem('mfm_gate_'+DATA.email)||'[]');lg.forEach(function(id){gateChecked[id]=true;});}catch(e){}
+     var gateTotal=0; GATE_GROUPS.forEach(function(g){gateTotal+=g[1].length;});
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Step 1: Give Muse the testing prompt</h3>'
+       +'<p style="margin:0 0 6px">Copy this prompt and paste it to your Muse. Muse tests everything, site, buyer capture, every checkout combination, delivery, emails, chat, partner link, and a real test purchase, and reports back item by item: <strong>DONE</strong> with proof you can spot-check, <strong>NEEDS YOU</strong> with the exact click to take, or <strong>FAIL</strong> until it is fixed and re-tested. Muse never checks your boxes for you.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="gate-testing-copy" style="font-size:17px;padding:15px 26px;background:#1a2b4a;color:#fff">Copy the Testing Prompt for Muse</button></p>'
+       +'<pre id="gate-testing-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:300px;overflow:auto"></pre></div>';
+     html+='<div class="check" style="background:#f4fbf6;border-color:#2e9e5b"><h3>Step 2: Spot-check behind Muse, then check each box green</h3>'
+       +'<p style="margin:0 0 6px">This is a two-key system: <strong>Muse tests and shows proof; you verify and check.</strong> Go behind Muse, open the page, look at the email, scan the code, try the link. Check a box only when Muse reported DONE <em>and</em> you saw it work yourself. The box turns green and stays saved to your account. If something does not work, leave it unchecked and tell Muse what you saw; Muse fixes it and tests again.</p>'
+       +'<div class="gate-status" id="gate-status" role="status" aria-live="polite"></div>';
+     var gn=0;
+     GATE_GROUPS.forEach(function(g){
+       html+='<h4 class="gate-group">'+esc(g[0])+'</h4>';
+       g[1].forEach(function(it){
+         gn++;
+         var on=!!gateChecked[it[0]];
+         html+='<label class="gate-item'+(on?' checked':'')+'"><input type="checkbox" class="gate-box" data-gate="'+it[0]+'"'+(on?' checked':'')+'><span class="gate-n">'+gn+'.</span><span>'+esc(it[1])+'</span></label>';
+       });
+     });
+     html+='<p class="fine" id="gate-save-note" style="margin-top:12px">Your green boxes save to your account automatically. Unchecking a box reverses it. All '+gateTotal+' green = ready to go live in Lesson 3.11, and even then, Muse waits for your explicit go.</p></div>';
+     setTimeout(function(){
+       var pre=document.getElementById('gate-testing-prompt'); if(pre)pre.textContent=TESTING_PROMPT;
+       var btn=document.getElementById('gate-testing-copy');
+       if(btn)btn.onclick=function(){try{navigator.clipboard.writeText(TESTING_PROMPT);btn.textContent='Copied ✓, paste it to your Muse';}catch(e){btn.textContent='Select the prompt text and copy it';}};
+       var boxes=Array.prototype.slice.call(document.querySelectorAll('.gate-box'));
+       var st=document.getElementById('gate-status'),note=document.getElementById('gate-save-note');
+       function upd(){
+         var n=boxes.filter(function(x){return x.checked;}).length;
+         boxes.forEach(function(x){x.closest('.gate-item').classList.toggle('checked',x.checked);});
+         if(st){st.classList.toggle('ready',n===boxes.length);
+           st.innerHTML=(n===boxes.length?'✓ READY TO GO LIVE: every check is green ('+n+' of '+boxes.length+'). Give Muse your explicit go in Lesson 3.11.':'NOT READY: '+n+' of '+boxes.length+' boxes checked green. '+(boxes.length-n)+' to go.')
+             +'<div class="gate-bar"><i style="width:'+Math.round(100*n/boxes.length)+'%"></i></div>';}
+         try{localStorage.setItem('mfm_gate_'+DATA.email,JSON.stringify(boxes.filter(function(x){return x.checked;}).map(function(x){return x.dataset.gate;})));}catch(e){}
+         return n;
+       }
+       boxes.forEach(function(x){
+         x.onchange=function(){
+           upd();
+           var want=x.checked;
+           apiPost({action:want?'gate_check':'gate_uncheck',gate_id:x.dataset.gate}).then(function(j){
+             if(j&&j.ok){DATA.gate_checked=j.gate_checked||DATA.gate_checked;if(note)note.textContent='Saved to your account ✓, your green boxes will be here when you come back. Unchecking a box reverses it.';}
+             else if(note)note.textContent='Saved on this device, sign-in session could not confirm the server save. Your boxes stay checked here; reopen the lesson to retry.';
+           }).catch(function(){if(note)note.textContent='Saved on this device, server save will retry next time you open this lesson.';});
+         };
+       });
+       upd();
+     },0);
+   }
+   if(curLid==='lesson-3-14'){
+      html+='<p class="fine dfy-stuck" style="margin:10px 0">Gate not green yet? Feeling stuck? Let our team build it for you for $67: <a href="/agency-setup/">Done For You full site setup</a> (<a href="/agency-setup/intake/">already purchased? open my intake form</a>).</p>';
+
+     html+='<div class="check" style="background:#f4fbf6;border-color:#2e9e5b"><h3>Congratulations: setup complete. Give Muse your explicit go</h3>'
+       +'<p style="margin:0 0 6px">All green in Lesson 3.10 means ready, but nothing launches itself. Copy this prompt and paste it to your Muse. Muse publishes and verifies your system live; then you spot-check your own site, checkout, and email with your own eyes.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="go-live-copy" style="font-size:17px;padding:15px 26px;background:#1a2b4a;color:#fff">Copy the Go-Live Prompt for Muse</button></p>'
+       +'<pre id="go-live-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:300px;overflow:auto"></pre>'
+       +'<p class="fine">Already live and verified? You do not need the prompt again. Your next job is Module 4: position the book today and go for your first sale, possible today, never promised.</p></div>';
+     setTimeout(function(){var pre=document.getElementById('go-live-prompt');if(pre)pre.textContent=GO_LIVE_PROMPT;var btn=document.getElementById('go-live-copy');if(btn)btn.onclick=function(){try{navigator.clipboard.writeText(GO_LIVE_PROMPT);btn.textContent='Copied \u2713, paste it to your Muse';}catch(e){btn.textContent='Select the prompt text and copy it';}};},0);
+   }
+
+   if(curLid==='lesson-4-4'){
+     var VIDEO_PROMPT="Create a faceless short video for my Mortgage Free Movement book business.\n\nMy inputs:\n- Hook / homeowner question: [paste one hook from my 12-hook bank]\n- Book page link with source tag: [paste my tagged link, e.g. https://mydomain.com/?src=tiktok-01]\n- Platform: [TikTok / Reels / Shorts / Facebook]\n- Length: [30-45 seconds]\n- Voice: [calm, clear, natural narrator / captions only]\n- Brand colors/fonts: [paste or say \"match my book site\"]\n\nMake 3 versions of the same one idea:\n1. Searched-question version: open with the exact question a homeowner would type.\n2. Myth-versus-fact version: name one common mortgage myth, then correct it plainly.\n3. Worksheet version: walk one worksheet/calculator screen, one number at a time.\n\nFor each version give me:\n- Hook (first 2 seconds, on screen and spoken)\n- Full script, timed scene by scene\n- Storyboard: visual for every line (screen, book page, worksheet, or plain slide, no face, no lifestyle or earnings imagery)\n- Voiceover audio or a captions-only cut, with large readable captions burned in\n- A finished vertical 9:16 video file if you can create/assemble it here; if you cannot render video in this session, give me the script, storyboard, voice file, caption file, and exact step-by-step settings to assemble it in CapCut or Canva free\n- Title, description, and hashtags for the platform, with my tagged book link and this call to action: \"The FLIP Method - eBook is $4.99, instant digital download, link in profile/description.\"\n- AI disclosure wording for the caption/description if the platform requires it for AI voice, avatar, or generated media\n\nRules: non-negotiable:\n- Education only. Conditional language (\"may,\" \"can,\" \"results vary\"). Never promise a payoff date, savings amount, enrollment, approval, or income.\n- No fake testimonial, review, rating, homeowner story, or results screenshot. First-person only if I give you my true experience in writing.\n- Do not present me as a lender, broker, bank, debt-relief company, or financial advisor.\n- Use only visuals, music, fonts, and stock I have rights to use commercially; tell me the source/license for anything you include. No watermarked assets in the final export.\n- Never clone or imitate a real person's voice or face.\n- Keep one idea per video. If a claim needs a source, show the source on screen or remove the claim.\n- End every version with the same next step: the $4.99 book, digital download, tagged link.\n\nThen tell me: which version you recommend posting first and why, what to log (platform, hook, source tag, clicks, book sales), and one small variation to test next.";
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Start with Muse: copy this video prompt</h3>'
+       +'<p style="margin:0 0 6px">No new tool required. Paste this to your Muse with one hook from your 12-hook bank and your source-tagged book link. Muse writes the script and storyboard, then creates or assembles voice, visuals, and captions in a vertical 9:16 video when those capabilities are available, or hands you the script, voice, captions, and exact CapCut/Canva assembly steps. Three versions, conditional claims, no fake results, AI disclosure where the platform requires it.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="video-prompt-copy" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">Copy the Muse Video Prompt</button></p>'
+       +'<pre id="video-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:340px;overflow:auto"></pre></div>';
+     html+='<div class="check" style="background:#eef6ff;border-color:#2456a6"><h3>Optional AI video tools: only if you want polish</h3>'
+       +'<p style="margin:0 0 6px">External tools are optional. Muse first; CapCut or Canva polish only if you want it. Prices checked <strong>Dec 18, 2026</strong> on official pricing pages, prices, credits, and terms can change, so confirm before buying. Free does not always mean commercial use: check watermarks, music, and stock licenses before posting anything that sells.</p>'
+       +'<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:14.5px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:2px solid #2456a6">Tool</th><th style="text-align:left;padding:8px;border-bottom:2px solid #2456a6">Cost</th><th style="text-align:left;padding:8px;border-bottom:2px solid #2456a6">Best use + rights note</th><th style="text-align:left;padding:8px;border-bottom:2px solid #2456a6">Link</th></tr></thead><tbody><tr><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><strong>CapCut</strong></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Free · Pro $19.99/mo</td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Quick edits + captions<br><span class=\"fine\">Free exports usually clean with your own/free assets; Pro assets can watermark or prompt. Commercial use only for materials marked commercial; library music is restricted.</span></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><a href=\"https://www.capcut.com/pricing\" target=\"_blank\" rel=\"noopener\">Official pricing →</a></td></tr><tr><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><strong>Canva</strong></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Free · Pro $18/mo or $144/yr</td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Templates, graphics, simple video<br><span class=\"fine\">Pro content is watermarked on Free. Commercial designs are allowed within the Canva license; never resell library content standalone; music has extra limits.</span></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><a href=\"https://www.canva.com/pricing\" target=\"_blank\" rel=\"noopener\">Official pricing →</a></td></tr><tr><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><strong>Descript</strong></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Free watermarked · Hobbyist $16/mo billed yearly</td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Edit by transcript, captions, voice<br><span class=\"fine\">Free export is 720p with watermark; paid removes it. Check current terms and stock licenses before commercial publishing.</span></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><a href=\"https://www.descript.com/pricing\" target=\"_blank\" rel=\"noopener\">Official pricing →</a></td></tr><tr><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><strong>InVideo</strong></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Basic $9/seat/mo</td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Prompt-to-video, stock, AI models<br><span class=\"fine\">Limited free access may watermark. Terms license generated outputs for commercial use; stock keeps its own license.</span></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><a href=\"https://invideo.io/pricing\" target=\"_blank\" rel=\"noopener\">Official pricing →</a></td></tr><tr><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><strong>Pictory</strong></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">14-day trial · Starter $25/mo billed yearly</td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Script-to-stock-footage video<br><span class=\"fine\">Trial is watermarked; paid removes branding. Stock/music are licensed for use inside your videos; check current terms before ads.</span></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><a href=\"https://pictory.ai/pricing/\" target=\"_blank\" rel=\"noopener\">Official pricing →</a></td></tr><tr><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><strong>HeyGen</strong></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Free watermarked · Creator $29/mo</td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\">Optional AI presenter (not faceless)<br><span class=\"fine\">Free: 3 videos/mo, watermarked. Disclose the AI presenter; clone a voice or likeness only with consent.</span></td><td style=\"padding:8px;border-bottom:1px solid #dde5ef\"><a href=\"https://www.heygen.com/pricing\" target=\"_blank\" rel=\"noopener\">Official pricing →</a></td></tr></tbody></table></div>'
+       +'<p class="fine">HeyGen is an AI presenter, not faceless, use it only if a presenter fits your brand, and disclose it. Never crop or cover a watermark; upgrade, replace the asset, or post Muse\'s version.</p></div>';
+     setTimeout(function(){var pre=document.getElementById('video-prompt');if(pre)pre.textContent=VIDEO_PROMPT;var btn=document.getElementById('video-prompt-copy');if(btn)btn.onclick=function(){try{navigator.clipboard.writeText(VIDEO_PROMPT);btn.textContent='Copied \u2713, paste it to your Muse';}catch(e){btn.textContent='Select the prompt text and copy it';}};},0);
+   }
+
+   if(curLid==='lesson-6-3'||curLid==='lesson-6-5'){
+     var NURTURE_PROMPT="Continue my book-buyer email nurture beyond Day 30. You built my system, so read the existing 30-day campaign and backend first, do not guess.\n\nMy inputs:\n- How many additional emails: [e.g. 24]\n- Cadence: at least twice weekly, [choose days/times, e.g. Tuesday and Friday 10am my time]\n- My Replace Your University homeowner link, exact: [paste]\n- Anything new to emphasize or avoid: [optional]\n\nFirst, report what you found: Day 1 delivery variants, Days 2-30 subjects/themes/voice, sender/reply-to, buyer tags, consent wording, unsubscribe/suppression handling, and how sending is scheduled in Brevo/backend. Flag anything missing before writing.\n\nThen write Day 31 onward for the count I chose, continuing the same voice, book themes, and content flow as the first 30. The first 30 days were daily and heaviest/freshest; this continuation stays at least twice weekly, never monthly. Each email: one mortgage-interest idea taught plainly, one question worth asking, and one clear call to action to speak with Replace Your University to start exploring the mortgage payoff journey. Buyer-only, there is no non-buyer opt-in on my book site, and never add one.\n\nEvery email must carry: my exact RYU link with source tracking, compensation disclosure (I may be compensated if a homeowner enrolls through the partner), education-only conditional language, no payoff/savings/enrollment/income promise, sender/reply-to hello@my-domain, physical mailing address/footer as in the existing series, and a working unsubscribe. Honor existing unsubscribes, spam complaints, and hard-bounce suppression; never re-add suppressed buyers. No fake testimonial, review, rating, homeowner story, or results claim.\n\nShow me every subject line and full email for approval before installing anything. After I approve: install in Brevo/backend so buyers roll from Day 30 into Day 31+ without duplicates, gaps, or restarting; keep buyer tags/source/checkout-consent records intact; test with my own test buyer (schedule, links, disclosure, unsubscribe/suppression, inbox placement); and report DONE with proof or NEEDS YOU with the exact click. Never send to real buyers until I explicitly approve the installed test.";
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Continue beyond Day 30: copy this prompt for Muse</h3>'
+       +'<p style="margin:0 0 6px">Do not stop at Day 30, and do not drop to monthly. The first 30 days are daily, heaviest and freshest; after that keep teaching <strong>at least twice weekly</strong>. Muse reads your existing 30, writes Day 31+ in the same voice and content flow (as many as you choose), shows you every email for approval, then installs and tests it. Buyer-only: no non-buyer opt-in.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="nurture-prompt-copy" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">Copy the Day 31+ Nurture Prompt for Muse</button></p>'
+       +'<pre id="nurture-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:340px;overflow:auto"></pre></div>';
+     setTimeout(function(){var pre=document.getElementById('nurture-prompt');if(pre)pre.textContent=NURTURE_PROMPT;var btn=document.getElementById('nurture-prompt-copy');if(btn)btn.onclick=function(){try{navigator.clipboard.writeText(NURTURE_PROMPT);btn.textContent='Copied \u2713, paste it to your Muse';}catch(e){btn.textContent='Select the prompt text and copy it';}};},0);
+   }
+   if(curLid==='lesson-6-7'){
+     html+='<div class="check" style="background:#eef6ff;border-color:#2456a6"><h3>Do this now: in your own RYU back office</h3>'
+       +'<p style="margin:0 0 6px"><strong>1.</strong> Log in to your RYU site. <strong>2.</strong> In the blue panel on the left, click <strong>Back Office Walkthrough (Video)</strong> and watch it there. <strong>3.</strong> Follow <strong>Step 1: Build Your …</strong>. <strong>Step 2: Join the Partner Community</strong> is the community you already joined in Module 3 right after enrolling in RYU.</p>'
+       +'<p style="margin:12px 0"><a href="https://ryupartners.trackdesk.com" target="_blank" rel="noopener"><button type="button" style="font-size:16px;padding:14px 22px;background:#124391;color:#ffffff">Log in to my RYU back office →</button></a></p>'
+       +'<p style="margin:0 0 6px"><strong>Your Larry thread:</strong> you introduced yourself to Larry Beacham by DM when you joined the Partner Community in Module 3. Keep using that same thread when you need him. If you somehow skipped that step, complete it now and message Larry before moving on.</p>'
+       +'<p style="margin:12px 0"><a href="https://www.skool.com/ryu-partner-program-4179/about" target="_blank" rel="noopener"><button type="button" style="font-size:16px;padding:14px 22px;background:#f5a300;color:#1a1200">Open my RYU Partner Community →</button></a></p>'
+       +'<p class="fine">Never share screenshots showing your balances, links, billing, or personal details.</p></div>';
+   }
+   if(curLid==='lesson-8-1'){
+     var SCORECARD_PROMPT="Build and maintain my Remote MPS scorecard and source log. You built my system, so read my existing records first and tell me what you can and cannot see, never invent a number.\n\nMy inputs:\n- Week ending: [date]\n- Exports/screenshots I am providing: [Stripe payouts/orders, Supabase buyers/orders, Brevo buyer/email stats, RYU dashboard/reports, classified listing list]\n- My placements and source tags: [paste list, or read them from my records]\n\nCreate one scorecard I can review in five minutes, classifieds first:\n1. CLASSIFIEDS: listings live by site (only sites whose rules allow a digital book), renewals due, clicks if available, book sales, audiobook/companion-course attach rate, refunds, gross and net after processor fees, by source tag.\n2. OTHER PLACEMENTS/CONTENT: live placements, clicks, book sales, net, by source tag. Flag every untagged placement; zero untagged is the rule.\n3. BUYER JOURNEY (buyer-only; there is no non-buyer opt-in on my book site): purchases, Day 1 delivery sent, Days 2-30 daily nurture progress, Day 31+ at-least-twice-weekly continuation, RYU next-step clicks, RYU-confirmed enrollments, payouts expected vs. received. Track only stages I can verify in my records or RYU dashboard; label anything unverifiable as NOT VISIBLE instead of estimating it.\n4. CONVERSION BY SOURCE: clicks to book sales, buyers to RYU clicks, RYU clicks to confirmed enrollments.\n5. WEEKLY RECONCILIATION: Stripe payouts vs. orders vs. scorecard net; RYU enrollments vs. weekly payouts; every mismatch listed with amount, date, and likely cause.\n6. DATED ACTIVITY LOG: listings published/renewed, content posted, placements made, tests run, kept current for my business records and guarantee documentation.\n\nThen give me a clear weekly summary: what produced sales, what to renew, what to improve, what to retire after a fair test, the ONE funnel stage to fix this week (no clicks / clicks-no-sales / sales-no-RYU-click / RYU-clicks-no-enrollments), one proposed change, and its fair test window. Conditional language only, never promise sales, enrollments, or income, and never recommend duplicate ads, category stuffing, or stronger claims to fix a stage.\n\nShow me the scorecard and the proof behind every number before I rely on it. Ask me only for exports, screenshots, or approvals you truly need; never ask for passwords or secret keys in chat. Update the same scorecard each week so 30/60/90-day reviews compare cleanly.";
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Your scorecard: copy this prompt for Muse</h3>'
+       +'<p style="margin:0 0 6px">You do not build a complicated spreadsheet by hand. Paste this to your Muse with your Stripe, order, email, classified, and RYU records. Muse builds and maintains the scorecard, source log, weekly reconciliation, and dated activity log, classifieds first, buyer-only journey, zero untagged placements, then names the one funnel stage to fix. You spot-check the proof and decide.</p>'
+       +'<p style="margin:12px 0 6px"><button type="button" id="scorecard-prompt-copy" style="font-size:17px;padding:15px 26px;background:#f5a300;color:#1a1200">Copy the Muse Scorecard Prompt</button></p>'
+       +'<pre id="scorecard-prompt" style="white-space:pre-wrap;background:#fff;border:1px solid #d9e1ee;border-radius:10px;padding:14px;font-size:13.5px;line-height:1.5;max-height:340px;overflow:auto"></pre></div>';
+     setTimeout(function(){var pre=document.getElementById('scorecard-prompt');if(pre)pre.textContent=SCORECARD_PROMPT;var btn=document.getElementById('scorecard-prompt-copy');if(btn)btn.onclick=function(){try{navigator.clipboard.writeText(SCORECARD_PROMPT);btn.textContent='Copied \u2713, paste it to your Muse';}catch(e){btn.textContent='Select the prompt text and copy it';}};},0);
+   }
+   var SETUP_DFY=['lesson-3-3','lesson-3-5','lesson-3-email','lesson-3-7','lesson-3-8','lesson-3-9','lesson-3-10','lesson-3-ryu','lesson-3-4','lesson-3-13'];
+   if(curLid==='lesson-3-13'){
+      html+='<div class="check dfy-stuck" style="background:#f7f9fc;border-color:#c5d0e0">'
+       +'<p style="margin:0 0 6px"><strong>Feeling stuck? Let our team build it for you for $67.</strong> Not green yet? This is optional: the Done For You full site setup clones Larry\'s exact setup onto your own accounts, connects your RYU partner link, and tests it end to end.</p>'
+       +'<p style="margin:8px 0 0"><a href="/agency-setup/"><button type="button" class="secondary">Let our team build it for you ($67)</button></a> '
+       +'<a href="/agency-setup/intake/"><button type="button" class="secondary">Already purchased? Open my intake form</button></a></p></div>';
+   }
+   if(SETUP_DFY.indexOf(curLid)>-1){
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Too difficult? Order the full site setup: Done For You, $67 one-time</h3>'
+       +'<p style="margin:0 0 6px">At any point in these setup steps, if it feels too difficult, you do not have to push through alone. Order the Done For You full site setup and we will clone Larry\'s exact setup onto your own accounts (your domain, GitHub, Supabase, Brevo and Stripe), install the book, audiobook add-on and companion-course upsell with your RYU partner link connected, and test it end to end so your site goes live working. Not required: the account lessons plus the master prompt let your own Muse build it for you.</p>'
+       +'<p class="fine agency-status">Purchase first; right after payment you will land on a thank-you page with a short Debra video and intake form. Once your intake, account invites, verified RYU link, and Stripe activation are complete, allow up to 2 business days, you will receive an email when your site is ready.</p>'
+       +'<p style="margin:10px 0 4px"><strong>Refund policy: once your site has been built, the $67 fee is non-refundable, because custom setup work has been performed specifically for your business and accounts, and that completed work cannot be returned or resold.</strong></p>'
+ +'<p style="margin:14px 0 4px"><button type="button" class="agency-buy" style="font-size:17px;padding:15px 26px">Order the full site setup: build it for me ($67)</button> '
+       +'<a href="/agency-setup/intake/"><button type="button" class="secondary">Already purchased? Open my intake form</button></a></p></div>';
+   }
+   html+='<div class="notes">'+paragraphs(item.l.point)+'</div>';
+   if(isLastOfModule){
+     html+='<div class="check"><h3>'+esc(item.m.title.split(/[:]/)[0].trim())+' checklist</h3><ul>'
+       +(item.m.checklist||[]).map(function(x){return '<li>'+esc(x)+'</li>';}).join('')+'</ul>'
+       +'<div class="complete-row"><label><input type="checkbox" id="mod-complete" '+(done[item.m.id]?'checked':'')+((!done[item.m.id]&&item.m.lessons.some(function(l){return !doneLessons()[lessonIdOf(l)];}))?' disabled':'')+'> I completed this module and its checklist</label>'+((!done[item.m.id]&&item.m.lessons.some(function(l){return !doneLessons()[lessonIdOf(l)];}))?' <span class="fine">(unlocks when every lesson in this module is complete)</span>':'')+'</div></div>';
+   }
+   html+='<div class="navrow"><button type="button" class="secondary" id="prev" '+(i===0?'disabled':'')+'>← Previous lesson</button><div class="spacer"></div>'
+     +(i<FLAT.length-1?'<button type="button" id="next">'+(isFinalLocked(lessonIdOf(FLAT[i+1].l))?'🔒 Final lesson locked':'Next lesson →')+'</button>':'<button type="button" id="next" disabled>Final lesson ✓</button>')+'</div>';
+   var pane=document.getElementById('lesson-pane'); pane.innerHTML=html;
+   window.scrollTo(0,0);
+   var v=pane.querySelector('video[data-lesson]');
+   if(v)initVideo(v,d.email,function(id){setLessonComplete(id,true);});
+   var mb=document.getElementById('mark-complete');
+   if(mb)mb.onclick=function(){var doneNow=!!doneLessons()[curLid];if(!doneNow&&lv&&!(WATCHED[curLid]&&WATCHED[curLid].completed))return;setLessonComplete(curLid,!doneNow);};
+
+   var certBtn=document.getElementById('cert-send');
+   if(certBtn)certBtn.onclick=async function(){
+     var input=document.getElementById('cert-name'),st=document.getElementById('cert-status');
+     var name=(input.value||'').trim().replace(/\s+/g,' ');
+     if(name.length<3){st.textContent='Enter your full name exactly as you want it printed.';input.focus();return;}
+     certBtn.disabled=true;certBtn.textContent='Preparing your certificate…';st.textContent='';
+     try{
+       var sess=await window.MFMAuth.ensureSession(false);
+       if(!sess)throw new Error('Please sign in again, then claim your certificate.');
+       var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+sess.access_token},body:JSON.stringify({action:'issue_certificate',full_name:name})});
+       var d2=await r.json().catch(function(){return{};});
+       if(!r.ok||!d2.ok)throw new Error(d2.error||'We could not email your certificate just now. Please try again.');
+       st.innerHTML='🎓 <strong>Congratulations!</strong> Your certificate was emailed to <strong>'+esc(d2.email||d.email||'your account email')+'</strong>. Certificate ID: '+esc(d2.certificate_id||'');
+       certBtn.textContent='Certificate emailed ✓';
+     }catch(e){st.textContent=e.message||'We could not email your certificate just now. Please try again.';certBtn.disabled=false;certBtn.textContent='Email my certificate →';}
+   };
+   var agencyBtns=pane.querySelectorAll('.agency-buy');
+   if(agencyBtns.length){
+     var agencyCall=async function(payload){
+       var s3=await window.MFMAuth.ensureSession(false);
+       var r=await fetch(SB+'/functions/v1/agency',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+(s3?s3.access_token:KEY)},body:JSON.stringify(payload)});
+       return {ok:r.ok,data:await r.json().catch(function(){return{};})};
+     };
+     agencyCall({action:'status'}).then(function(r){
+       if(r.data.ok&&r.data.order&&r.data.order.status!=='cancelled'){
+         pane.querySelectorAll('.agency-status').forEach(function(el){el.textContent='✓ Purchased: order '+r.data.order.order_number+' ('+r.data.order.status.replace(/_/g,' ')+'). '+(r.data.order.intake_submitted_at?'Intake received.':'Please complete your intake form.');});
+         agencyBtns.forEach(function(b){b.textContent='Open my intake form';});
+       }
+     }).catch(function(){});
+     agencyBtns.forEach(function(ab){
+       var label=ab.textContent;
+       ab.onclick=async function(){
+         if(/intake/i.test(ab.textContent)){location.href='/agency-setup/intake/';return;}
+         location.href='/agency-setup/';
+       };
+     });
+   }
+   var prev=document.getElementById('prev'),next=document.getElementById('next');
+   if(prev)prev.onclick=function(){go(CUR-1);};
+   if(next&&i<FLAT.length-1)next.onclick=function(){go(CUR+1);};
+   var box=document.getElementById('mod-complete');
+   if(box)box.onchange=async function(){
+     var s2=await window.MFMAuth.ensureSession(false); if(!s2)return;
+     var r=await fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s2.access_token},body:JSON.stringify({action:box.checked?'complete':'uncomplete',module_id:item.m.id})});
+     var resp=await r.json().catch(function(){return{};});
+     if(resp&&resp.ok){d.completed=resp.completed||[];d.completed_lessons=resp.completed_lessons||[];}
+     renderAppKeep();
+   };
+ }
+ function renderAppKeep(){var keep=CUR;renderApp();go(keep);}
+ async function loadCourse(retried){
+   if(AUTH_PENDING)return;
+   if(window.MFMAuth.passwordSetupRequired()){showPasswordSetup();return;}
+   var s=await window.MFMAuth.ensureSession(false); if(!s||!s.access_token)return;
+   var r=await fetch(SB+'/functions/v1/course-content',{headers:{apikey:KEY,Authorization:'Bearer '+s.access_token}});
+   var d=await r.json().catch(function(){return{};});
+   if(!r.ok||!d.ok){
+     if(r.status===401&&!retried){var refreshed=await window.MFMAuth.ensureSession(true);if(refreshed)return loadCourse(true);}
+     if(d.code==='no_access')show(d.error);
+     else if(r.status===401){window.MFMAuth.clearSession();show('Your session has expired. Sign in again with your checkout email and saved password, or tap Forgot password to reset it.');}
+     else show(d.error||'Could not load your course. Please try again.');
+     return;
+   }
+   DATA=d; renderApp();
+ }
+ document.getElementById('menu-btn').onclick=function(){var s=document.getElementById('side');if(s)s.classList.toggle('show');};
+ document.getElementById('signout').onclick=async function(){await window.MFMAuth.signOut();location.reload();};
+ document.getElementById('auth-form').addEventListener('submit',async function(e){
+   e.preventDefault();
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('email').value),pw=document.getElementById('password').value;
+   if(!email||!pw)return show('Enter your checkout email and password, or tap Forgot password to set/reset it.');
+   var btn=document.getElementById('signin');btn.disabled=true;
+   var r=await window.MFMAuth.signIn(email,pw);btn.disabled=false;
+   if(r.ok&&r.data.access_token){show('Signed in. Loading your course…');if(NEXT_PATH){location.href=NEXT_PATH;return;}loadCourse();}
+   else show('Sign-in failed. Use the exact checkout email. First time, or never saved a password? Tap Forgot password below, open the newest email, tap Continue, and save your password there.');
+ });
+ document.getElementById('forgot').onclick=async function(){
+   var email=window.MFMAuth.normalizeEmail(document.getElementById('email').value);
+   if(!email)return show('Enter your checkout email above first, then tap Forgot password.');
+   var btn=document.getElementById('forgot');btn.disabled=true;show('Sending a fresh set/reset-password link…');
+   var redirect='/course/'+(NEXT_PATH?'?next='+encodeURIComponent(NEXT_PATH):'');
+   var r=await window.MFMAuth.recover(email,redirect);btn.disabled=false;
+   if(r.ok)show('If an account exists for that email, a fresh link is on its way from Mortgage Free Movement <hello@mortgagesmoke.com>. Open the newest email, choose a password, and tap Save password, the course opens only after you save it.');
+   else if(r.status===429)show('Too many reset emails were requested in a short time. Wait a few minutes, check spam/promotions for the newest Mortgage Free Movement email, then try once more.');
+   else show('That reset email could not be sent just now. Check the email address and try again, or use live chat for help.');
+ };
+ document.getElementById('savepw').onclick=async function(){
+   var pw=document.getElementById('newpw').value,pw2=document.getElementById('newpw2').value;
+   if(pw.length<8)return show('Choose a password of at least 8 characters.');
+   if(pw!==pw2)return show('Those passwords do not match. Enter the same password in both boxes.');
+   var btn=document.getElementById('savepw');btn.disabled=true;btn.textContent='Saving password…';
+   var r=await window.MFMAuth.updatePassword(pw);
+   btn.disabled=false;btn.textContent='Save password & open course';
+   if(r.ok){show('Password saved. Loading your course…');document.getElementById('setpw').classList.add('hidden');document.getElementById('auth-form').classList.remove('hidden');if(NEXT_PATH){location.href=NEXT_PATH;return;}loadCourse();}
+   else{show('Could not save that password, your link may have expired. Tap Forgot password on the sign-in screen to get a fresh link.');document.getElementById('setpw').classList.add('hidden');document.getElementById('auth-form').classList.remove('hidden');document.getElementById('auth-intro').classList.remove('hidden');}
+ };
+
+ loadCourse();
+})();
+</script>
+<script src="/assets/app/member-library.js?v=4" defer></script>
+<script src="/assets/app/live-chat.js?v=15" defer></script>
+<script>
+/* Permanent homeowner banner: sidebar card directly under "Your Product Library" (all modules), slim phone banner on Orientation lessons. */
+var HOMEOWNER_LINK='/qualify/';
+(function(){
+ function installHomeownerBanner(){
+   var lib=document.getElementById('mfm-library-nav');
+   var head=document.querySelector('.side-head');
+   var anchor=lib||head;
+   if(!anchor)return;
+   var card=document.getElementById('mfm-homeowner-banner');
+   if(!card){
+     card=document.createElement('div');
+     card.id='mfm-homeowner-banner';card.className='hb-side';
+     card.innerHTML='<h3>Own a home? See if you qualify.</h3>'
+       +'<p>Before you help other homeowners see their numbers, take a few minutes to see your own.</p>'
+       +'<a class="hb-btn" href="'+HOMEOWNER_LINK.replace(/&/g,'&amp;')+'" target="_blank" rel="noopener noreferrer">See If Your Home Qualifies →</a>'
+       +'<span class="hb-note">Renting? You can skip this.</span>';
+   }
+   if(anchor.nextElementSibling!==card)anchor.insertAdjacentElement('afterend',card);
+ }
+ var pending=false;
+ function schedule(){if(pending)return;pending=true;setTimeout(function(){pending=false;installHomeownerBanner();},0);}
+ function startHB(){
+   var course=document.getElementById('course');
+   if(course)new MutationObserver(schedule).observe(course,{childList:true,subtree:true});
+   installHomeownerBanner();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',startHB);else startHB();
+})();
+</script></body></html>

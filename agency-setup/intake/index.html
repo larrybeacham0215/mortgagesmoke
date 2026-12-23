@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Your Done-For-You Setup | MortgageSmoke</title>
+<meta name="robots" content="noindex">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.55}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;padding:14px 20px}.top b{color:#fff;letter-spacing:.06em;text-transform:uppercase}.top span{color:#f5a300}
+.wrap{max-width:820px;margin:0 auto;padding:24px 14px 56px}.card{background:#fff;border-radius:16px;padding:26px clamp(16px,4vw,38px);box-shadow:0 18px 40px rgba(0,0,0,.35);margin-bottom:20px}
+h1{font-size:clamp(25px,5vw,36px);line-height:1.12;margin:0 0 10px}h2{font-size:21px;margin:8px 0 6px}h3{font-size:18px;margin:0}
+.sub{color:#43566e}.fine{font-size:13px;color:#5a6b7f}.gold{color:#b97a00;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}@media(max-width:640px){.grid{grid-template-columns:1fr}}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 6px}label .opt{font-weight:400;color:#5a6b7f}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid #ccd6e2;border-radius:8px;font:inherit;background:#fff;font-size:16px}
+textarea{min-height:84px}.check{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:12px 0}.check input{width:auto;margin-top:4px;transform:scale(1.25);flex:none}
+button,.btn{background:#f5a300;color:#1a1200;border:0;border-radius:10px;padding:15px 24px;font:inherit;font-weight:800;cursor:pointer;font-size:17px;text-decoration:none;display:inline-block;text-align:center}
+button.secondary,.btn.secondary{background:#eef3fa;color:#0d1b2e}button.small{padding:9px 14px;font-size:14px}
+button:disabled{opacity:.5;cursor:default}.full{width:100%}
+.status{display:none;margin:16px 0;padding:14px 16px;border-radius:10px;background:#eef3fa}.status.err{background:#fdecec;color:#8a1f1f}.status.ok{background:#e7f4ec;color:#14532d}
+.hidden{display:none!important}.pill{display:inline-block;background:#fff3d6;color:#7a5200;border-radius:99px;padding:4px 14px;font-weight:800;font-size:13px}
+.warn{background:#fff8e6;border:1px solid #f5a300;border-radius:12px;padding:14px 16px;margin:16px 0}
+.video{margin:18px 0}.video video,.walk video{width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:14px;display:block}
+.ryu{background:#fff1f1;border:2px solid #c0392b;border-radius:12px;padding:14px 16px;margin:16px 0}.ryu strong.crit{color:#8a1f1f}
+.ryu{transition:background-color .35s ease,border-color .35s ease,box-shadow .35s ease}.ryu strong.crit,.ryu .joincallout{transition:color .35s ease,background-color .35s ease,border-color .35s ease}
+.ryu .ryu-state{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:99px;font-size:12.5px;font-weight:800;background:#c0392b;color:#fff;vertical-align:1px;transition:background-color .35s ease}
+.ryu.verified{background:#e8f7ee;border:3px solid #1f8a4c;box-shadow:0 0 0 4px rgba(31,138,76,.18)}
+.ryu.verified strong.crit{color:#14532d}
+.ryu.verified .ryu-state{background:#1f8a4c}
+.ryu.verified .joincallout{background:#f4fbf6;border-color:#9fd3b3}
+.ryu.verified input#f-ryu{border-color:#1f8a4c}
+.timeline{background:#eef6ff;border:1px solid #9db9dd;border-radius:12px;padding:14px 16px;margin:16px 0}
+.steps{display:flex;gap:6px;margin:18px 0 6px;padding:0;list-style:none}
+.steps li{flex:1;text-align:center;font-size:12.5px;font-weight:700;color:#5a6b7f;position:relative;padding-top:34px;line-height:1.25}
+.steps li .n{position:absolute;top:0;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;background:#e3e9f2;color:#43566e;display:flex;align-items:center;justify-content:center;font-weight:800;z-index:1}
+.steps li:before{content:"";position:absolute;top:13px;left:0;right:0;height:3px;background:#e3e9f2}
+.steps li:first-child:before{left:50%}.steps li:last-child:before{right:50%}
+.steps li.active{color:#0d1b2e}.steps li.active .n{background:#f5a300;color:#1a1200}
+.steps li.done .n{background:#1f8a4c;color:#fff}.steps li.done:before,.steps li.active:before{background:#1f8a4c}
+.saved{font-size:13px;color:#1f8a4c;font-weight:700;min-height:18px}
+details.opt-block,details.walk{border:1px solid #dde5ef;border-radius:10px;padding:10px 14px;margin:14px 0;background:#f8fafd}
+details summary{cursor:pointer;font-weight:700;color:#0d1b2e}
+details.walk summary{color:#b97a00}
+.acct{border:2px solid #e3e9f2;border-radius:14px;padding:16px;margin:16px 0;background:#fff}
+.acct.ready{border-color:#1f8a4c;background:#f4fbf6}
+.acct-head{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.acct-head .num{width:34px;height:34px;border-radius:50%;background:#0d1b2e;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}
+.acct.ready .acct-head .num{background:#1f8a4c}
+.acct-head .what{font-size:13.5px;color:#5a6b7f;width:100%;margin-left:46px;margin-top:-8px}
+.acct .btn{margin:12px 0 4px}
+ol.invite{padding-left:22px;margin:8px 0}ol.invite li{margin:6px 0}
+.copybox{display:inline-flex;align-items:center;gap:8px;background:#0d1b2e;color:#fff;border-radius:8px;padding:4px 6px 4px 10px;font-weight:700;margin:2px 0}
+.copybox button{padding:5px 10px;font-size:13px;border-radius:6px}
+.prog{margin:10px 0 4px}.prog .bar{height:12px;background:#e3e9f2;border-radius:99px;overflow:hidden}.prog .bar span{display:block;height:100%;width:0;background:#1f8a4c;transition:width .3s}
+.prog .lbl{font-weight:800;margin-bottom:6px}
+.celebrate{background:#e7f4ec;border:2px solid #1f8a4c;border-radius:14px;padding:20px;margin:16px 0}
+.missing{background:#fff8e6;border:1px solid #f5a300;border-radius:10px;padding:10px 14px;margin:10px 0;font-weight:600}
+.editbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:#eef3fa;border-radius:10px;padding:10px 14px;margin:0 0 14px}
+.joincallout{background:#fff;border:2px dashed #f5a300;border-radius:12px;padding:14px 16px;margin:0 0 14px}
+fieldset.domainq{border:1px solid #dde5ef;border-radius:12px;padding:12px 16px 14px;margin:20px 0 6px}fieldset.domainq legend{font-weight:800;padding:0 6px}
+label.radio{display:flex;gap:10px;align-items:flex-start;font-weight:600;margin:10px 0}label.radio input{width:auto;margin-top:4px;transform:scale(1.25);flex:none}
+.indent{margin:4px 0 10px 30px}.rec{display:inline-block;background:#e7f4ec;color:#14532d;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:4px}
+.fielderr{outline:3px solid #c0392b;outline-offset:1px}
+.status.err{display:block}
+p.status.err.hidden{display:none!important}
+
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0 6px}
+.cta-row .btn{margin:0}
+.vidbtn{background:#0d1b2e;color:#fff;border:2px solid #f5a300;border-radius:999px;padding:12px 18px;font-size:16px;font-weight:800;display:inline-flex;align-items:center;cursor:pointer}
+.vidbtn:hover{background:#16294a}.vidbtn[aria-expanded=true]{background:#f5a300;color:#1a1200}
+.vidbox{margin:8px 0 12px}.vidbox video{width:100%;aspect-ratio:16/9;background:#0d1b2e;border-radius:14px;display:block}.vidbox .fine{margin:6px 2px 0}
+@media(max-width:520px){.cta-row .btn,.vidbtn{width:100%;justify-content:center}}
+.needhelp{background:#fff8e6;border:2px solid #f5a300;border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.debra-ask{background:#0d1b2e;color:#fff;border-radius:999px;padding:10px 16px;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.debra-ask img{width:28px;height:28px;border-radius:50%;object-fit:cover}
+.saverow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+button.saved-ok{background:#1f8a4c!important;color:#fff!important;opacity:1!important}
+button.save-err{background:#c0392b!important;color:#fff!important;opacity:1!important}
+.savebadge{font-size:13px;font-weight:700;color:#1f8a4c}.savebadge.err{color:#8a1f1f}
+.debra-inline{display:flex;gap:12px;align-items:center;background:#eef6ff;border:1px solid #9db9dd;border-radius:12px;padding:12px 14px;margin:18px 0}
+.debra-inline img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none}
+.linklike{background:none;color:#b97a00;padding:0;font-size:inherit;text-decoration:underline;font-weight:800}
+#dt-pill{position:fixed;right:16px;bottom:16px;z-index:9998;background:#0d1b2e;color:#fff;border:2px solid #f5a300;border-radius:999px;padding:8px 16px 8px 8px;display:none;align-items:center;gap:8px;font-weight:800;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#dt-pill img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+#dt-bubble{position:fixed;right:16px;bottom:76px;z-index:9998;max-width:280px;background:#fff;border:2px solid #f5a300;border-radius:14px;padding:10px 34px 10px 12px;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);display:none}
+#dt-bubble button{position:absolute;top:4px;right:6px;background:none;color:#5a6b7f;padding:2px 6px;font-size:16px}
+#dt-panel{position:fixed;right:16px;bottom:16px;z-index:9999;width:min(370px,calc(100vw - 24px));height:min(560px,calc(100vh - 32px));background:#fff;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.4);display:none;flex-direction:column;overflow:hidden}
+#dt-panel.open{display:flex}
+.dt-head{background:#0d1b2e;color:#fff;padding:10px 12px;display:flex;align-items:center;gap:10px}
+.dt-head img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+.dt-head .t{flex:1;font-weight:800;line-height:1.2}.dt-head .t small{display:block;font-weight:400;color:#c9d6e8}
+.dt-head button{background:rgba(255,255,255,.14);color:#fff;padding:4px 10px;font-size:16px;border-radius:8px}
+#dt-msgs{flex:1;overflow:auto;padding:12px;background:#f6f8fb}
+.dt-m{max-width:85%;padding:9px 12px;border-radius:12px;margin:6px 0;white-space:pre-wrap;font-size:14.5px}
+.dt-bot{background:#fff;border:1px solid #dde5ef}.dt-me{background:#f5a300;color:#1a1200;margin-left:auto}
+.dt-chips{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px;border-top:1px solid #eef3fa}
+.dt-chips button{background:#eef3fa;color:#0d1b2e;border-radius:999px;padding:6px 10px;font-size:13px;font-weight:700}
+.dt-form{display:flex;gap:6px;padding:8px 10px;border-top:1px solid #eef3fa}.dt-form input{flex:1;padding:10px}.dt-form button{padding:10px 14px;font-size:15px}
+footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}
+.setupnote{background:#fff8e6;border:1px solid #f0cf8a;border-radius:10px;padding:11px 14px;margin:12px 0;color:#2c3e55;font-size:15px}
+</style></head>
+<body>
+<div class="top"><b>Mortgage Free <span>Movement</span></b></div>
+<div class="wrap">
+ <div class="card">
+  <span class="pill" id="order-pill">Done-For-You Agency Setup</span>
+  <h1 id="headline">Thank you, you're in! 🎉</h1>
+  <p class="sub" id="intro">Two short steps and we start building. <strong>Step 1:</strong> your details (about 60 seconds). <strong>Step 2:</strong> a 4-account checklist you can save as you go. We copy Larry's proven Mortgage Free Movement book-site setup exactly onto <strong>your own accounts</strong> (your GitHub, Supabase, Brevo, Stripe, and domain or free address) and edit only your details.</p>
+
+  <ol class="steps" id="steps" aria-label="Setup progress">
+   <li id="st-1"><span class="n">1</span>Step 1<br>Your details (60 sec)</li>
+   <li id="st-2"><span class="n">2</span>Step 2<br>4-account checklist</li>
+   <li id="st-3"><span class="n">3</span>Build starts</li>
+  </ol>
+
+  <!-- Welcome video placeholder: drop the new 60-second welcome video here once the voiceover is ready. The old agency-intake-debra1.mp4 was removed because it described the old single-form intake. -->
+  <div class="timeline"><strong>Timeline:</strong> once all 4 accounts are created and our build team is invited, your RYU link is verified, and Stripe is activated, please allow <strong>up to 2 business days</strong>. <strong>You will receive an email when your site is ready.</strong></div>
+  <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We only ever get in by invite, and you can remove our access any time.</div>
+  <p class="status" id="status" role="status" aria-live="polite"></p>
+
+  <form id="signin-form" class="hidden">
+   <h2>Sign in to continue</h2>
+   <p class="sub">Use the same email and password as your course account.</p>
+   <div class="grid">
+    <div><label for="si-email">Email</label><input id="si-email" type="email" autocomplete="email" required></div>
+    <div><label for="si-pw">Password</label><input id="si-pw" type="password" autocomplete="current-password" required></div>
+   </div>
+   <p style="margin-top:20px"><button type="submit">Sign in &amp; open my setup</button></p>
+   <p class="fine">Never saved a password, or it is not accepted? Enter your course email above and tap <button type="button" id="forgot" style="background:none;color:#b97a00;padding:0;font-size:inherit;text-decoration:underline">Forgot password</button>. We will email a fresh Mortgage Free Movement link; save the new password and you will be returned here.</p>
+  </form>
+
+  <div id="not-purchased" class="hidden">
+   <h2>One step first</h2>
+   <p class="sub">We could not find a paid Done-For-You order for this account yet. This page opens right after purchase. Head to Orientation, Lesson 2 in your course and use the checkout button below the video.</p>
+   <p><a href="/course/"><button type="button">Open my course</button></a></p>
+  </div>
+
+  <!-- STEP 1 -->
+  <form id="step1-form" class="hidden" novalidate>
+   <h2>Step 1: Lock in your build (about 60 seconds)</h2>
+   <p class="sub">Just the details you already know today. You can edit them later.</p>
+   <div class="grid">
+    <div><label for="f-full_name">Full name *</label><input id="f-full_name" name="full_name" required autocomplete="name"></div>
+    <div><label for="f-business_name">Name you want shown on your site <span class="opt">(optional, leave blank to just use your own name)</span></label><input id="f-business_name" name="business_name" autocomplete="organization"></div>
+    <div><label for="f-contact_email">Contact email *</label><input id="f-contact_email" name="contact_email" type="email" required autocomplete="email"></div>
+    <div><label for="f-phone">Phone *</label><input id="f-phone" name="phone" type="tel" required autocomplete="tel"></div>
+   </div>
+   <label for="f-postal_address">Your mailing address * <span class="opt">(required by law for email and website footers. Your home address, P.O. Box, or business mailbox is totally fine.)</span></label>
+   <input id="f-postal_address" name="postal_address" required autocomplete="street-address" placeholder="Street, city, state, ZIP">
+
+   <div class="ryu">
+    <div class="joincallout">
+     <strong>Don't have an RYU partner link yet?</strong>
+     <p style="margin:8px 0 10px"><a class="btn" href="https://ryupartners.com/join?linkId=lp_102454&amp;sourceId=larry-beacham&amp;tenantId=ryupartners" target="_blank" rel="noopener">Sign up free as an RYU Partner ↗</a></p>
+     <p class="fine" style="margin:0">Sign up free in about 2 minutes, copy your homeowner payoff-strategy link from your new dashboard, then come right back to this page and paste it below. Whatever you already typed here is remembered on this device.</p>
+     <div class="cta-row" style="margin:12px 0 0"><button type="button" class="vidbtn" data-video="ryu-signup" aria-expanded="false" aria-controls="vid-ryu-signup"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="6" width="13" height="12" rx="2.5" fill="currentColor"/><path d="M16.5 10.2l5-3v9.6l-5-3z" fill="currentColor"/></svg><span>Watch 1½-min walkthrough</span></button></div>
+     <div class="vidbox hidden" id="vid-ryu-signup"><video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/dfy-walkthrough-ryu-signup.mp4?v=20261219b"></video><p class="fine">How to sign up as an RYU Partner, find your homeowner link in Trackdesk, and bring it back to this page.</p></div>
+    </div>
+    <label for="f-ryu" style="margin-top:0"><strong class="crit"><span id="ryu-ico" aria-hidden="true">⚠</span> Your RYU homeowner link *</strong> <span class="ryu-state" id="ryu-state" role="status" aria-live="polite">Not verified yet</span> (this is how homeowners track back to you)</label>
+    <input id="f-ryu" name="ryu_appointment_link" type="url" required placeholder="https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=...&amp;sourceId=...">
+    <p class="fine" style="margin:8px 0">Paste the <strong>exact homeowner link from your own RYU partner account</strong>. Do not shorten it, retype it, or remove anything after the "?". We place this exact link behind the QR code in your finished book and throughout your site, checkout, thank-you page, and buyer emails.</p>
+    <p style="margin:10px 0 4px"><button type="button" class="secondary" id="test-ryu">Test my RYU link ↗</button> <span class="fine" id="ryu-test-note">Opens your link in a new tab. Confirm your payoff-strategy page loads.</span></p>
+    <label class="check" style="margin-bottom:4px"><input type="checkbox" name="acknowledge_ryu_link_tested" value="yes" required> I tested this exact link, my payoff-strategy page opened, and the tracking after the "?" is still attached. *</label>
+   </div>
+
+   <fieldset class="domainq">
+    <legend>Do you already own a website name (domain)?</legend>
+    <label class="radio"><input type="radio" name="owns_domain" value="no" checked> <span>No, I need a website name (or start me on a free starter address) <span class="rec">Recommended</span></span></label>
+    <div id="domain-ideas" class="indent">
+     <label for="f-domain_ideas">Any website name ideas you like? <span class="opt">(optional, e.g. yournamehome.com)</span></label>
+     <input id="f-domain_ideas" name="domain_ideas" placeholder="yournamehome.com">
+     <p class="fine">No worries at all. We will either help you register a domain in your name (about $12/year) or launch you on a free starter web address right away so nothing slows you down.</p>
+    </div>
+    <label class="radio"><input type="radio" name="owns_domain" value="yes"> <span>Yes, I already own a website name</span></label>
+    <div id="domain-fields" class="indent hidden">
+     <div class="grid">
+      <div><label for="f-domain">Your domain name *</label><input id="f-domain" name="domain" placeholder="e.g. yournamebooks.com"></div>
+      <div><label for="f-registrar">Where you bought it <span class="opt">(optional)</span></label><input id="f-registrar" name="registrar" placeholder="e.g. GoDaddy, Namecheap, Google/Squarespace"></div>
+     </div>
+     <p class="fine">We never change your domain settings without your approval.</p>
+    </div>
+   </fieldset>
+   <input type="hidden" name="domain_status" value="free_github">
+
+   <h2 style="margin-top:26px">Quick acknowledgments</h2>
+   <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> <span>I will never send passwords or secret keys. Access is by invite only. *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> <span>I own my accounts and domain, and I pay any third-party costs (domain, Stripe fees, taxes). *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_replicated_setup" value="yes" required> <span>This is an exact copy of Larry's standard setup on my own accounts, edited with my details. It is not a custom website. *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_refund_policy" value="yes" required> <span>Once my site has been built, the $67 fee is non-refundable, because custom setup work was performed for my business and accounts. *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_approvals" value="yes"> <span>Nothing goes live and no domain changes happen without my approval.</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_no_guarantee" value="yes"> <span>Setup handles the technical build. It does not guarantee sales, income, or enrollments.</span></label>
+
+   <p class="status err hidden" id="step1-error" role="alert"></p>
+   <p style="margin-top:22px"><button type="submit" id="step1-btn" class="full">Save &amp; Open My Setup Checklist</button></p>
+   <p class="fine">We will email you a link to your checklist so you can finish on a laptop anytime. Questions: hello@mortgagesmoke.com or live chat.</p>
+  </form>
+
+  <!-- STEP 2 -->
+  <div id="step2" class="hidden">
+   <div class="editbar"><span><strong>Step 1 details saved</strong> <span class="fine" id="step1-summary"></span></span><button type="button" class="secondary small" id="edit-step1">Edit Step 1 details</button></div>
+   <h2>Step 2: Your 4-account checklist</h2>
+   <p class="sub">Do these in order. For each one: create the account, invite our build team, then mark it done. Your progress saves automatically, so you can stop and come back anytime, even on another device.</p>
+   <div class="prog"><div class="lbl" id="prog-label">0 of 4 accounts ready</div><div class="bar"><span id="prog-bar"></span></div></div>
+   <p class="saved" id="save-state" aria-live="polite"></p>
+   <p class="setupnote"><strong>Each walkthrough shows you how to create the account.</strong> You do not build anything in these accounts. Create it, invite our build team, mark it done.</p>
+   <p class="fine">Invites go to our build team: GitHub username <strong>larrybeacham0215</strong>, and email <strong>hello@mortgagesmoke.com</strong> for Supabase, Brevo, and Stripe. Never share a password.</p>
+
+   <div class="acct" id="card-github">
+    <div class="acct-head"><span class="num">1</span><h3>GitHub</h3><span class="what">Hosts your website for free.</span></div>
+    <div class="cta-row"><a class="btn" href="https://github.com/signup" target="_blank" rel="noopener">Create free GitHub account ↗</a><button type="button" class="vidbtn" data-video="github" aria-expanded="false" aria-controls="vid-github"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="6" width="13" height="12" rx="2.5" fill="currentColor"/><path d="M16.5 10.2l5-3v9.6l-5-3z" fill="currentColor"/></svg><span>Watch 1½-min walkthrough</span></button></div>
+    <div class="vidbox hidden" id="vid-github"><video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/dfy-walkthrough-github.mp4?v=20261219b"></video><p class="fine">How to create your GitHub account.</p></div>
+    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <ol class="invite">
+     <li>After we create your site repository, open it and go to <strong>Settings</strong>, then <strong>Collaborators</strong>. (No repository yet? That is fine. Mark "Created, need help inviting" and we will send the exact link.)</li>
+     <li>Click <strong>Add people</strong> and enter <span class="copybox">larrybeacham0215 <button type="button" class="small" data-copy="larrybeacham0215">Copy</button></span></li>
+     <li>Send the invite. Done!</li>
+    </ol>
+    <div class="grid">
+     <div><label for="f-github_username">Your GitHub username</label><input id="f-github_username" name="github_username" autocapitalize="none" placeholder="your-business-name"></div>
+     <div><label for="f-github_checklist">Status</label><select id="f-github_checklist" name="github_checklist"><option value="not_started">Not started</option><option value="need_help">Created, need help inviting</option><option value="done_invited">Done and invited</option></select></div>
+    </div>
+    <div class="needhelp hidden" id="needhelp-github"><strong>No problem!</strong> Tap below to have Debra walk you through the exact clicks right now, or keep moving to your next card and our team will help you finish the invite.<p style="margin:10px 0 0"><button type="button" class="debra-ask" data-debra="github"><img src="/assets/debra-avatar.webp" alt=""> Ask Debra to walk me through inviting on Github</button></p></div>
+    <p class="saverow" style="margin:12px 0 0"><button type="button" class="secondary small" data-save="github">Save progress</button><span class="savebadge" id="savebadge-github" aria-live="polite"></span></p>
+   </div>
+
+   <div class="acct" id="card-supabase">
+    <div class="acct-head"><span class="num">2</span><h3>Supabase</h3><span class="what">Runs your checkout, database, and automatic delivery.</span></div>
+    <div class="cta-row"><a class="btn" href="https://supabase.com/dashboard/sign-up" target="_blank" rel="noopener">Create free Supabase account ↗</a><button type="button" class="vidbtn" data-video="supabase" aria-expanded="false" aria-controls="vid-supabase"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="6" width="13" height="12" rx="2.5" fill="currentColor"/><path d="M16.5 10.2l5-3v9.6l-5-3z" fill="currentColor"/></svg><span>Watch 1½-min walkthrough</span></button></div>
+    <div class="vidbox hidden" id="vid-supabase"><video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/dfy-walkthrough-supabase.mp4?v=20261219b"></video><p class="fine">How to create your Supabase account.</p></div>
+    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <ol class="invite">
+     <li>In Supabase, open your <strong>Organization</strong>, then <strong>Team</strong>.</li>
+     <li>Click <strong>Invite member</strong> and enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span></li>
+     <li>Send the invite. Done!</li>
+    </ol>
+    <div class="grid">
+     <div><label for="f-supabase_email">Your Supabase account email</label><input id="f-supabase_email" name="supabase_email" type="email"></div>
+     <div><label for="f-supabase_checklist">Status</label><select id="f-supabase_checklist" name="supabase_checklist"><option value="not_started">Not started</option><option value="need_help">Created, need help inviting</option><option value="done_invited">Done and invited</option></select></div>
+    </div>
+    <div class="needhelp hidden" id="needhelp-supabase"><strong>No problem!</strong> Tap below to have Debra walk you through the exact clicks right now, or keep moving to your next card and our team will help you finish the invite.<p style="margin:10px 0 0"><button type="button" class="debra-ask" data-debra="supabase"><img src="/assets/debra-avatar.webp" alt=""> Ask Debra to walk me through inviting on Supabase</button></p></div>
+    <p class="saverow" style="margin:12px 0 0"><button type="button" class="secondary small" data-save="supabase">Save progress</button><span class="savebadge" id="savebadge-supabase" aria-live="polite"></span></p>
+   </div>
+
+   <div class="acct" id="card-brevo">
+    <div class="acct-head"><span class="num">3</span><h3>Brevo</h3><span class="what">Sends your buyer welcome and access emails.</span></div>
+    <div class="cta-row"><a class="btn" href="https://onboarding.brevo.com/account/register" target="_blank" rel="noopener">Create free Brevo account ↗</a><button type="button" class="vidbtn" data-video="brevo" aria-expanded="false" aria-controls="vid-brevo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="6" width="13" height="12" rx="2.5" fill="currentColor"/><path d="M16.5 10.2l5-3v9.6l-5-3z" fill="currentColor"/></svg><span>Watch walkthrough</span></button></div>
+    <div class="vidbox hidden" id="vid-brevo"><video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/dfy-walkthrough-brevo.mp4?v=20261219b"></video><p class="fine">How to create your Brevo account.</p></div>
+    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <ol class="invite">
+     <li>In Brevo, open <strong>Settings</strong>, then <strong>Users</strong>.</li>
+     <li>Click <strong>Invite a user</strong> and enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span></li>
+     <li>Send the invite. Done!</li>
+    </ol>
+    <div class="grid">
+     <div><label for="f-brevo_email">Your Brevo account email</label><input id="f-brevo_email" name="brevo_email" type="email"></div>
+     <div><label for="f-brevo_checklist">Status</label><select id="f-brevo_checklist" name="brevo_checklist"><option value="not_started">Not started</option><option value="need_help">Created, need help inviting</option><option value="done_invited">Done and invited</option></select></div>
+    </div>
+    <div class="needhelp hidden" id="needhelp-brevo"><strong>No problem!</strong> Tap below to have Debra walk you through the exact clicks right now, or keep moving to your next card and our team will help you finish the invite.<p style="margin:10px 0 0"><button type="button" class="debra-ask" data-debra="brevo"><img src="/assets/debra-avatar.webp" alt=""> Ask Debra to walk me through inviting on Brevo</button></p></div>
+    <p class="saverow" style="margin:12px 0 0"><button type="button" class="secondary small" data-save="brevo">Save progress</button><span class="savebadge" id="savebadge-brevo" aria-live="polite"></span></p>
+   </div>
+
+   <div class="acct" id="card-stripe">
+    <div class="acct-head"><span class="num">4</span><h3>Stripe</h3><span class="what">Deposits sales straight to your bank.</span></div>
+    <div class="cta-row"><a class="btn" href="https://dashboard.stripe.com/register" target="_blank" rel="noopener">Create Stripe account ↗</a><button type="button" class="vidbtn" data-video="stripe" aria-expanded="false" aria-controls="vid-stripe"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="6" width="13" height="12" rx="2.5" fill="currentColor"/><path d="M16.5 10.2l5-3v9.6l-5-3z" fill="currentColor"/></svg><span>Watch 1½-min walkthrough</span></button></div>
+    <div class="vidbox hidden" id="vid-stripe"><video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/dfy-walkthrough-stripe.mp4?v=20261219b"></video><p class="fine">How to create and activate your Stripe account.</p></div>
+    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <ol class="invite">
+     <li>In Stripe, open <strong>Settings</strong>, then <strong>Team and security</strong>.</li>
+     <li>Click <strong>New member</strong>, enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span> and choose <strong>Administrator</strong>.</li>
+     <li>Send the invite. Done!</li>
+    </ol>
+    <p class="fine">Only you can complete Stripe's identity, bank, and tax verification (click <strong>Activate payments</strong>). Please finish it so your checkout can take live payments.</p>
+    <div class="grid">
+     <div><label for="f-stripe_email">Your Stripe account email</label><input id="f-stripe_email" name="stripe_email" type="email"></div>
+     <div><label for="f-stripe_checklist">Status</label><select id="f-stripe_checklist" name="stripe_checklist"><option value="not_started">Not started</option><option value="verification_pending">Created, verification pending</option><option value="need_help">Created, need help inviting</option><option value="activated_invited">Activated and invited</option></select></div>
+    </div>
+    <div class="needhelp hidden" id="needhelp-stripe"><strong>No problem!</strong> Tap below to have Debra walk you through the exact clicks right now, or keep moving to your next card and our team will help you finish the invite.<p style="margin:10px 0 0"><button type="button" class="debra-ask" data-debra="stripe"><img src="/assets/debra-avatar.webp" alt=""> Ask Debra to walk me through inviting on Stripe</button></p></div>
+    <p class="saverow" style="margin:12px 0 0"><button type="button" class="secondary small" data-save="stripe">Save progress</button><span class="savebadge" id="savebadge-stripe" aria-live="polite"></span></p>
+   </div>
+
+   <div class="debra-inline"><img src="/assets/debra-avatar.webp" alt="Debra"><div><strong>Stuck on any step?</strong> Debra is tagging along with you. <button type="button" class="linklike" id="debra-inline-open">Ask Debra for help</button></div></div>
+
+   <div class="missing hidden" id="missing"></div>
+   <p style="margin-top:18px"><button type="button" id="ready-btn" class="full">All 4 Done! Start My 2-Day Build</button></p>
+   <p class="fine">Your 2-business-day build starts when all 4 accounts are marked done and invited. Nothing goes live and no domain changes happen without your approval.</p>
+  </div>
+
+  <!-- DONE -->
+  <div id="done" class="hidden">
+   <div class="celebrate">
+    <h2 id="done-title">🎉 All 4 done! Your build is starting</h2>
+    <p class="sub" id="done-text"></p>
+   </div>
+   <p class="sub" id="done-next"><strong>What happens next:</strong> we build your site on your accounts, connect checkout, delivery, email, and chat, and test everything end to end. Please allow up to <strong>2 business days</strong>. Nothing goes live and no domain changes happen without your approval. <strong>You will receive an email when your site is ready</strong>, with your live link.</p>
+   <p><button type="button" class="secondary" id="review-answers">Review my answers</button>
+   <a href="/course/"><button type="button">Back to my course</button></a></p>
+  </div>
+ </div>
+</div>
+
+<div id="dt-bubble">Hi! I'm Debra, tagging along while you set up your 4 accounts. Stuck on any button? Tap me anytime!<button type="button" id="dt-bubble-x" aria-label="Dismiss">×</button></div>
+<button type="button" id="dt-pill" aria-label="Ask Debra"><img src="/assets/debra-avatar.webp" alt=""> Ask Debra</button>
+<div id="dt-panel" role="dialog" aria-label="Debra, your setup helper">
+ <div class="dt-head"><img src="/assets/debra-avatar.webp" alt="Debra"><div class="t">Debra<small>Tagging along on your setup</small></div><button type="button" id="dt-min" aria-label="Minimize Debra" title="Minimize">−</button></div>
+ <div id="dt-msgs" aria-live="polite"></div>
+ <div class="dt-chips"><button type="button" data-chip="github">Help inviting on GitHub</button><button type="button" data-chip="supabase">Help inviting on Supabase</button><button type="button" data-chip="brevo">Help inviting on Brevo</button><button type="button" data-chip="stripe">Help inviting on Stripe</button></div>
+ <form class="dt-form" id="dt-form"><input id="dt-in" maxlength="1000" placeholder="Ask Debra anything about setup" autocomplete="off"><button type="submit">Send</button></form>
+</div>
+<footer><p>Beacham Enterprises · Mortgage Free Movement · hello@mortgagesmoke.com</p>
+<p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/course/">Course login</a></p></footer>
+
+<script src="//assets/app/config.js"></script>
+<script src="/assets/app/auth.js?v=2"></script>
+<script>
+(function(){
+ var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
+ var statusEl=document.getElementById('status');
+ var sessionId=new URLSearchParams(location.search).get('session_id')||'';
+ var ORDER=null, previewOnly=false, saveTimer=null, saving=false, dirty=false, dirtyCard=null;
+ var ACCTS=['github','supabase','brevo','stripe'];
+ var READY={github:'done_invited',supabase:'done_invited',brevo:'done_invited',stripe:'activated_invited'};
+ var LABEL={github:'GitHub',supabase:'Supabase',brevo:'Brevo',stripe:'Stripe'};
+ function $(id){return document.getElementById(id);}
+ function show(m,kind){statusEl.style.display='block';statusEl.className='status '+(kind||'');statusEl.textContent=m;}
+ function hideStatus(){statusEl.style.display='none';}
+ var AUTH_HASH=window.MFMAuth.parseAuthHash();
+ async function agency(payload,retried){
+   var s=await window.MFMAuth.ensureSession(false);
+   if(!s)return {ok:false,status:401,data:{error:'Please sign in with your course account.'}};
+   var r=await fetch(SB+'/functions/v1/agency',{method:'POST',
+     headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+s.access_token},
+     body:JSON.stringify(payload)});
+   if(r.status===401&&!retried){await window.MFMAuth.ensureSession(true);return agency(payload,true);}
+   var d=await r.json().catch(function(){return{};});
+   return {ok:r.ok,status:r.status,data:d};
+ }
+ function setSteps(n){ // n = current step 1..3, 4 = all done
+   for(var i=1;i<=3;i++){var el=$('st-'+i);el.className=(i<n||n===4)?'done':(i===n?'active':'');}
+ }
+ function hideAll(){['step1-form','step2','done','not-purchased','signin-form'].forEach(function(id){$(id).classList.add('hidden');});}
+ function intake(){return (ORDER&&ORDER.intake)||{};}
+ function field(name){return document.querySelector('[name="'+name+'"]');}
+
+ function fillStep1(d){
+   var f=$('step1-form');
+   ['full_name','business_name','contact_email','phone','postal_address','ryu_appointment_link','domain_status','domain','registrar','support_email','forwarding_destination','existing_domain_email'].forEach(function(k){
+     var el=f.elements[k]; if(el&&d[k]!=null)el.value=d[k];
+   });
+   if(!d.business_name&&d.legal_name&&f.elements.business_name)f.elements.business_name.value=d.legal_name;
+   if(d.domain_ideas&&f.elements.domain_ideas)f.elements.domain_ideas.value=d.domain_ideas;
+   var owns=(d.domain_status==='own_domain')?'yes':'no';
+   var rb=f.querySelector('input[name=owns_domain][value="'+owns+'"]'); if(rb)rb.checked=true;
+   f.querySelectorAll('input[type=checkbox]').forEach(function(c){if(d[c.name]!=null)c.checked=(d[c.name]==='yes'||d[c.name]==='true');});
+   toggleDomain();
+   if(typeof updateRyuState==='function')updateRyuState();
+ }
+ function fillChecklist(d){
+   ACCTS.forEach(function(k){
+     var idf=k==='github'?'github_username':k+'_email';
+     if(d[idf])field(idf).value=d[idf];
+     var st=d[k+'_checklist'];
+     if(!st){ // map answers from the older one-page form
+       var old=String(d[k+'_status']||'');
+       if(/not created/i.test(old))st='not_started';
+       else if(/pending/i.test(old))st='verification_pending';
+       else if(old)st='need_help';
+     }
+     if(st){var sel=field(k+'_checklist');if([].some.call(sel.options,function(o){return o.value===st;}))sel.value=st;}
+   });
+   refreshProgress();
+   ACCTS.forEach(function(k){updateNeedHelp(k);});
+ }
+ function toggleDomain(){
+   var yes=document.querySelector('input[name=owns_domain][value=yes]');
+   var own=!!(yes&&yes.checked);
+   $('domain-fields').classList.toggle('hidden',!own);
+   $('domain-ideas').classList.toggle('hidden',own);
+   var ds=document.querySelector('#step1-form input[name=domain_status]');
+   if(ds)ds.value=own?'own_domain':'free_github';
+ }
+ function step1Data(){
+   var f=$('step1-form'),d={};
+   new FormData(f).forEach(function(v,k){d[k]=String(v);});
+   f.querySelectorAll('input[type=checkbox]').forEach(function(c){d[c.name]=c.checked?'yes':'false';});
+   delete d.owns_domain;
+   toggleDomain();
+   d.domain_status=document.querySelector('#step1-form input[name=domain_status]').value;
+   if(d.ryu_appointment_link)d.ryu_appointment_link=normalizeLink(d.ryu_appointment_link);
+   return d;
+ }
+ function normalizeLink(v){
+   v=String(v||'').trim().replace(/^[<\"']+|[>\"'.,]+$/g,'');
+   if(v&&!/^https?:\/\//i.test(v))v='https://'+v.replace(/^\/+/, '');
+   return v.replace(/^http:\/\//i,'https://');
+ }
+ var DRAFT_KEY='mfm_dfy_step1_draft';
+ function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify(step1Data()));}catch(e){}}
+ function loadDraft(){try{return JSON.parse(localStorage.getItem(DRAFT_KEY)||'null');}catch(e){return null;}}
+ function clearDraft(){try{localStorage.removeItem(DRAFT_KEY);}catch(e){}}
+ function step1Error(msg,fname){
+   var box=$('step1-error');box.classList.remove('hidden');box.style.display='block';box.textContent=msg;
+   document.querySelectorAll('#step1-form .fielderr').forEach(function(x){x.classList.remove('fielderr');});
+   var el=fname?document.querySelector('#step1-form [name="'+fname+'"]'):null;
+   if(el){el.classList.add('fielderr');try{el.scrollIntoView({behavior:'smooth',block:'center'});}catch(e){}try{el.focus({preventScroll:true});}catch(e){}}
+   else box.scrollIntoView({behavior:'smooth',block:'center'});
+ }
+ function checklistData(){
+   var d={};
+   ACCTS.forEach(function(k){var idf=k==='github'?'github_username':k+'_email';d[idf]=field(idf).value.trim();d[k+'_checklist']=field(k+'_checklist').value;});
+   return d;
+ }
+ function acctReady(k,d){var idf=k==='github'?'github_username':k+'_email';return d[k+'_checklist']===READY[k]&&!!d[idf];}
+ function refreshProgress(){
+   var d=checklistData(),missing=[];
+   ACCTS.forEach(function(k){
+     var ok=acctReady(k,d);
+     $('card-'+k).classList.toggle('ready',ok);
+     $('card-'+k).querySelector('.num').textContent=ok?'✓':String(ACCTS.indexOf(k)+1);
+     if(!ok)missing.push(LABEL[k]);
+   });
+   var n=4-missing.length;
+   $('prog-label').textContent=n+' of 4 accounts ready';
+   $('prog-bar').style.width=(n*25)+'%';
+   var m=$('missing');
+   if(missing.length){m.classList.remove('hidden');m.textContent='Still to finish: '+missing.join(', ')+'. Mark each one done and invited, and add its username or account email.';}
+   else{m.classList.add('hidden');}
+   $('ready-btn').disabled=!!missing.length||previewOnly;
+   return missing;
+ }
+ function setHero(stage){
+   var H={
+    signin:['Sign in to open your Done-For-You setup','Use the same email and saved password as your course account. Your setup takes two short steps.'],
+    step1:['Thank you, you\'re in! 🎉 Step 1 of 2: Tell us your details','Takes about 60 seconds. Once you save, you will open your 4-account setup checklist. We copy Larry\'s proven Mortgage Free Movement book-site setup exactly onto <strong>your own accounts</strong> and edit only your details.'],
+    step2:['Step 2 of 2: Set up your 4 free accounts','You are almost there! Create each free account below, invite our build team, and watch each card turn green as you finish. Your progress saves automatically.'],
+    done:['You\'re all set! Your order is in our build queue 🎉','We have everything we need and our 2-business-day build clock has started. Watch your inbox for your live site link and next steps.']
+   };
+   var h=H[stage]||H.step1;
+   $('headline').textContent=h[0];
+   $('intro').innerHTML=h[1];
+   if(stage==='step2')debraShowForStep2(); else debraHideAll();
+ }
+ function showStep1(){hideAll();$('step1-form').classList.remove('hidden');setSteps(1);setHero('step1');window.scrollTo(0,0);}
+ function showStep2(){
+   hideAll();$('step2').classList.remove('hidden');setSteps(2);setHero('step2');
+   var d=intake();$('step1-summary').textContent=d.full_name?('for '+d.full_name):'';
+   refreshProgress();window.scrollTo(0,0);
+ }
+ function showDone(){
+   hideAll();$('done').classList.remove('hidden');setSteps(4);setHero('done');
+   var st=ORDER?ORDER.status:'';
+   var map={in_progress:'Your build is in progress.',in_review:'Your site is in final review.',awaiting_customer:'We need one thing from you to keep building. Please check your email.',delivered:'Your site is ready.'};
+   $('done-text').textContent='Order '+(ORDER?ORDER.order_number:'')+'. '+(map[st]||'We have your details and all 4 accounts.');
+   if(ORDER&&ORDER.status==='delivered'&&ORDER.delivered_site_url){$('done-next').innerHTML='Your live site: <a href="'+ORDER.delivered_site_url.replace(/"/g,'')+'"></a>';$('done-next').querySelector('a').textContent=ORDER.delivered_site_url;}
+   window.scrollTo(0,0);
+ }
+
+ async function load(){
+   if(AUTH_HASH.error)show('That sign-in link has expired or was already used. Sign in below or request a fresh password link.','err');
+   if(window.MFMAuth.passwordSetupRequired()){
+     $('headline').textContent='Set your password first';
+     $('intro').textContent='Your reset link signed you in temporarily, but no sign-in password has been saved yet.';
+     $('signin-form').classList.remove('hidden');
+     show('Tap Forgot password below, open the newest email, and save a password. You will then return to this page.','err');
+     return;
+   }
+   var s=await window.MFMAuth.ensureSession(false);
+   if(!s||!s.access_token){$('headline').textContent='Sign in to your Done-For-You setup';$('intro').textContent='Use the same email and saved password as your course account.';$('signin-form').classList.remove('hidden');setSteps(1);setHero('signin');return;}
+   show('Checking your order...');
+   var r=await agency({action:'status',session_id:sessionId});
+   if(r.status===401){window.MFMAuth.clearSession();setHero('signin');$('signin-form').classList.remove('hidden');show('Your session expired. Sign in again with your course email and saved password, or request a fresh password link below.','err');return;}
+   if(!r.data.ok){show(r.data.error||'Something went wrong. Please try again.','err');return;}
+   hideStatus();
+   ORDER=r.data.order;
+   if(!ORDER||ORDER.status==='cancelled'){
+     if(r.data.is_admin){
+       previewOnly=true;
+       $('order-pill').textContent='Owner preview: not a customer order';
+       $('headline').textContent='Done-For-You setup: preview';
+       $('intro').textContent='Larry, this is exactly what a paid customer sees after purchase. Preview only: saving is disabled because there is no paid order on your account.';
+       showStep1();
+       var b=$('step1-btn');b.disabled=true;b.textContent='Preview only: purchase required to save';
+       return;
+     }
+     $('headline').textContent='Almost there';
+     $('intro').textContent='This page opens right after purchase.';
+     $('not-purchased').classList.remove('hidden');
+     return;
+   }
+   var d=intake();
+   $('order-pill').textContent='Order '+ORDER.order_number+' · '+ORDER.status.replace(/_/g,' ');
+   fillStep1(d);fillChecklist(d);
+   if(!d.contact_email&&r.data.email&&!field('contact_email').value)field('contact_email').value=r.data.email;
+   if(!d.step1_saved_at&&!ORDER.intake_submitted_at){var draft=loadDraft();if(draft){fillStep1(draft);if(!field('contact_email').value&&r.data.email)field('contact_email').value=r.data.email;}}
+   var st=ORDER.status;
+   if(['ready_to_build','in_progress','awaiting_customer','in_review','delivered'].indexOf(st)>=0){showDone();return;}
+   if(d.step1_saved_at||ORDER.intake_submitted_at){showStep2();return;}
+   showStep1();
+ }
+
+ $('step1-form').addEventListener('submit',async function(e){
+   e.preventDefault();
+   if(previewOnly)return;
+   var data=step1Data();
+   saveDraft();
+   $('step1-error').classList.add('hidden');
+   var miss=[['full_name','your full name'],['contact_email','your contact email'],['phone','your phone number'],['postal_address','your mailing address']];
+   for(var i=0;i<miss.length;i++){if(!String(data[miss[i][0]]||'').trim()){step1Error('Please enter '+miss[i][1]+'.',miss[i][0]);return;}}
+   if(!data.ryu_appointment_link){step1Error('Please paste your RYU homeowner link. If you do not have one yet, use the "Sign up free as an RYU Partner" button above, then come back and paste your link.','ryu_appointment_link');return;}
+   if(data.acknowledge_ryu_link_tested!=='yes'){step1Error('Please click "Test my RYU link", confirm your payoff-strategy page opened, then tick the box under it.','acknowledge_ryu_link_tested');return;}
+   if(data.domain_status==='own_domain'&&!String(data.domain||'').trim()){step1Error('Please enter the website name (domain) you own, like yournamebooks.com.','domain');return;}
+   var acks=['acknowledge_no_passwords','acknowledge_own_accounts','acknowledge_replicated_setup','acknowledge_refund_policy'];
+   for(var j=0;j<acks.length;j++){if(data[acks[j]]!=='yes'){step1Error('Please tick all four boxes under "Quick acknowledgments".',acks[j]);return;}}
+   var btn=$('step1-btn');btn.disabled=true;btn.textContent='Saving...';
+   var r;
+   try{r=await agency({action:'save_step1',session_id:sessionId,intake:data});}
+   catch(err){r={ok:false,data:{error:'Could not reach the server. Check your connection and tap the button again. Your answers are still here.'}};}
+   btn.disabled=false;btn.textContent='Save & Open My Setup Checklist';
+   if(r.data&&r.data.ok&&r.data.order){
+     ORDER=r.data.order;clearDraft();
+     try{fillChecklist(intake());}catch(e){}
+     showStep2();
+     show(r.data.email_sent?'Saved! We emailed you a link to this checklist so you can continue on a laptop anytime.':'Step 1 saved. Now your 4-account checklist.','ok');
+   }else{
+     step1Error((r.data&&r.data.error)||'Could not save. Please check your details and try again.',r.data&&r.data.field);
+   }
+ });
+ $('step1-form').addEventListener('input',saveDraft);
+ $('step1-form').addEventListener('change',function(){toggleDomain();saveDraft();});
+ $('edit-step1').onclick=function(){fillStep1(intake());showStep1();};
+ 
+ var saveBtnTimers={};
+ function paintSaveBtn(k,state,msg){
+   var b=document.querySelector('[data-save="'+k+'"]'),badge=$('savebadge-'+k);
+   if(!b)return;
+   clearTimeout(saveBtnTimers[k]);
+   b.classList.remove('saved-ok','save-err');
+   if(state==='saving'){b.disabled=true;b.textContent='Saving...';if(badge){badge.textContent='';badge.className='savebadge';}}
+   else if(state==='saved'){b.disabled=false;b.textContent='✓ Saved!';b.classList.add('saved-ok');if(badge){badge.textContent='Saved just now';badge.className='savebadge';}
+     saveBtnTimers[k]=setTimeout(function(){b.textContent='Save progress';b.classList.remove('saved-ok');if(badge)badge.textContent='';},2500);}
+   else if(state==='error'){b.disabled=false;b.textContent='Try saving again';b.classList.add('save-err');if(badge){badge.textContent=msg||'Could not save. Please try again.';badge.className='savebadge err';}}
+   else{b.disabled=false;b.textContent='Save progress';if(badge){badge.textContent='';badge.className='savebadge';}}
+ }
+ function resetSaveBtnOnEdit(k){var b=document.querySelector('[data-save="'+k+'"]');if(b&&b.classList.contains('saved-ok'))paintSaveBtn(k,'idle');}
+ async function saveChecklist(manual,cardKey){
+   if(previewOnly){if(cardKey)paintSaveBtn(cardKey,'error','Preview only: saving is disabled.');return;}
+   if(cardKey)paintSaveBtn(cardKey,'saving');
+   if(saving){dirty=true;if(cardKey)dirtyCard=cardKey;return;}
+   saving=true;$('save-state').textContent='Saving...';$('save-state').style.color='#5a6b7f';
+   var r;
+   try{r=await agency({action:'save_checklist',session_id:sessionId,intake:checklistData()});}
+   catch(e){r={ok:false,data:{error:'Could not reach the server. Check your connection and try again.'}};}
+   saving=false;
+   var ok=!!(r.data&&r.data.ok);
+   if(ok){ORDER=r.data.order;var t=new Date();$('save-state').style.color='#1f8a4c';$('save-state').textContent='✓ Progress saved '+t.toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});}
+   else{$('save-state').style.color='#8a1f1f';$('save-state').textContent=(r.data&&r.data.error)||'Could not save. Please try again.';}
+   if(cardKey)paintSaveBtn(cardKey,ok?'saved':'error',(r.data&&r.data.error));
+   if(dirty){dirty=false;var dc=dirtyCard;dirtyCard=null;saveChecklist(true,dc);}
+ }
+ function queueSave(){refreshProgress();clearTimeout(saveTimer);saveTimer=setTimeout(function(){saveChecklist();},900);}
+ function updateNeedHelp(k){
+   var box=$('needhelp-'+k); if(!box)return;
+   box.classList.toggle('hidden', field(k+'_checklist').value!=='need_help');
+ }
+ ACCTS.forEach(function(k){
+   var idf=k==='github'?'github_username':k+'_email';
+   field(idf).addEventListener('input',function(){resetSaveBtnOnEdit(k);queueSave();});
+   field(k+'_checklist').addEventListener('change',function(){refreshProgress();updateNeedHelp(k);clearTimeout(saveTimer);saveChecklist(true,k);});
+   updateNeedHelp(k);
+ });
+ document.querySelectorAll('[data-save]').forEach(function(b){b.onclick=function(){clearTimeout(saveTimer);refreshProgress();saveChecklist(true,b.getAttribute('data-save'));};});
+
+ // Walkthrough video toggles
+ document.querySelectorAll('[data-video]').forEach(function(b){
+   b.onclick=function(){
+     var k=b.getAttribute('data-video'),box=$('vid-'+k),open=box.classList.contains('hidden');
+     box.classList.toggle('hidden',!open);b.setAttribute('aria-expanded',open?'true':'false');
+     var v=box.querySelector('video');
+     if(open){try{v.play();}catch(e){}}
+     else if(v){v.pause();}
+     var sp=b.querySelector('span');if(!b.getAttribute('data-label'))b.setAttribute('data-label',sp.textContent);
+     sp.textContent=open?'Hide walkthrough video':b.getAttribute('data-label');
+     if(open){try{box.scrollIntoView({behavior:'smooth',block:'nearest'});}catch(e){}}
+   };
+ });
+
+ $('ready-btn').onclick=async function(){
+   if(previewOnly)return;
+   var missing=refreshProgress();
+   if(missing.length)return;
+   clearTimeout(saveTimer);
+   var btn=$('ready-btn');btn.disabled=true;btn.textContent='Sending...';
+   var r=await agency({action:'ready_to_build',session_id:sessionId,intake:checklistData()});
+   btn.textContent='All 4 Done! Start My 2-Day Build';
+   if(r.data.ok){ORDER=r.data.order;$('order-pill').textContent='Order '+ORDER.order_number+' · '+ORDER.status.replace(/_/g,' ');hideStatus();showDone();}
+   else{btn.disabled=false;show(r.data.error||'Could not submit. Please try again.','err');window.scrollTo(0,0);}
+ };
+ $('review-answers').onclick=function(){fillStep1(intake());fillChecklist(intake());showStep2();};
+
+ document.querySelectorAll('[data-copy]').forEach(function(b){
+   b.onclick=function(){
+     var v=b.getAttribute('data-copy');
+     var done=function(){var o=b.textContent;b.textContent='Copied!';setTimeout(function(){b.textContent=o;},1500);};
+     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){fallback();});}else fallback();
+     function fallback(){var t=document.createElement('textarea');t.value=v;document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);}
+   };
+ });
+
+ document.getElementById('signin-form').addEventListener('submit',async function(e){
+   e.preventDefault();
+   var email=window.MFMAuth.normalizeEmail($('si-email').value),pw=$('si-pw').value;
+   var r=await window.MFMAuth.signIn(email,pw);
+   if(r.ok&&r.data.access_token){$('signin-form').classList.add('hidden');load();}
+   else show('Sign-in failed. Use your exact course email. If you opened a welcome/reset link but never saved a password, tap Forgot password below and save one. Do not create a second account.','err');
+ });
+ document.getElementById('forgot').onclick=async function(){
+   var email=window.MFMAuth.normalizeEmail($('si-email').value);
+   if(!email)return show('Enter your course email above first, then tap Forgot password.','err');
+   var btn=$('forgot');btn.disabled=true;show('Sending a fresh set/reset-password link...');
+   var redirect='/course/?next='+encodeURIComponent('/agency-setup/intake/'+(sessionId?'?session_id='+encodeURIComponent(sessionId):''));
+   var r=await window.MFMAuth.recover(email,redirect);btn.disabled=false;
+   if(r.ok)show('If an account exists for that email, a fresh link is on its way from Mortgage Free Movement <hello@mortgagesmoke.com>. Open the newest email and save your password; you will return here.','ok');
+   else if(r.status===429)show('Too many reset emails were requested in a short time. Wait a few minutes and check spam/promotions for the newest one.','err');
+   else show('That reset email could not be sent just now. Check the email and try again.','err');
+ };
+ document.getElementById('test-ryu').onclick=function(){
+   var v=normalizeLink(field('ryu_appointment_link').value);field('ryu_appointment_link').value=v;
+   var note=$('ryu-test-note');
+   try{var u=new URL(v);if(u.protocol!=='https:')throw 0;
+     if(!/(^|\.)(replaceyouruniversity|ryupartners)\.com$/i.test(u.hostname))throw 1;
+     if(!(u.searchParams.get('sourceId')||u.searchParams.get('linkId')))throw 2;
+     note.textContent='Opening your link. Confirm the payoff-strategy page loads, then tick the box below.';
+     window.open(v,'_blank','noopener');
+   }catch(e){note.textContent='That does not look like your tracked RYU homeowner link yet. Paste the exact https replaceyouruniversity.com / ryupartners.com link with its tracking still attached.';}
+ };
+ // RYU link section: red until a link is pasted AND the tested box is ticked, then green
+ function updateRyuState(){
+   var box=document.querySelector('#step1-form .ryu'); if(!box)return;
+   var linkEl=field('ryu_appointment_link'),cb=field('acknowledge_ryu_link_tested');
+   var ok=!!(linkEl&&String(linkEl.value||'').trim())&&!!(cb&&cb.checked);
+   box.classList.toggle('verified',ok);
+   box.setAttribute('data-state',ok?'verified':'unverified');
+   var ico=$('ryu-ico'),st=$('ryu-state');
+   if(ico)ico.textContent=ok?'\u2713':'\u26a0';
+   if(st)st.textContent=ok?'Verified':'Not verified yet';
+ }
+ (function(){
+   var linkEl=field('ryu_appointment_link'),cb=field('acknowledge_ryu_link_tested');
+   ['input','change','keyup','paste','blur'].forEach(function(ev){
+     if(linkEl)linkEl.addEventListener(ev,function(){setTimeout(updateRyuState,0);});
+   });
+   if(cb)cb.addEventListener('change',updateRyuState);
+   var tb=$('test-ryu'); if(tb)tb.addEventListener('click',function(){setTimeout(updateRyuState,0);});
+   updateRyuState();
+ })();
+
+ setSteps(1);
+
+ // ===== Debra tag-along helper =====
+ var dtPanel=$('dt-panel'),dtPill=$('dt-pill'),dtBubble=$('dt-bubble'),dtMsgs=$('dt-msgs'),dtIn=$('dt-in'),dtBusy=false,dtGreeted=false;
+ var DT_VID=''; try{DT_VID=localStorage.getItem('mfm_dfy_debra_vid')||'';}catch(e){}
+ if(!DT_VID){DT_VID='dfy-intake-'+Math.random().toString(36).slice(2)+Date.now().toString(36);try{localStorage.setItem('mfm_dfy_debra_vid',DT_VID);}catch(e){}}
+ function debraHideAll(){clearTimeout(window.__dtBubbleT);dtPanel.classList.remove('open');dtPill.style.display='none';dtBubble.style.display='none';}
+ function debraShowForStep2(){
+   if(dtPanel.classList.contains('open'))return;
+   var seen=false; try{seen=sessionStorage.getItem('mfm_dfy_debra_greeted')==='1';}catch(e){}
+   dtPill.style.display=seen?'inline-flex':'none';
+   if(!seen){dtBubble.style.display='block';dtPill.style.display='none';clearTimeout(window.__dtBubbleT);window.__dtBubbleT=setTimeout(function(){dtBubble.style.display='none';if(!dtPanel.classList.contains('open')&&!$('step2').classList.contains('hidden'))dtPill.style.display='inline-flex';try{sessionStorage.setItem('mfm_dfy_debra_greeted','1');}catch(e){}},9000);}
+ }
+ function debraMinimize(){dtPanel.classList.remove('open');if(!$('step2').classList.contains('hidden'))dtPill.style.display='inline-flex';dtBubble.style.display='none';try{sessionStorage.setItem('mfm_dfy_debra_greeted','1');}catch(e){}}
+ function dtAdd(text,me){var d=document.createElement('div');d.className='dt-m '+(me?'dt-me':'dt-bot');d.textContent=text;dtMsgs.appendChild(d);dtMsgs.scrollTop=dtMsgs.scrollHeight;return d;}
+ function debraContext(){
+   var parts=[];
+   ACCTS.forEach(function(k){var v=field(k+'_checklist').value;parts.push(LABEL[k]+': '+(v==='need_help'?'created, need help inviting':v==='done_invited'?'done and invited':v==='activated_invited'?'activated and invited':v==='verification_pending'?'verification pending':'not started'));});
+   return '[Context: I already bought the $67 Done-For-You setup and I am on Step 2 of 2, the 4-account checklist on the agency intake page. Please give exact click-by-click help for inviting the Done-For-You build team. GitHub invite goes to username larrybeacham0215 (repository Settings, Collaborators, Add people). Supabase, Brevo and Stripe invites go to hello@mortgagesmoke.com. Never ask for passwords. My current checklist status: '+parts.join('; ')+'.] ';
+ }
+ async function dtSend(text,shown){
+   text=(text||'').trim(); if(!text||dtBusy)return;
+   dtBusy=true; dtAdd(shown||text,true);
+   var typing=dtAdd('Debra is typing...',false);
+   try{
+     var sess=await window.MFMAuth.ensureSession(false);
+     var token=(sess&&sess.access_token)||KEY;
+     var r=await fetch(SB+'/functions/v1/chat',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+token},
+       body:JSON.stringify({visitor_id:DT_VID,page:location.href,mode:'member',page_kind:'course',current_lesson:'Done-For-You setup checklist',message:debraContext()+text})});
+     var j=await r.json().catch(function(){return {};});
+     typing.remove();
+     var reps=(j.replies&&j.replies.length)?j.replies:[j.reply||'Sorry, I could not answer just now. Please email hello@mortgagesmoke.com and we will help.'];
+     reps.forEach(function(t){dtAdd(t,false);});
+   }catch(e){typing.remove();dtAdd('Sorry, I could not connect just now. Please email hello@mortgagesmoke.com and we will help.',false);}
+   dtBusy=false;
+ }
+ function debraOpen(question,shown){
+   dtPanel.classList.add('open');dtPill.style.display='none';dtBubble.style.display='none';
+   try{sessionStorage.setItem('mfm_dfy_debra_greeted','1');}catch(e){}
+   if(!dtGreeted&&!dtMsgs.children.length){dtGreeted=true;dtAdd("Hi! I'm Debra, tagging along while you set up your 4 accounts. Ask me anything, or tap a help button below.",false);}
+   if(question)dtSend(question,shown);
+   else setTimeout(function(){try{dtIn.focus();}catch(e){}},100);
+ }
+ var INVITE_Q={
+  github:'Please walk me through inviting the build team on GitHub, step by step. I created my GitHub account but need help inviting.',
+  supabase:'Please walk me through inviting the build team on Supabase, step by step. I created my Supabase account but need help inviting.',
+  brevo:'Please walk me through inviting the build team on Brevo, step by step. I created my Brevo account but need help inviting.',
+  stripe:'Please walk me through inviting the build team on Stripe, step by step. I created my Stripe account but need help inviting.'
+ };
+ dtPill.onclick=function(){debraOpen();};
+ $('dt-min').onclick=debraMinimize;
+ $('dt-bubble-x').onclick=function(){dtBubble.style.display='none';dtPill.style.display='inline-flex';try{sessionStorage.setItem('mfm_dfy_debra_greeted','1');}catch(e){}};
+ $('dt-bubble').onclick=function(e){if(e.target.id!=='dt-bubble-x')debraOpen();};
+ $('debra-inline-open').onclick=function(){debraOpen();};
+ document.querySelectorAll('[data-chip]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-chip');dtSend(INVITE_Q[k],'Help inviting on '+LABEL[k]);};});
+ document.querySelectorAll('[data-debra]').forEach(function(b){b.onclick=function(){var k=b.getAttribute('data-debra');debraOpen(INVITE_Q[k],'Ask Debra to walk me through inviting on '+LABEL[k]);};});
+ $('dt-form').addEventListener('submit',function(e){e.preventDefault();var v=dtIn.value;dtIn.value='';dtSend(v);});
+
+ load();
+})();
+</script>
+</body></html>

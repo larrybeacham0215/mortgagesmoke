@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>See If Your Home Qualifies | MortgageSmoke</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0d1b2e;--gold:#f5a300;--cream:#f7f4ee;--paper:#fffdf8;--ink:#14243a;--muted:#5b6b7f;--line:#e5ddcf}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:var(--cream);color:var(--ink);line-height:1.6;overflow-x:hidden}
+.topbar{background:var(--navy);border-bottom:3px solid var(--gold);text-align:center;padding:10px 16px 9px}
+.brand{font-family:Oswald,sans-serif;font-weight:700;font-size:19px;letter-spacing:.06em;color:#fff;text-transform:uppercase;line-height:1.15}
+.brand span{color:var(--gold)}
+.tag{color:#c9d3e0;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.hero{background:var(--navy);color:#fff;text-align:center;padding:44px 18px 70px}
+.hero .eyebrow{display:inline-block;font-family:Oswald,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-size:14px;border:1px solid #3a5273;border-radius:999px;padding:4px 14px;margin-bottom:14px}
+.hero h1{font-family:Oswald,sans-serif;font-weight:700;text-transform:uppercase;font-size:clamp(32px,6vw,52px);line-height:1.08;margin:0 0 14px;color:#fff}
+.hero h1 span{color:var(--gold)}
+.hero .rule{width:90px;height:4px;background:var(--gold);margin:0 auto 16px}
+.hero p{max-width:640px;margin:0 auto;color:#e3e9f1;font-size:clamp(16px,2.2vw,19px)}
+.wrap{max-width:860px;margin:-46px auto 0;padding:0 16px 40px}
+.card{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:14px;box-shadow:0 14px 40px rgba(13,27,46,.14);padding:22px 18px 10px}
+.card .cardhead{text-align:center;margin-bottom:6px}
+.card .cardhead h2{font-family:Oswald,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(20px,3vw,26px);margin:0 0 4px;color:var(--navy)}
+.card .cardhead p{margin:0;color:var(--muted);font-size:15px}
+.formbox{position:relative;min-height:520px}
+.formbox iframe{display:block;width:100%;border:none;min-height:520px;background:transparent}
+.loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:70px;color:var(--muted);font-size:15px;pointer-events:none;transition:opacity .25s}
+.loading.done{opacity:0}
+.spin{width:34px;height:34px;border-radius:50%;border:3px solid #eadfc8;border-top-color:var(--gold);animation:sp .9s linear infinite;margin-bottom:12px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:18px 0 0;padding:0;list-style:none;color:var(--muted);font-size:14px}
+.trust li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
+.fallback{text-align:center;font-size:14px;color:var(--muted);margin:14px 0 0}
+.fallback a{color:#2456a6}
+footer{background:var(--navy);color:#b9c4d3;text-align:center;font-size:13.5px;padding:22px 18px 26px;border-top:3px solid var(--gold)}
+footer p{max-width:720px;margin:0 auto}
+@media (max-width:520px){
+  .brand{font-size:17px}
+  .hero{padding:32px 14px 62px}
+  .wrap{padding:0 8px 28px;margin-top:-40px}
+  .card{padding:16px 4px 6px;border-radius:12px}
+  .card .cardhead{padding:0 10px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">Helping Families <span>Get Free</span></div>
+  <div class="tag">Mortgage Free Movement &middot; Homeowner Check</div>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">For Homeowners</div>
+  <h1>See If Your Home <span>Qualifies</span></h1>
+  <div class="rule"></div>
+  <p>Take a couple of minutes to see your own numbers with Replace Your University's team. Quick check, zero obligation.</p>
+</section>
+
+<main class="wrap">
+  <div class="card">
+    <div class="cardhead">
+      <h2>Run Your Numbers</h2>
+      <p>Answer a few quick questions below to see if your home qualifies.</p>
+    </div>
+    <div class="formbox" id="formbox">
+      <div class="loading" id="loading"><div class="spin"></div>Loading your qualification check...</div>
+      <!-- The GHL qualification form iframe is inserted here by the tracking script below, after Trackdesk has produced a click ID (or the fallback timeout passes). -->
+    </div>
+    <ul class="trust">
+      <li>Quick check</li>
+      <li>Zero obligation</li>
+      <li>Reviewed by Replace Your University's team</li>
+    </ul>
+    <p class="fallback">Having trouble with the form? <a id="fallbackLink" href="https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&amp;sourceId=larry-beacham&amp;tenantId=ryupartners" target="_blank" rel="noopener">Open the qualification check here</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <p>Replace Your University provides education and coaching. It is not a lender and does not provide financial, legal, or tax advice.</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  // Larry Beacham's RYU partner tracking link parameters.
+  var LINK_ID   = 'lp_345806';
+  var SOURCE_ID = 'larry-beacham';
+  var TENANT_ID = 'ryupartners';
+
+  var FORM_BASE      = 'https://api.leadconnectorhq.com/widget/form/ge1yWWpuOPTOLgbdMulq';
+  var CLICK_COOKIE   = 'trakdesk_cid';
+  var WAIT_FOR_CID_MS = 5000;  // fallback: render the form even if Trackdesk is slow or blocked
+  var POLL_MS        = 100;
+
+  // Trackdesk's tracker only records a click when linkId, sourceId and tenantId are in the page URL.
+  // Add Larry's parameters to the URL (without reloading) when the visitor arrives without them.
+  try {
+    var u = new URL(window.location.href);
+    var changed = false;
+    if (u.searchParams.get('linkId') !== LINK_ID)     { u.searchParams.set('linkId', LINK_ID); changed = true; }
+    if (u.searchParams.get('sourceId') !== SOURCE_ID) { u.searchParams.set('sourceId', SOURCE_ID); changed = true; }
+    if (u.searchParams.get('tenantId') !== TENANT_ID) { u.searchParams.set('tenantId', TENANT_ID); changed = true; }
+    if (changed) window.history.replaceState(window.history.state, '', u.pathname + '?' + u.searchParams.toString() + u.hash);
+  } catch (e) {}
+
+  function getCookie(name) {
+    var parts = ('; ' + document.cookie).split('; ' + name + '=');
+    if (parts.length === 2) return parts.pop().split(';').shift();
+    return null;
+  }
+
+  function getCid() {
+    var raw = getCookie(CLICK_COOKIE);
+    if (!raw) return null;
+    try {
+      var data = JSON.parse(decodeURIComponent(raw));
+      if (data && data.cid && (!data.tenantId || data.tenantId === TENANT_ID)) return data.cid;
+    } catch (e) {}
+    return null;
+  }
+
+  var cidBefore = getCid();
+
+  // Load Trackdesk's official tracker, then record the click (same snippet RYU's page uses).
+  (function (t, d, k) { (t[k] = t[k] || []).push(d); t[d] = t[d] || t[k].f || function () { (t[d].q = t[d].q || []).push(arguments); }; })(window, 'trackdesk', 'TrackdeskObject');
+  var s = document.createElement('script');
+  s.async = true;
+  s.src = 'https://ryupartners.trackdesk.com/main.js';
+  document.head.appendChild(s);
+  window.trackdesk(TENANT_ID, 'click');
+
+  var inserted = false;
+  function insertForm(cid) {
+    if (inserted) return;
+    inserted = true;
+    var src = FORM_BASE + '?trackdesk_source=' + encodeURIComponent(SOURCE_ID);
+    if (cid) src = FORM_BASE + '?trackdesk_click_id=' + encodeURIComponent(cid) + '&trackdesk_source=' + encodeURIComponent(SOURCE_ID);
+    var f = document.createElement('iframe');
+    f.id = 'rymQualifyForm';
+    f.src = src;
+    f.title = 'Replace Your University home qualification check';
+    f.setAttribute('scrolling', 'no');
+    f.setAttribute('data-trackdesk-cid', cid || '');
+    f.style.width = '100%';
+    f.style.border = 'none';
+    f.addEventListener('load', function () {
+      var l = document.getElementById('loading');
+      if (l) l.classList.add('done');
+    });
+    document.getElementById('formbox').appendChild(f);
+
+    var e = document.createElement('script');
+    e.src = 'https://link.msgsndr.com/js/form_embed.js';
+    document.body.appendChild(e);
+  }
+
+  var started = Date.now();
+  (function waitForCid() {
+    var cid = getCid();
+    // Use the click ID once Trackdesk has written it. If a click ID from an earlier visit exists,
+    // give the new click a moment to land first, then fall back to the existing one.
+    if (cid && (cid !== cidBefore || Date.now() - started > 1500)) { insertForm(cid); return; }
+    if (Date.now() - started >= WAIT_FOR_CID_MS) { insertForm(cid); return; }
+    setTimeout(waitForCid, POLL_MS);
+  })();
+})();
+</script>
+</body>
+</html>
