@@ -9,14 +9,17 @@
 .consent input{width:auto;margin-top:3px;flex:0 0 auto}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .cta:disabled{opacity:.65;cursor:wait}
-header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:18px 20px 26px;text-align:center}
-.logo-card{display:inline-block;max-width:min(340px,86vw)}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:22px 20px 34px;text-align:center}
+.hero{max-width:820px;margin:0 auto}
+.hero h1{color:#fff;font-size:clamp(30px,5.4vw,50px);margin:22px 0 10px}
+.hero .sub{color:#cfe0f5;font-size:17px;line-height:1.55;margin:0 auto;max-width:640px}
+.logo-card{display:inline-block;width:min(190px,52vw)}
 .logo-card img{width:100%;height:auto;display:block}
 .tag{margin:14px auto 0;max-width:720px;color:#cfe0f5;font-size:15.5px;line-height:1.5}
 .steps{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 12px 0}
 .steps button{border:1.5px solid #ffffff55;background:transparent;color:#fff;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;font-size:13.5px}
 .steps button.on{background:linear-gradient(90deg,var(--orange),var(--orange2));border-color:transparent}
-main{max-width:880px;margin:0 auto;padding:26px 16px 60px}
+main{max-width:820px;margin:-18px auto 0;padding:0 16px 54px;position:relative}
 .page{display:none}.page.on{display:block}
 .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 28px #071B3A12;margin-bottom:20px}
 h1{font-size:clamp(26px,4.6vw,40px);line-height:1.15;margin:0 0 12px;color:var(--navy)}
@@ -42,38 +45,25 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;line-height:1.6;paddi
 #form-msg{display:none;margin-top:14px}
 </style></head><body>
 <header>
-  <div class="logo-card"><img id="logoImg" alt="MortgageSmoke.com logo — a mortgage document in flames"></div>
-  <p class="tag">The agency that finds and trains <b style="color:#fff">Mortgage Payoff Specialists</b> — independent remote professionals who introduce homeowners to education, while our preferred partner's team handles every consultation.</p>
-  <nav class="steps" aria-label="Funnel steps">
-    <button class="on" data-go="p1">1 · Capture</button>
-    <button data-go="p2">2 · $4.99 Ebook</button>
-    <button data-go="p3">3 · Step One / Two / $100</button>
-  </nav>
+  <div class="hero">
+    <div class="logo-card"><img id="logoImg" alt="MortgageSmoke.com"></div>
+    <h1>Become a <span class="flame">Mortgage Payoff Specialist</span></h1>
+    <p class="sub">Watch Dave explain this new independent, remote career — then get the free Career Entry Guide.</p>
+  </div>
 </header>
 <main>
 
 <!-- PAGE 1 : CAPTURE -->
 <section class="page on" id="p1">
   <div class="card">
-    <span class="badge">A new career category</span>
-    <h1>Real estate has agents. Insurance has agents. <span class="flame">Mortgage payoff now has specialists.</span></h1>
-    <p>Watch Dave explain the independent remote role of a <b>Mortgage Payoff Specialist</b> — no state license required, no closing calls, no selling. You open the door to education; our preferred partner's specialists handle every consultation and enrollment conversation.</p>
     <video id="daveVideo" controls preload="metadata" playsinline>
-      
       <track kind="captions" src="assets/dave-captions.vtt" srclang="en" label="English" default>
     </video>
-    <p class="note">Dave, your career guide · 3:36 · Captions on (CC button).</p>
+    <p class="note" style="text-align:center;margin:10px 0 0">Dave, your career guide · about 3 minutes · captions available</p>
   </div>
-
   <div class="card">
     <h2>Get your free Career Entry Guide</h2>
-    <p>The roadmap Dave mentioned: what a Mortgage Payoff Specialist actually does day to day, how getting started works, what training covers, and the honest next step when you're ready. Sent to your email — no license, no experience in finance required to read it.</p>
-    <div class="grid">
-      <div class="feat"><b>📍 The role, plainly</b><p class="note">Education-first and faceless by design — position the book, never chase friends, family, or strangers.</p></div>
-      <div class="feat"><b>🧭 The roadmap</b><p class="note">From first read to trained specialist: the sequence, the tools, and who handles what.</p></div>
-      <div class="feat"><b>💼 Independent, remote</b><p class="note">Your hours, your practice, from phone or laptop — a business you build, not a job you clock into.</p></div>
-      <div class="feat"><b>🤝 Partner-backed</b><p class="note">Homeowners who want to talk speak with our preferred partner's staffed specialists — not you.</p></div>
-    </div>
+    <p>The roadmap Dave mentioned — what the role looks like, how getting started works, and your honest next step. Sent straight to your email.</p>
     <form id="optin" novalidate>
       <label for="fname">First name</label>
       <input id="fname" name="first_name" autocomplete="given-name" placeholder="Your first name">
@@ -84,9 +74,8 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;line-height:1.6;paddi
       <button class="cta" id="optinBtn" type="submit">Send My Free Career Entry Guide →</button>
       <div id="form-msg" class="warn" aria-live="polite"></div>
     </form>
-    <a id="guideLink" class="cta ghost" href="#" download="MPS-Career-Entry-Guide-MortgageSmoke.pdf">Download the Career Entry Guide (PDF) ↓</a>
+    <a id="guideLink" href="#" download="MPS-Career-Entry-Guide-MortgageSmoke.pdf" hidden>Download the Career Entry Guide (PDF)</a>
   </div>
-  <p class="note" style="text-align:center">Earnings note: compensation is earned when a homeowner you introduce chooses to enroll. Results depend on effort and consistency, and this is an independent-contractor business opportunity, not employment.</p>
 </section>
 
 <!-- PAGE 2 : $4.99 EBOOK -->
