@@ -10,7 +10,7 @@
 <meta property="og:title" content="MortgageSmoke — Explore a New Career in Real Estate Finance">
 <meta property="og:description" content="Helping homeowners burn their mortgage sooner. Watch the 2-minute video and download the Career Roadmap.">
 <meta property="og:url" content="https://mortgagesmoke.com/">
-<meta property="og:image" content="https://mortgagesmoke.com/favicon.svg">
+<meta property="og:image" content="https://myanlehtftniumeemlhr.supabase.co/functions/v1/og-image"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="MortgageSmoke.com — Helping homeowners burn their mortgage sooner"><meta property="og:image" content="https://mortgagesmoke.com/og-image.svg"><meta name="twitter:image" content="https://myanlehtftniumeemlhr.supabase.co/functions/v1/og-image">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg">
 <style>@font-face {
@@ -224,6 +224,25 @@ main:has(>#p2.on){padding-top:0;max-width:none;padding-left:0;padding-right:0}
 .sticky-cta{display:none}
 @media(max-width:760px){.sticky-cta{display:block;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:var(--gold);color:#231600;font-weight:800;text-align:center;padding:15px 18px;border-radius:12px;text-decoration:none;box-shadow:0 10px 28px rgba(0,0,0,.35)}body:not(.capture) .sticky-cta{display:none}.sticky-cta.hide{display:none}}
 footer a{color:#dbe6f5}
+/* capture FAQ — agency card, capture page only */
+.capture-faq{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--gold);border-radius:16px;box-shadow:0 18px 44px rgba(20,36,58,.10);padding:30px 34px 14px;margin:34px auto 26px!important;max-width:880px!important}
+.capture-faq h2{font-size:clamp(28px,4.6vw,40px);font-weight:600;color:var(--ink);margin-bottom:18px}
+.capture-faq details{border-top:1px solid #efe8da;padding:4px 0}
+.capture-faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:14px 4px;font-size:17px;color:var(--ink)}
+.capture-faq summary::-webkit-details-marker{display:none}
+.capture-faq summary::after{content:"+";margin-left:auto;flex:0 0 auto;width:28px;height:28px;border-radius:50%;background:#fdf0d5;color:#9a6200;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px}
+.capture-faq details[open] summary::after{content:"\2212"}
+.capture-faq details p{color:#40536c;font-size:15.5px;line-height:1.65;margin:0 4px 16px 4px;max-width:680px}
+@media(max-width:640px){.capture-faq{padding:24px 20px 8px}}
+/* no capture flash on subpages before router runs */
+html.subpage #hero,html.subpage #p1,html.subpage .capture-faq{display:none!important}
+/* topbar lockup — centered logo + tagline on subpages (was tiny logo left, tagline stranded right) */
+body:not(.capture) .topbar{padding:14px 16px 12px}
+body:not(.capture) .topbar-in{flex-direction:column;justify-content:center;gap:0;text-align:center}
+body:not(.capture) .topbar img{height:104px;margin:0 auto}
+body:not(.capture) .topbar .tag{text-align:center;color:#fff;font-size:14px;margin-top:-8px}
+
+
 </style>
 </head><body class="capture">
 <header class="topbar"><div class="topbar-in">
@@ -288,7 +307,6 @@ footer a{color:#dbe6f5}
     <a id="guideLink" href="#" download="MortgageSmoke-Career-Roadmap.pdf" hidden>Download the Career Roadmap (PDF)</a>
     </div>
   </div>
-</section>
 <div class="capture-faq" style="max-width:760px;margin:34px auto 0;text-align:left">
     <h2 style="text-align:center">Straight answers</h2>
     <details><summary><strong>Is this a job?</strong></summary><p>No. Specialists are independent contractors building their own practice, with MortgageSmoke training, certification, and support. There is no salary, and compensation is performance-based.</p></details>
@@ -296,6 +314,7 @@ footer a{color:#dbe6f5}
     <details><summary><strong>Is this MLM?</strong></summary><p>No downline or recruiting requirement. Specialists position homeowner education; compensation comes from education sales and homeowners who enroll through our preferred partner.</p></details>
     <details><summary><strong>Where do homeowners come from?</strong></summary><p>Specialists position the book where homeowners are already looking, using the launch methods taught in training. Our preferred partner's team handles every consultation and enrollment.</p></details>
   </div>
+</section>
 <!-- PAGE 2 : THANK YOU / $4.99 EBOOK -->
 <section class="page" id="p2">
   <div class="dark welcome">
@@ -427,7 +446,7 @@ const PAGE_PATHS={p1:'/',p2:'/thank-you/',p3:'/next-steps/'};
 const PAGE_TITLES={p1:'MortgageSmoke \u2014 Explore a New Career in Real Estate Finance',p2:'Thank You \u2014 MortgageSmoke',p3:'Next Steps \u2014 MortgageSmoke'};
 function go(id,opts){opts=opts||{};document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
 document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
-document.getElementById('hero').style.display=(id==='p1')?'':'none';document.body.classList.toggle('capture',id==='p1');
+document.getElementById('hero').style.display=(id==='p1')?'':'none';document.body.classList.toggle('capture',id==='p1');document.documentElement.classList.remove('subpage');
 document.title=PAGE_TITLES[id]||document.title;var _c=document.querySelector('link[rel=canonical]');if(_c)_c.href='https://mortgagesmoke.com'+(PAGE_PATHS[id]||'/');var _o=document.querySelector('meta[property="og:url"]');if(_o)_o.content='https://mortgagesmoke.com'+(PAGE_PATHS[id]||'/');
 if(opts.push&&PAGE_PATHS[id]&&location.pathname!==PAGE_PATHS[id])history.pushState({page:id},'',PAGE_PATHS[id]);
 if(typeof ensurePageVideo==='function')ensurePageVideo(id).catch(()=>{});
@@ -456,7 +475,7 @@ if(_startPage&&_startPage!=='p1')go(_startPage,{noScroll:true});
 if(q&&PAGE_PATHS[q])history.replaceState({page:q},'',PAGE_PATHS[q]+location.search.replace(/[?&]page=[^&]*/,'').replace(/^&/,'?'));
 window.addEventListener('popstate',()=>{const id={'/':'p1','/thank-you/':'p2','/next-steps/':'p3'}[location.pathname]||'p1';go(id,{noScroll:true});});
 </script><script>
-const ASSETS={"logo": ["/assets/logo-0.b64?v=20261223-1", "/assets/logo-1.b64?v=20261223-1"], "poster": ["/assets/poster-0.b64?v=20261223-dave3"], "video": ["/assets/video-0.b64?v=20261223-dave3", "/assets/video-1.b64?v=20261223-dave3", "/assets/video-2.b64?v=20261223-dave3", "/assets/video-3.b64?v=20261223-dave3", "/assets/video-4.b64?v=20261223-dave3", "/assets/video-5.b64?v=20261223-dave3", "/assets/video-6.b64?v=20261223-dave3", "/assets/video-7.b64?v=20261223-dave3", "/assets/video-8.b64?v=20261223-dave3", "/assets/video-9.b64?v=20261223-dave3", "/assets/video-10.b64?v=20261223-dave3"], "guide": ["/assets/guide-0.b64?v=20261223-roadmap3", "/assets/guide-1.b64?v=20261223-roadmap3"], "bookposter": ["/assets/bookposter-0.b64?v=20261223-v5"], "bookvideo": ["/assets/bookvideo-0.b64?v=20261223-v5", "/assets/bookvideo-1.b64?v=20261223-v5", "/assets/bookvideo-2.b64?v=20261223-v5", "/assets/bookvideo-3.b64?v=20261223-v5", "/assets/bookvideo-4.b64?v=20261223-v5", "/assets/bookvideo-5.b64?v=20261223-v5", "/assets/bookvideo-6.b64?v=20261223-v5", "/assets/bookvideo-7.b64?v=20261223-v5", "/assets/bookvideo-8.b64?v=20261223-v5"]};
+const ASSETS={"logo": ["/assets/logo-0.b64?v=20261223-1", "/assets/logo-1.b64?v=20261223-1"], "poster": ["/assets/poster-0.b64?v=20261223-dave3"], "video": ["/assets/video-0.b64?v=20261223-dave3", "/assets/video-1.b64?v=20261223-dave3", "/assets/video-2.b64?v=20261223-dave3", "/assets/video-3.b64?v=20261223-dave3", "/assets/video-4.b64?v=20261223-dave3", "/assets/video-5.b64?v=20261223-dave3", "/assets/video-6.b64?v=20261223-dave3", "/assets/video-7.b64?v=20261223-dave3", "/assets/video-8.b64?v=20261223-dave3", "/assets/video-9.b64?v=20261223-dave3", "/assets/video-10.b64?v=20261223-dave3"], "guide": ["/assets/guide-0.b64?v=20261223-roadmap3", "/assets/guide-1.b64?v=20261223-roadmap3"], "bookposter": ["/assets/bookposter-0.b64?v=20261223-v5b"], "bookvideo": ["/assets/bookvideo-0.b64?v=20261223-v5", "/assets/bookvideo-1.b64?v=20261223-v5", "/assets/bookvideo-2.b64?v=20261223-v5", "/assets/bookvideo-3.b64?v=20261223-v5", "/assets/bookvideo-4.b64?v=20261223-v5", "/assets/bookvideo-5.b64?v=20261223-v5", "/assets/bookvideo-6.b64?v=20261223-v5", "/assets/bookvideo-7.b64?v=20261223-v5", "/assets/bookvideo-8.b64?v=20261223-v5"]};
 async function loadAsset(name,type){const parts=await Promise.all(ASSETS[name].map(async u=>{for(let a=0;a<3;a++){try{const r=await fetch(u);if(r.ok)return await r.text();}catch(e){}await new Promise(r=>setTimeout(r,600*(a+1)));}throw new Error('load '+u);}));const chunks=parts.map(part=>{const bin=atob(part.replace(/\s/g,''));const b=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)b[i]=bin.charCodeAt(i);return b;});const total=chunks.reduce((n,c)=>n+c.length,0);const bytes=new Uint8Array(total);let off=0;for(const c of chunks){bytes.set(c,off);off+=c.length;}return URL.createObjectURL(new Blob([bytes],{type}));}
 const _vidJobs={};
 function ensureVideo(key,el,posterKey,labelEl){
