@@ -77,6 +77,11 @@ img{max-width:100%;display:block}h1,h2,h3,.cond{font-family:Oswald,"Arial Narrow
 .hero h1{font-size:clamp(42px,5.2vw,64px);font-weight:600;color:#fff}
 .hero-copy p{color:#c3d0e2;font-size:17.5px;margin:22px auto 0;max-width:520px}
 .hero-copy p strong{color:#fff}
+.hero-logo{display:block;width:min(330px,82%);height:auto;margin:0 auto 24px}
+.homeowner-intro{max-width:780px;margin:0 auto 34px;text-align:center;font-size:18.5px;line-height:1.75;color:#33465f}
+.homeowner-intro strong{color:var(--ink)}
+.homeowner-intro .rule{display:block;width:64px;height:4px;border-radius:99px;background:var(--gold);margin:0 auto 22px}
+@media(min-width:861px){body.capture .topbar{display:none}body.capture .hero{padding-top:46px}}
 .hero-cta{display:inline-flex;align-items:center;min-height:52px;margin-top:28px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600;font-weight:800;font-size:16px;text-decoration:none;padding:14px 30px;border-radius:10px;box-shadow:0 14px 30px rgba(245,163,0,.28)}
 .hero-cta:hover{filter:brightness(1.05)}
 .videoframe{background:var(--navy2);border:1px solid #2b4a73;border-radius:18px;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.5);align-self:center;width:100%}
@@ -130,7 +135,7 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
 footer{background:var(--navy);color:#8fa3bc;text-align:center;font-size:12.5px;line-height:1.7;padding:34px 22px 44px;margin-top:44px;border-top:3px solid var(--gold)}
 footer .fbrand{font-family:Oswald,sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
 footer .fbrand span{color:var(--gold)}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:18px;padding:0 16px}.hero{padding-top:24px}.hero-copy{padding-bottom:0}.hero h1{font-size:40px;line-height:1.08}.hero-copy p{display:none}.hero-cta{display:none}.eyebrow{font-size:12px;margin-bottom:10px}.videoframe{border-radius:16px;margin-bottom:6px}.statbar{margin-top:14px}.statbar .cell{padding:14px}.videoframe .vhead{font-size:15px;padding:11px 14px}video{aspect-ratio:16/9}.vbtn{font-size:16px;padding:14px 18px;margin:12px 14px 14px}.vcap{padding:8px 14px 13px;font-size:12.5px}.statbar-in{grid-template-columns:1fr}.statbar .cell{border-left:0;border-top:1px solid #27405f}.statbar .cell:first-child{border-top:0}.grid{grid-template-columns:1fr}.topbar .tag{display:none}.topbar-in{justify-content:center}.panel-body,.card{padding-left:22px;padding-right:22px}main{padding-top:44px}}
+@media(max-width:860px){.hero-logo{display:none}.homeowner-intro{font-size:16.5px;margin-bottom:26px}.hero-grid{grid-template-columns:1fr;gap:18px;padding:0 16px}.hero{padding-top:24px}.hero-copy{padding-bottom:0}.hero h1{font-size:40px;line-height:1.08}.hero-copy p{display:none}.hero-cta{display:none}.eyebrow{font-size:12px;margin-bottom:10px}.videoframe{border-radius:16px;margin-bottom:6px}.statbar{margin-top:14px}.statbar .cell{padding:14px}.videoframe .vhead{font-size:15px;padding:11px 14px}video{aspect-ratio:16/9}.vbtn{font-size:16px;padding:14px 18px;margin:12px 14px 14px}.vcap{padding:8px 14px 13px;font-size:12.5px}.statbar-in{grid-template-columns:1fr}.statbar .cell{border-left:0;border-top:1px solid #27405f}.statbar .cell:first-child{border-top:0}.grid{grid-template-columns:1fr}.topbar .tag{display:none}.topbar-in{justify-content:center}.panel-body,.card{padding-left:22px;padding-right:22px}main{padding-top:44px}}
 
 /* join-quality components */
 h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
@@ -170,7 +175,7 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 .toc .pg{flex:0 0 104px;font-family:Oswald,sans-serif;color:var(--gold2);text-transform:uppercase;font-size:14px;letter-spacing:.05em}
 .ps{max-width:720px;margin:26px auto 0;text-align:center;color:var(--muted);font-size:15.5px}
 @media(max-width:640px){.bookstage{padding:32px 18px 28px}.bookstage .readfirst{font-size:32px}.bookstage p{font-size:15.5px}.checks li{font-size:15.5px}.goldbox{padding:24px 18px}.goldbox .huge{font-size:34px}.outlinebtn{font-size:17px}.banner{padding:24px 20px;font-size:16px}.panelnavy .pb{padding:24px 18px 26px}.toc .pg{flex-basis:80px}}
-</style></head><body>
+</style></head><body class="capture">
 <header class="topbar"><div class="topbar-in">
 <img id="logoImg" alt="MortgageSmoke.com">
 <div class="tag">Helping homeowners<br>burn the mortgage sooner</div>
@@ -179,6 +184,7 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 <section class="hero" id="hero">
   <div class="hero-grid">
     <div class="hero-copy">
+      <img class="hero-logo" id="heroLogoImg" alt="MortgageSmoke.com">
       <h1>Explore a New Career in <span class="gold">Real Estate Finance</span></h1>
       <a class="hero-cta" href="#guide">Download the Career Roadmap ↓</a>
     </div>
@@ -199,6 +205,7 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 
 <main>
 <section class="page on" id="p1">
+  <p class="homeowner-intro"><span class="rule"></span>Real estate agents help people <strong>buy homes</strong>. Insurance agents help people <strong>protect homes</strong>. We help homeowners <strong>own their homes sooner</strong> — by introducing them to education that shows whether a shorter payoff could fit their numbers, while our preferred partner's team handles every consultation. No selling. No closing. <strong>Education first.</strong></p>
   <div class="panel" id="guide">
     <div class="panel-head">
       <h2>Download the <span class="gold">Career Roadmap</span></h2>
@@ -280,7 +287,7 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 <script>
 function go(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));
 document.querySelectorAll('.steps button').forEach(b=>b.classList.toggle('on',b.dataset.go===id));
-document.getElementById('hero').style.display=(id==='p1')?'':'none';window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('hero').style.display=(id==='p1')?'':'none';document.body.classList.toggle('capture',id==='p1');window.scrollTo({top:0,behavior:'smooth'});}
 document.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.dataset.go)));
 document.getElementById('optin').addEventListener('submit',async e=>{e.preventDefault();
 const n=document.getElementById('fname').value.trim(),m=document.getElementById('email').value.trim(),box=document.getElementById('form-msg'),btn=document.getElementById('optinBtn');
@@ -302,5 +309,5 @@ const q=new URLSearchParams(location.search).get('page');if(q&&document.getEleme
 </script><script>
 const ASSETS={"logo": ["assets/logo-0.b64", "assets/logo-1.b64"], "poster": ["assets/poster-0.b64"], "video": ["assets/video-0.b64", "assets/video-1.b64", "assets/video-2.b64", "assets/video-3.b64", "assets/video-4.b64", "assets/video-5.b64", "assets/video-6.b64"], "guide": ["assets/guide-0.b64", "assets/guide-1.b64"]};
 async function loadAsset(name,type){let s='';for(const u of ASSETS[name]){s+=await (await fetch(u)).text();}const bin=atob(s);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([bytes],{type}));}
-(async()=>{document.getElementById('logoImg').src=await loadAsset('logo','image/png');const v=document.getElementById('daveVideo');v.poster=await loadAsset('poster','image/jpeg');v.src=await loadAsset('video','video/mp4');document.getElementById('guideLink').href=await loadAsset('guide','application/pdf');if(new URLSearchParams(location.search).get('guide')==='1')document.getElementById('guideLink').click();})();
+(async()=>{const logoSrc=await loadAsset('logo','image/png');document.getElementById('logoImg').src=logoSrc;document.getElementById('heroLogoImg').src=logoSrc;const v=document.getElementById('daveVideo');v.poster=await loadAsset('poster','image/jpeg');v.src=await loadAsset('video','video/mp4');document.getElementById('guideLink').href=await loadAsset('guide','application/pdf');if(new URLSearchParams(location.search).get('guide')==='1')document.getElementById('guideLink').click();})();
 </script></body></html>
