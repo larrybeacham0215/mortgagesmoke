@@ -84,6 +84,8 @@ img{max-width:100%;display:block}h1,h2,h3,.cond{font-family:Oswald,"Arial Narrow
 .videoframe .vhead span{color:var(--gold)}
 video{width:100%;display:block;background:#000;aspect-ratio:16/10;object-fit:cover}
 .vcap{padding:14px 18px 17px;text-align:center;color:#aebfd6;font-size:14.5px}
+.vbtn{display:block;margin:14px 18px 6px;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231600;font-weight:800;font-size:17px;text-align:center;text-decoration:none;padding:15px 24px;border-radius:10px;box-shadow:0 12px 26px rgba(245,163,0,.28)}
+.vbtn:hover{filter:brightness(1.05)}
 .statbar{max-width:1280px;margin:56px auto 0;padding:0 28px}
 .statbar-in{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #27405f}
 .statbar .cell{padding:22px 14px;text-align:center;border-left:1px solid #27405f}
@@ -128,7 +130,7 @@ input:focus{outline:2px solid var(--gold);border-color:transparent}
 footer{background:var(--navy);color:#8fa3bc;text-align:center;font-size:12.5px;line-height:1.7;padding:34px 22px 44px;margin-top:44px;border-top:3px solid var(--gold)}
 footer .fbrand{font-family:Oswald,sans-serif;font-weight:700;font-size:18px;letter-spacing:.06em;color:#fff;text-transform:uppercase}
 footer .fbrand span{color:var(--gold)}
-@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:30px}.hero{padding-top:42px}.hero-copy{padding-bottom:0}.videoframe{border-radius:16px;margin-bottom:34px}.statbar-in{grid-template-columns:1fr}.statbar .cell{border-left:0;border-top:1px solid #27405f}.statbar .cell:first-child{border-top:0}.grid{grid-template-columns:1fr}.topbar .tag{display:none}.topbar-in{justify-content:center}.panel-body,.card{padding-left:22px;padding-right:22px}main{padding-top:44px}}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:18px;padding:0 16px}.hero{padding-top:24px}.hero-copy{padding-bottom:0}.hero h1{font-size:40px;line-height:1.08}.hero-copy p{display:none}.hero-cta{display:none}.eyebrow{font-size:12px;margin-bottom:10px}.videoframe{border-radius:16px;margin-bottom:26px}.videoframe .vhead{font-size:15px;padding:11px 14px}video{aspect-ratio:16/9}.vbtn{font-size:16px;padding:14px 18px;margin:12px 14px 4px}.vcap{padding:8px 14px 13px;font-size:12.5px}.statbar-in{grid-template-columns:1fr}.statbar .cell{border-left:0;border-top:1px solid #27405f}.statbar .cell:first-child{border-top:0}.grid{grid-template-columns:1fr}.topbar .tag{display:none}.topbar-in{justify-content:center}.panel-body,.card{padding-left:22px;padding-right:22px}main{padding-top:44px}}
 
 /* join-quality components */
 h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
@@ -177,7 +179,6 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
 <section class="hero" id="hero">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="eyebrow">A new independent career</p>
       <h1>Explore a New Career in <span class="gold">Real Estate Finance</span></h1>
       <p>Real estate agents help people buy homes. Insurance agents help people protect homes. <strong>There's a third role</strong> — helping homeowners own their homes sooner, by introducing them to education. Not selling. Not closing. <strong>Watch Dave reveal it.</strong></p>
       <a class="hero-cta" href="#guide">Download the Career Roadmap ↓</a>
@@ -187,6 +188,7 @@ h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
       <video id="daveVideo" controls preload="metadata" playsinline>
         <track kind="captions" src="assets/dave-captions.vtt" srclang="en" label="English" default>
       </video>
+      <a class="vbtn" href="#guide">Download Career Roadmap</a>
       <div class="vcap">Dave, your career guide · about 3 minutes · captions available</div>
     </div>
   </div>
