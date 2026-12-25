@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Payment test | MortgageSmoke</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         background: #061b34; color: #fff; font-family: Arial, Helvetica, sans-serif; padding: 24px; }
+  .card { max-width: 540px; width: 100%; text-align: center; padding: 40px 32px;
+          background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; }
+  .brand { font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: #f57c20; margin: 0 0 18px; }
+  h1 { font-size: 30px; line-height: 1.2; margin: 0 0 14px; }
+  p { line-height: 1.65; color: #dbe7f5; margin: 0; }
+  a { color: #f57c20; }
+</style>
+</head>
+<body>
+  <main class="card">
+    <p class="brand">MortgageSmoke</p>
+    <h1 id="title">Payment test</h1>
+    <p id="body"></p>
+  </main>
+<script>
+  var status = new URLSearchParams(location.search).get("status") || "";
+  var copy = {
+    done: ["Test payment submitted",
+      "If Stripe showed success, the webhook is fulfilling now. Watch larrybeacham@gmail.com for \u201CMortgageSmoke test payment fulfilled ($0.50)\u201D and check the card statement descriptor reads MORTGAGESMOKE."],
+    cancelled: ["Test cancelled",
+      "No charge was made. The one-time link has been used; ask Ace for a fresh one if you still want to test."],
+    expired: ["Link expired",
+      "This one-time test link is no longer valid. Ask Ace for a fresh one if you still want to test."],
+    error: ["Something went wrong",
+      "The test checkout could not be created and no charge was made. The link is still valid; try again."]
+  };
+  var c = copy[status] || copy.expired;
+  document.getElementById("title").textContent = c[0];
+  document.getElementById("body").textContent = c[1];
+  document.title = c[0] + " | MortgageSmoke";
+</script>
+</body>
+</html>
