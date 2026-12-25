@@ -203,7 +203,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <div class="prog"><div class="lbl" id="prog-label">0 of 4 accounts ready</div><div class="bar"><span id="prog-bar"></span></div></div>
    <p class="saved" id="save-state" aria-live="polite"></p>
    <p class="setupnote"><strong>Each walkthrough shows you how to create the account.</strong> You do not build anything in these accounts. Create it, invite our build team, mark it done.</p>
-   <p class="fine">Invites go to our build team: GitHub username <strong>larrybeacham0215</strong>, and email <strong>hello@mortgagesmoke.com</strong> for Supabase, Brevo, and Stripe. Never share a password.</p>
+   <p class="fine"><strong>Exact access our build team needs:</strong> GitHub invite to username <strong>larrybeacham0215</strong> <strong>plus</strong> install the <strong>Muse GitHub App</strong> on your repository (the invite alone does not let us publish your site). Supabase: invite <strong>both</strong> <strong>hello@mortgagesmoke.com</strong> and <strong>larrybeacham@gmail.com</strong> as <strong>Admin/Owner</strong> — one without the other stalls your backend deploy. Brevo: add <strong>hello@mortgagesmoke.com</strong> as a <strong>regular team user</strong> (Settings → Users); do not use the Agency Partner / PartnerStack route. Stripe: invite <strong>hello@mortgagesmoke.com</strong> as <strong>Administrator</strong>. Never share a password.</p>
 
    <div class="acct" id="card-github">
     <div class="acct-head"><span class="num">1</span><h3>GitHub</h3><span class="what">Hosts your website for free.</span></div>
@@ -213,7 +213,9 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <ol class="invite">
      <li>After we create your site repository, open it and go to <strong>Settings</strong>, then <strong>Collaborators</strong>. (No repository yet? That is fine. Mark "Created, need help inviting" and we will send the exact link.)</li>
      <li>Click <strong>Add people</strong> and enter <span class="copybox">larrybeacham0215 <button type="button" class="small" data-copy="larrybeacham0215">Copy</button></span></li>
-     <li>Send the invite. Done!</li>
+     <li>Send the invite.</li>
+     <li>Then install the <strong>Muse GitHub App</strong> on your account and select this repository. The collaborator invite alone does not let us push your site or turn on hosting — the app install is what unlocks publishing.</li>
+     <li>Both done? Mark it done below.</li>
     </ol>
     <div class="grid">
      <div><label for="f-github_username">Your GitHub username</label><input id="f-github_username" name="github_username" autocapitalize="none" placeholder="your-business-name"></div>
@@ -230,8 +232,9 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
     <ol class="invite">
      <li>In Supabase, open your <strong>Organization</strong>, then <strong>Team</strong>.</li>
-     <li>Click <strong>Invite member</strong> and enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span></li>
-     <li>Send the invite. Done!</li>
+     <li>Click <strong>Invite member</strong>, enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span> and choose <strong>Admin/Owner</strong>. Send it.</li>
+     <li>Invite a second member the same way: <span class="copybox">larrybeacham@gmail.com <button type="button" class="small" data-copy="larrybeacham@gmail.com">Copy</button></span> as <strong>Admin/Owner</strong>. Both addresses are required — the company address receives the invite, and the Gmail account is the one connected for deployment. One without the other stalls your backend.</li>
+     <li>Both invites sent? Mark it done below.</li>
     </ol>
     <div class="grid">
      <div><label for="f-supabase_email">Your Supabase account email</label><input id="f-supabase_email" name="supabase_email" type="email"></div>
@@ -248,7 +251,8 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
     <ol class="invite">
      <li>In Brevo, open <strong>Settings</strong>, then <strong>Users</strong>.</li>
-     <li>Click <strong>Invite a user</strong> and enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span></li>
+     <li>Click <strong>Invite a user</strong> and enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span> as a <strong>regular team user</strong>.</li>
+     <li>Do <strong>not</strong> use the Agency Partner / PartnerStack client-account route — it stalls and is not needed. Regular team user is exactly right.</li>
      <li>Send the invite. Done!</li>
     </ol>
     <div class="grid">
@@ -671,7 +675,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  function debraContext(){
    var parts=[];
    ACCTS.forEach(function(k){var v=field(k+'_checklist').value;parts.push(LABEL[k]+': '+(v==='need_help'?'created, need help inviting':v==='done_invited'?'done and invited':v==='activated_invited'?'activated and invited':v==='verification_pending'?'verification pending':'not started'));});
-   return '[Context: I already bought the $67 Done-For-You setup and I am on Step 2 of 2, the 4-account checklist on the agency intake page. Please give exact click-by-click help for inviting the Done-For-You build team. GitHub invite goes to username larrybeacham0215 (repository Settings, Collaborators, Add people). Supabase, Brevo and Stripe invites go to hello@mortgagesmoke.com. Never ask for passwords. My current checklist status: '+parts.join('; ')+'.] ';
+   return '[Context: I already bought the $67 Done-For-You setup and I am on Step 2 of 2, the 4-account checklist on the agency intake page. Please give exact click-by-click help for inviting the Done-For-You build team. GitHub invite goes to username larrybeacham0215 (repository Settings, Collaborators, Add people). GitHub also needs the Muse GitHub App installed on the repository. Supabase invites go to BOTH hello@mortgagesmoke.com and larrybeacham@gmail.com as Admin/Owner. Brevo invite goes to hello@mortgagesmoke.com as a regular team user, never the Agency Partner/PartnerStack route. Stripe invite goes to hello@mortgagesmoke.com as Administrator. Never ask for passwords. My current checklist status: '+parts.join('; ')+'.] ';
  }
  async function dtSend(text,shown){
    text=(text||'').trim(); if(!text||dtBusy)return;
