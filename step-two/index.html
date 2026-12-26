@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Remote MPS Certification + Launch Kit | MortgageSmoke</title>
+<title>Order Confirmed | Remote MPS Certification + Launch Kit | MortgageSmoke</title>
 <meta name="description" content="Watch the complete Remote Mortgage Payoff Specialist Certification + Launch Kit walkthrough: what it takes, all 5 training categories, 3 obstacles removed, $100 one-time enrollment, 5 bonuses ($177 value), and our written 90-day guarantee.">
 <meta property="og:title" content="Remote MPS Certification + Launch Kit | MortgageSmoke">
 <meta property="og:description" content="No hype, no pressure: the honest answer to what it takes and what it costs to become a certified Remote Mortgage Payoff Specialist.">
@@ -362,6 +362,33 @@ footer a:hover{color:var(--gold-bright)}
   .brand{font-size:22px}
   .top-cta{font-size:13.5px;padding:9px 13px}
 }
+
+/* Order confirmation banner */
+.order-confirm{
+  background:linear-gradient(90deg,rgba(20,122,75,.22),rgba(7,27,58,.6) 45%,rgba(245,163,0,.12));
+  border-bottom:1px solid rgba(52,211,153,.35);
+}
+.order-confirm-in{
+  max-width:1180px;margin:0 auto;padding:16px 22px;
+  display:flex;align-items:center;gap:16px;
+}
+.order-confirm .oc-check{
+  flex:0 0 auto;width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(52,211,153,.18);border:1.5px solid rgba(52,211,153,.6);
+  color:#7ef0bd;font-size:20px;font-weight:800;
+}
+.order-confirm .oc-title{
+  font-family:'Oswald',sans-serif;font-size:clamp(18px,2.2vw,24px);font-weight:600;
+  letter-spacing:.03em;text-transform:uppercase;color:#fff;line-height:1.2;
+}
+.order-confirm .oc-title .ok{color:#7ef0bd}
+.order-confirm .oc-sub{margin-top:4px;font-size:14.5px;line-height:1.45;color:#c9d9ee}
+@media(max-width:600px){
+  .order-confirm-in{padding:13px 16px;gap:12px;align-items:flex-start}
+  .order-confirm .oc-check{width:32px;height:32px;font-size:16px}
+  .order-confirm .oc-sub{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -382,13 +409,24 @@ footer a:hover{color:var(--gold-bright)}
 </header>
 
 <main>
+
+  <!-- ORDER CONFIRMATION -->
+  <div class="order-confirm" role="status">
+    <div class="order-confirm-in">
+      <div class="oc-check" aria-hidden="true">&#10003;</div>
+      <div>
+        <div class="oc-title"><span class="ok">Order Confirmed</span> &middot; Your Complete Bundle Is On The Way To Your Inbox</div>
+        <div class="oc-sub">Your private access link to The FLIP Method Digital Book, 21-Chapter Audiobook, and MPS $100,000 Roadmap Video will arrive by email in the next couple of minutes. While you wait, watch this private 20-minute Certification + Launch Kit walkthrough below.</div>
+      </div>
+    </div>
+  </div>
   <!-- HERO + VIDEO -->
   <section class="hero">
     <div class="wrap">
       <div class="hero-head">
-        <span class="kicker">Remote Mortgage Payoff Specialist &middot; Certification + Launch Kit</span>
+        <span class="kicker">Order Confirmed &middot; Certification + Launch Kit Walkthrough</span>
         <h1>The Honest Answer to <span class="flame">What It Takes &amp; What It Costs</span></h1>
-        <p class="hero-sub">If you are watching this, you are no longer casually curious. Watch the full walkthrough below for the complete picture: all 5 training categories, the 3 obstacles we removed, all 5 standalone bonuses ($177 value), and our written 90-day guarantee.</p>
+        <p class="hero-sub">Thank you for your order. Your private bundle access link is on its way to your inbox. While you wait, watch the full walkthrough below for the complete picture: all 5 training categories, the 3 obstacles we removed, all 5 standalone bonuses ($177 value), and our written 90-day guarantee.</p>
         <div class="hero-tags">
           <span>No Hype</span>
           <span>No Pressure</span>
@@ -398,7 +436,7 @@ footer a:hover{color:var(--gold-bright)}
       </div>
 
       <div class="video-shell">
-        <video id="step-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg?v=2" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-certification-launch-kit-v14.mp4"></video>
+        <video id="step-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg?v=2" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-certification-launch-kit-v14.mp4?v=3"></video>
         <div class="video-bar">
           <span><strong>Certification + Launch Kit Walkthrough (20:41)</strong> &middot; Training, Support, Tools, Cost &amp; All 8 FAQs</span>
           <span class="watch-pill" id="watch-pct">Press play to begin</span>
