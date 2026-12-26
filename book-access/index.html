@@ -223,7 +223,7 @@ footer p{max-width:780px;margin:8px auto}
       </div>
       <div class="cert-modal-body">
         <div class="cert-video-box">
-          <video id="cert-modal-video" controls playsinline preload="metadata" poster="/assets/ms-thank-you-book-v5-poster.jpg"></video>
+          <video id="cert-modal-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg"></video>
         </div>
         <div class="cert-video-status">
           <span id="cert-video-status-text">Press play to watch the full Certification + Launch Kit walkthrough</span>
@@ -423,7 +423,7 @@ footer p{max-width:780px;margin:8px auto}
 // === CERTIFICATION PITCH VIDEO CONFIG ===
 // When the new Certification + Launch Kit voiceover video is ready, set directUrl to its MP4 URL.
 window.CERT_VIDEO_CONFIG = {
-  directUrl: "", // e.g. "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-cert-pitch-v1.mp4"
+  directUrl: "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-certification-launch-kit-v14.mp4",
   fallbackChunks: Array.from({ length: 38 }, function(_, i){ return "/assets/app/step-two-v23-" + i + ".b64?v=20261223v23"; })
 };
 (function(){
@@ -440,6 +440,7 @@ window.CERT_VIDEO_CONFIG = {
     var cfg = window.CERT_VIDEO_CONFIG || {};
     if (cfg.directUrl) {
       video.src = cfg.directUrl;
+      if (statusEl) statusEl.textContent = "Ready: 20:41 Remote MPS Certification + Launch Kit Walkthrough";
       video.play().catch(function(){});
       return;
     }
