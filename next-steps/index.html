@@ -260,7 +260,7 @@ body:not(.capture) .topbar .tag{text-align:center;color:#fff;font-size:14px;marg
     </div>
     <div class="videoframe">
       <div class="vhead">Watch Dave explain <span>the career · 2 minutes</span></div>
-      <video id="daveVideo" controls preload="metadata" playsinline>
+      <video id="daveVideo" controls preload="metadata" playsinline poster="/assets/ms-front-page-v1-poster.jpg" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-front-page-v1.mp4">
         <track kind="captions" src="/assets/dave-captions.vtt?v=20261223-dave3" srclang="en" label="English" default>
       </video>
       <a class="vbtn" href="#guide">Download Career Roadmap</a>
@@ -485,7 +485,7 @@ function ensureVideo(key,el,posterKey,labelEl){
 const daveV=document.getElementById('daveVideo'),bookV=document.getElementById('bookVideo'),bookLab=document.getElementById('bookVideoLabel');
 function ensurePageVideo(id){
   if(id==='p2'){if(bookV&&!bookV.currentSrc&&!bookV.src){bookV.src='https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-thank-you-book-v5.mp4';bookV.load();}return Promise.resolve();}
-  if(id==='p1')return ensureVideo('video',daveV,'poster',null);
+  if(id==='p1'){if(daveV&&!daveV.getAttribute('src')){daveV.poster='/assets/ms-front-page-v1-poster.jpg';daveV.src='https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-front-page-v1.mp4';daveV.load();}return Promise.resolve();}
   return Promise.resolve();
 }
 // Tap-to-play before the blob arrives: queue the play instead of doing nothing.
