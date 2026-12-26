@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,500;0,600;0,700;1,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy:#071B3A;
@@ -37,7 +37,39 @@ a{color:var(--navy)}
 .hero .eyebrow{display:inline-block;background:rgba(245,163,0,.18);border:1px solid rgba(245,163,0,.5);color:var(--gold2);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:999px;margin:0 0 14px}
 .hero h1{font-family:'Oswald',sans-serif;font-size:clamp(30px,4.5vw,46px);line-height:1.1;margin:0 auto 12px;max-width:820px;text-transform:uppercase;letter-spacing:.01em}
 .hero h1 .gold{color:var(--gold2)}
+html{scroll-behavior:smooth}
 .hero p{max-width:680px;margin:0 auto;color:#d6e3f3;font-size:16.5px}
+.hero-cert-bar{
+  margin:22px auto 0;max-width:740px;
+  display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;
+  background:rgba(255,255,255,0.06);border:1px solid rgba(255,196,77,0.38);
+  border-radius:16px;padding:12px 16px;backdrop-filter:blur(8px);
+}
+.hero-cert-btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  background:linear-gradient(135deg,#ffd166 0%,#f5a300 55%,#ff5a1f 100%);
+  color:#170e00;font-family:'Oswald',sans-serif;font-weight:700;font-size:16.5px;
+  letter-spacing:.03em;text-transform:uppercase;border:0;border-radius:11px;
+  padding:12px 22px;cursor:pointer;box-shadow:0 12px 28px rgba(245,163,0,0.32);
+  transition:transform .15s,box-shadow .15s;
+}
+.hero-cert-btn:hover{transform:translateY(-1px);box-shadow:0 16px 34px rgba(245,163,0,0.46)}
+.hero-cert-btn .play-dot{
+  width:24px;height:24px;border-radius:50%;background:#071B3A;color:#ffc44d;
+  display:inline-flex;align-items:center;justify-content:center;font-size:11px;padding-left:2px;
+}
+.hero-cert-jump{
+  color:#ffc44d;font-weight:700;font-size:14px;text-decoration:none;
+  padding:8px 12px;border-radius:9px;border:1px solid rgba(255,196,77,0.28);
+  background:rgba(7,27,58,0.55);transition:background .15s;
+}
+.hero-cert-jump:hover{background:rgba(255,196,77,0.14)}
+@media(max-width:640px){
+  .hero{padding:26px 16px 54px}
+  .hero-cert-bar{padding:10px 12px;gap:10px}
+  .hero-cert-btn{width:100%;font-size:15.5px;padding:12px 16px}
+  .hero-cert-jump{width:100%;text-align:center}
+}
 .wrap{max-width:980px;margin:-36px auto 56px;padding:0 18px}
 .bookmark-card{background:#fff9ec;border:2px solid var(--gold);border-radius:16px;padding:20px 24px;box-shadow:0 14px 34px rgba(7,27,58,.1);margin-bottom:26px}
 .bookmark-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:10px}
@@ -175,6 +207,13 @@ footer p{max-width:780px;margin:8px auto}
   <div class="eyebrow">Thank You For Your Order</div>
   <h1><span id="welcomeName">Welcome!</span> Your <span class="gold">Complete Bundle</span> Is Ready</h1>
   <p>Everything from your $4.99 MortgageSmoke bundle is unlocked right below. We also emailed this private access link from <strong>hello@mortgagesmoke.com</strong> so you always have a backup.</p>
+  <div class="hero-cert-bar" aria-label="Certification walkthrough shortcut">
+    <button type="button" class="hero-cert-btn" id="open-cert-modal-top-btn">
+      <span class="play-dot" aria-hidden="true">&#9654;</span>
+      Ready for Certification? Watch the Private Walkthrough &rarr;
+    </button>
+    <a class="hero-cert-jump" href="#certification-next-step">Jump to Certification Details &darr;</a>
+  </div>
 </section>
 
 <main class="wrap">
@@ -223,7 +262,7 @@ footer p{max-width:780px;margin:8px auto}
       </div>
       <div class="cert-modal-body">
         <div class="cert-video-box">
-          <video id="cert-modal-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg"></video>
+          <video id="cert-modal-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg?v=2"></video>
         </div>
         <div class="cert-video-status">
           <span id="cert-video-status-text">Press play to watch the full Certification + Launch Kit walkthrough</span>
@@ -250,7 +289,7 @@ footer p{max-width:780px;margin:8px auto}
   var SUPA_URL = "https://myanlehtftniumeemlhr.supabase.co";
   var SUPA_ANON = "sb_publishable_j8B1tHtioL7o3Xrv3AYsdw_KFp3y8Qb";
   var DEFAULT_ROADMAP_VIDEO = "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/mps-100k-roadmap-v5.mp4";
-  var DEFAULT_ROADMAP_POSTER = "/assets/mps-100k-roadmap-v5-poster.jpg";
+  var DEFAULT_ROADMAP_POSTER = "/assets/mps-100k-roadmap-v5-poster.jpg?v=2";
 
   var params = new URLSearchParams(window.location.search);
   var token = params.get("t") || "";
@@ -377,7 +416,7 @@ footer p{max-width:780px;margin:8px auto}
         + '<div class="card-body">'
         + '<p style="margin-top:0">Watch the complete MPS $100,000 Roadmap walkthrough right here. Press play below to stream in full HD on desktop or mobile.</p>'
         + '<div class="video-wrap">'
-        + '<video controls playsinline preload="metadata" poster="' + esc(rm.poster || DEFAULT_ROADMAP_POSTER) + '" src="' + esc(rm.play || DEFAULT_ROADMAP_VIDEO) + '"></video>'
+        + '<video controls playsinline preload="metadata" poster="' + esc((rm.poster ? (rm.poster.indexOf("?") === -1 ? rm.poster + "?v=2" : rm.poster) : DEFAULT_ROADMAP_POSTER)) + '" src="' + esc(rm.play || DEFAULT_ROADMAP_VIDEO) + '"></video>'
         + '</div></div></section>';
 
       stateBox.hidden = true;
@@ -472,6 +511,8 @@ window.CERT_VIDEO_CONFIG = {
     try { video.pause(); } catch(e){}
   }
   openBtn.addEventListener("click", openModal);
+  var topOpenBtn = document.getElementById("open-cert-modal-top-btn");
+  if (topOpenBtn) topOpenBtn.addEventListener("click", openModal);
   if (closeBtn) closeBtn.addEventListener("click", closeModal);
   modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
   document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });

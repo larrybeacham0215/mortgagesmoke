@@ -15,7 +15,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,500;0,600;0,700;1,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#061326;
@@ -55,11 +55,12 @@ img{max-width:100%;display:block}
   border-bottom:1px solid var(--line-gold);
 }
 .topbar-in{
-  max-width:1160px;margin:0 auto;padding:12px 22px;
-  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  max-width:1160px;margin:0 auto;padding:9px 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
 }
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.brand img{height:46px;width:auto}
+.brand{text-decoration:none;font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;letter-spacing:.02em;color:#fff;font-style:italic;line-height:1;display:inline-flex;align-items:baseline}
+.brand span{color:#ff5a1f}
+.brand small{font-size:14px;color:#cfe0f5;font-style:normal;font-weight:600}
 .top-tag{font-size:13.5px;color:var(--muted);font-weight:600}
 .top-cta{
   display:inline-flex;align-items:center;gap:8px;
@@ -76,46 +77,48 @@ img{max-width:100%;display:block}
     radial-gradient(ellipse 920px 480px at 50% 0%, rgba(245,163,0,0.14), transparent 70%),
     radial-gradient(ellipse 680px 380px at 85% 25%, rgba(255,90,31,0.09), transparent 70%),
     linear-gradient(180deg, #071B3A 0%, #061326 100%);
-  padding:46px 0 68px;
+  padding:12px 0 34px;
   border-bottom:1px solid var(--line);
 }
-.hero-head{text-align:center;max-width:880px;margin:0 auto 30px}
+.hero-head{text-align:center;max-width:920px;margin:0 auto 10px}
 .eyebrow{
   display:inline-flex;align-items:center;gap:8px;
-  color:var(--gold-lt);font-weight:800;font-size:12.5px;
+  color:var(--gold-lt);font-weight:800;font-size:11.5px;
   letter-spacing:.14em;text-transform:uppercase;
   background:rgba(245,163,0,0.12);
   border:1px solid rgba(245,163,0,0.34);
-  padding:6px 14px;border-radius:999px;margin-bottom:16px;
+  padding:4px 12px;border-radius:999px;margin-bottom:8px;
 }
 h1,h2,h3{font-family:'Oswald',sans-serif;letter-spacing:.01em;margin:0}
-.hero h1{font-size:clamp(34px,5.4vw,64px);line-height:1.04;font-weight:700;color:#fff;margin-bottom:16px}
+.hero h1{font-size:clamp(25px,2.9vw,44px);line-height:1.04;font-weight:700;color:#fff;margin-bottom:6px}
 .hero h1 .gold{color:var(--gold-lt)}
-.hero-sub{font-size:clamp(16.5px,2vw,19.5px);color:var(--muted);max-width:740px;margin:0 auto}
+.hero-sub{font-size:clamp(13.5px,1.3vw,15.5px);color:var(--muted);max-width:780px;margin:0 auto;line-height:1.38}
 
 /* Video Theatre */
 .theatre{
-  max-width:960px;margin:0 auto;
+  max-width:min(760px, calc((100vh - 435px) * 16 / 9));
+  min-width:min(100%, 420px);
+  margin:0 auto;
   background:linear-gradient(180deg,#0f2445 0%,#08162c 100%);
   border:1.5px solid var(--line-gold);
-  border-radius:22px;padding:12px;
-  box-shadow:0 32px 80px rgba(0,0,0,0.55);
+  border-radius:18px;padding:8px;
+  box-shadow:0 26px 68px rgba(0,0,0,0.55);
 }
-.video-frame{border-radius:14px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,0.1)}
+.video-frame{border-radius:12px;overflow:hidden;background:#000;border:1px solid rgba(255,255,255,0.1)}
 .video-frame video{width:100%;display:block;aspect-ratio:16/9;background:#000}
 .theatre-bar{
-  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
-  padding:12px 10px 4px;font-size:13.5px;color:var(--muted);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:6px 8px 2px;font-size:12px;color:var(--muted);
 }
 .theatre-bar strong{color:#fff}
 
-.hero-cta-wrap{text-align:center;margin-top:28px}
+.hero-cta-wrap{text-align:center;margin-top:12px}
 .btn-primary{
   display:inline-flex;align-items:center;justify-content:center;gap:10px;
   background:linear-gradient(135deg,#ffd166 0%,#f5a300 55%,#ff6a1f 100%);
   color:#170e00;font-family:'Oswald',sans-serif;font-weight:700;
-  font-size:clamp(18px,2.2vw,22px);letter-spacing:.04em;text-transform:uppercase;
-  text-decoration:none;padding:18px 34px;border-radius:14px;border:0;cursor:pointer;
+  font-size:clamp(17px,2vw,20px);letter-spacing:.04em;text-transform:uppercase;
+  text-decoration:none;padding:14px 30px;border-radius:12px;border:0;cursor:pointer;
   box-shadow:0 16px 38px rgba(245,163,0,0.34), 0 0 0 1px rgba(255,255,255,0.22) inset;
   transition:transform .16s,box-shadow .16s;
 }
@@ -224,13 +227,30 @@ footer .disc{max-width:860px;margin:12px auto 0;line-height:1.6;color:#7f96b4}
   .btn-primary{width:100%}
   .form-card,.roadmap-info{padding:24px 20px}
 }
+@media(max-width:720px){
+  .topbar-in{padding:8px 14px;gap:8px}
+  .brand{font-size:22px}
+  .top-tag{display:none}
+  .top-cta{padding:8px 12px;font-size:12.5px}
+  .hero{padding:12px 0 28px}
+  .hero-head{margin-bottom:10px}
+  .eyebrow{font-size:10.5px;padding:4px 10px;margin-bottom:6px}
+  .hero h1{font-size:27px;line-height:1.06;margin-bottom:6px}
+  .hero-sub{font-size:13.5px;line-height:1.38}
+  .theatre{max-width:100%;min-width:0;padding:6px;border-radius:14px}
+  .theatre-bar{padding:6px 4px 2px;font-size:11.5px}
+  .theatre-bar span:last-child{display:none}
+  .hero-cta-wrap{margin-top:12px}
+  .btn-primary{width:100%;padding:13px 14px;font-size:15.5px;white-space:nowrap}
+  .cta-micro{margin-top:8px;font-size:12px;gap:10px}
+}
 </style>
 </head>
 <body>
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand" href="/"><img src="/assets/mortgagesmoke-logo.png" alt="MortgageSmoke"></a>
+    <a class="brand" href="/">Mortgage<span>Smoke</span><small>.com</small></a>
     <div class="top-tag">Helping homeowners burn their mortgage sooner</div>
     <a class="top-cta" href="#guide">Free Career Roadmap &rarr;</a>
   </div>
@@ -246,7 +266,7 @@ footer .disc{max-width:860px;margin:12px auto 0;line-height:1.6;color:#7f96b4}
 
     <div class="theatre">
       <div class="video-frame">
-        <video id="daveVideo" controls preload="metadata" playsinline poster="/assets/ms-front-page-v1-poster.jpg" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-front-page-v1.mp4"></video>
+        <video id="daveVideo" controls preload="metadata" playsinline poster="/assets/ms-front-page-v1-poster.jpg?v=2" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-front-page-v1.mp4"></video>
       </div>
       <div class="theatre-bar">
         <span><strong>2-Minute Career Overview:</strong> The Industry Gap, The 4-Stage Pipeline &amp; Your Free Career Roadmap</span>

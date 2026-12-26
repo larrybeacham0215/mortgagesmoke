@@ -10,7 +10,7 @@
 <meta property="og:image" content="https://mortgagesmoke.com/assets/ms-certification-launch-kit-v14-poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,500;0,600;0,700;1,700&family=Public+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --navy-deep:#040e1f;
@@ -66,7 +66,9 @@ header.topbar{
   max-width:1160px;margin:0 auto;padding:12px 24px;
   display:flex;align-items:center;justify-content:space-between;gap:16px;
 }
-.brand-link img{height:38px;width:auto}
+.brand{text-decoration:none;font-family:'Oswald',sans-serif;font-size:26px;font-weight:700;letter-spacing:.02em;color:#fff;font-style:italic;line-height:1;display:inline-flex;align-items:baseline}
+.brand span{color:#ff5a1f}
+.brand small{font-size:14px;color:#cfe0f5;font-style:normal;font-weight:600}
 .nav-links{display:flex;align-items:center;gap:22px;font-size:13.5px;font-weight:700;color:var(--mist)}
 .nav-links a{text-decoration:none;transition:color .18s}
 .nav-links a:hover{color:var(--gold-bright)}
@@ -357,7 +359,7 @@ footer a:hover{color:var(--gold-bright)}
   .offer-box,.guarantee-box{padding:28px 20px}
   .btn-primary,.btn-ghost{width:100%}
   .topbar-in{padding:10px 16px}
-  .brand-link img{height:32px}
+  .brand{font-size:22px}
   .top-cta{font-size:13.5px;padding:9px 13px}
 }
 </style>
@@ -366,9 +368,7 @@ footer a:hover{color:var(--gold-bright)}
 
 <header class="topbar">
   <div class="topbar-in">
-    <a class="brand-link" href="/">
-      <img src="/assets/mortgagesmoke-logo.png" alt="MortgageSmoke">
-    </a>
+    <a class="brand" href="/">Mortgage<span>Smoke</span><small>.com</small></a>
     <nav class="nav-links" aria-label="Page sections">
       <a href="#what-it-takes">What It Takes</a>
       <a href="#obstacles">3 Obstacles Removed</a>
@@ -398,7 +398,7 @@ footer a:hover{color:var(--gold-bright)}
       </div>
 
       <div class="video-shell">
-        <video id="step-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-certification-launch-kit-v14.mp4"></video>
+        <video id="step-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg?v=2" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-certification-launch-kit-v14.mp4"></video>
         <div class="video-bar">
           <span><strong>Certification + Launch Kit Walkthrough (20:41)</strong> &middot; Training, Support, Tools, Cost &amp; All 8 FAQs</span>
           <span class="watch-pill" id="watch-pct">Press play to begin</span>
