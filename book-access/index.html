@@ -101,6 +101,66 @@ footer a:hover{text-decoration:underline}
 footer .fbrand{font-family:'Oswald',sans-serif;font-size:22px;color:#fff;font-style:italic;margin-bottom:8px}
 footer .fbrand span{color:var(--flame)}
 footer p{max-width:780px;margin:8px auto}
+
+/* Certification Video Popup Modal */
+.cert-modal-backdrop{
+  position:fixed;inset:0;z-index:999;
+  background:rgba(4,12,24,0.86);
+  backdrop-filter:blur(10px);
+  display:none;align-items:center;justify-content:center;
+  padding:20px;
+}
+.cert-modal-backdrop.open{display:flex}
+.cert-modal{
+  width:100%;max-width:860px;
+  background:linear-gradient(180deg,#0c203e 0%,#07162d 100%);
+  border:2px solid var(--gold);
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 36px 90px rgba(0,0,0,0.68);
+  color:#fff;
+  animation:certModalIn .2s ease-out;
+}
+@keyframes certModalIn{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.cert-modal-head{
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+  padding:16px 22px;background:#071B3A;border-bottom:1px solid rgba(245,163,0,0.35);
+}
+.cert-modal-head h3{
+  margin:0;font-family:'Oswald',sans-serif;font-size:22px;letter-spacing:.03em;text-transform:uppercase;color:#fff;
+}
+.cert-modal-head h3 span{color:var(--gold2)}
+.cert-modal-close{
+  background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.2);
+  color:#fff;width:36px;height:36px;border-radius:50%;font-size:22px;line-height:1;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+}
+.cert-modal-close:hover{background:rgba(245,163,0,0.22);border-color:var(--gold)}
+.cert-modal-body{padding:20px 22px 24px}
+.cert-video-box{
+  position:relative;border-radius:14px;overflow:hidden;background:#000;
+  border:1px solid rgba(255,255,255,0.14);
+}
+.cert-video-box video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+.cert-video-status{
+  margin-top:10px;font-size:13px;color:#b7c9e0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.cert-modal-foot{
+  margin-top:20px;padding-top:18px;border-top:1px solid rgba(255,255,255,0.12);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+}
+.cert-modal-foot p{margin:0;color:#dbe7f5;font-size:14.5px;max-width:440px}
+.btn-cert-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  background:linear-gradient(135deg,#ffd166 0%,#f5a300 55%,#ff6a1f 100%);
+  color:#191000;font-family:'Oswald',sans-serif;font-weight:700;font-size:19px;
+  letter-spacing:.04em;text-transform:uppercase;text-decoration:none;
+  padding:15px 28px;border-radius:12px;border:0;cursor:pointer;
+  box-shadow:0 12px 30px rgba(245,163,0,0.36);
+}
+.btn-cert-cta:hover{transform:translateY(-1px);box-shadow:0 16px 36px rgba(245,163,0,0.48)}
+@media(max-width:600px){.cert-modal-foot{flex-direction:column;align-items:stretch}.btn-cert-cta{width:100%}}
+
 </style>
 </head>
 <body>
@@ -137,22 +197,45 @@ footer p{max-width:780px;margin:8px auto}
 
   <div id="libraryRoot" hidden></div>
 
-  <!-- Next Step: Connection to the $100 Certification + Launch Kit Pitch Video -->
+  <!-- Next Step: Popup Video Modal for Certification + Launch Kit (No Price Revealed Here) -->
   <section class="next-step" id="certification-next-step">
-    <div class="eyebrow">Your Next Step</div>
-    <h2>Ready for the <span class="gold">$100 Certification + Launch Kit</span>?</h2>
-    <p>Once you have read <strong>The FLIP Method</strong> and watched the <strong>MPS $100,000 Roadmap Video</strong> above, watch our full walkthrough on how independent Remote Mortgage Payoff Specialists get certified and launch with our complete Launch Kit for <strong>$100 one-time</strong>.</p>
-    <ul class="next-bullets">
+    <div class="ns-tag">Your Next Step When You Are Ready</div>
+    <h2>Ready for the <span class="gold">Certification + Launch Kit</span>?</h2>
+    <p>Once you have gone through <strong>The FLIP Method</strong> and watched the <strong>MPS $100,000 Roadmap Video</strong> above, watch our private walkthrough on how independent Remote Mortgage Payoff Specialists get certified and launch with our complete Launch Kit and bonus vault.</p>
+    <ul class="ns-list">
       <li><span class="chk">&#10003;</span><span>Orientation + Modules 1 through 8 step-by-step training</span></li>
       <li><span class="chk">&#10003;</span><span>Complete Launch Kit and front-door positioning setup</span></li>
-      <li><span class="chk">&#10003;</span><span>Real human support while you get started</span></li>
-      <li><span class="chk">&#10003;</span><span>Written 90-day guarantee when you complete and apply the training</span></li>
+      <li><span class="chk">&#10003;</span><span>Five standalone bonuses included with enrollment</span></li>
+      <li><span class="chk">&#10003;</span><span>Real human support and written 90-day guarantee when you apply the training</span></li>
     </ul>
     <div class="next-actions">
-      <a class="btn btn-flame" href="/step-two/">Watch the $100 Certification + Launch Kit Video &rarr;</a>
-      <a class="sub-link" href="/checkout/">Already ready? Enroll for $100 &rarr;</a>
+      <button type="button" class="btn btn-flame" id="open-cert-modal-btn" style="border:0;cursor:pointer">Watch the Certification + Launch Kit Video &rarr;</button>
+      <a class="sub-link" href="/checkout/">I Want To Get Certified &rarr;</a>
     </div>
   </section>
+
+  <!-- Certification Video Popup Modal -->
+  <div class="cert-modal-backdrop" id="cert-video-modal" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="cert-modal">
+      <div class="cert-modal-head">
+        <h3 id="cert-modal-title">Remote MPS <span>Certification + Launch Kit</span> Walkthrough</h3>
+        <button type="button" class="cert-modal-close" id="close-cert-modal-btn" aria-label="Close video">&times;</button>
+      </div>
+      <div class="cert-modal-body">
+        <div class="cert-video-box">
+          <video id="cert-modal-video" controls playsinline preload="metadata" poster="/assets/ms-thank-you-book-v5-poster.jpg"></video>
+        </div>
+        <div class="cert-video-status">
+          <span id="cert-video-status-text">Press play to watch the full Certification + Launch Kit walkthrough</span>
+          <a href="/step-two/" style="color:#ffc44d;font-weight:700;text-decoration:none">Open full details page &rarr;</a>
+        </div>
+        <div class="cert-modal-foot">
+          <p>Ready to unlock the Certification Training, complete Launch Kit, and all five bonuses?</p>
+          <a class="btn-cert-cta" href="/checkout/">I Want To Get Certified &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
 </main>
 
 <footer>
@@ -253,7 +336,7 @@ footer p{max-width:780px;margin:8px auto}
         html += '<section class="card" id="ebook">'
           + '<div class="card-head"><div><span class="step-tag">Item 01 of 03</span><h2>The FLIP Method Digital Book (PDF)</h2></div><span class="pill">Instant PDF</span></div>'
           + '<div class="card-body"><div class="book-row">'
-          + '<img class="book-cover" src="/book-checkout/flip-method-cover.svg" alt="The FLIP Method Digital Book cover">'
+          + '<img class="book-cover" style="background:transparent;border:0;box-shadow:none;width:126px" src="/assets/flip-method-3d-book.png" alt="The FLIP Method Digital Book 3D cover">'
           + '<div><p style="margin-top:0">Read the complete digital edition right in your browser or download the PDF to keep forever on your phone, tablet, or computer.</p>'
           + '<div class="btn-row">'
           + '<a class="btn btn-gold" href="' + esc(d.ebook.download) + '">Download PDF Book &rarr;</a>'
@@ -335,5 +418,64 @@ footer p{max-width:780px;margin:8px auto}
   load();
 })();
 </script>
+
+<script>
+// === CERTIFICATION PITCH VIDEO CONFIG ===
+// When the new Certification + Launch Kit voiceover video is ready, set directUrl to its MP4 URL.
+window.CERT_VIDEO_CONFIG = {
+  directUrl: "", // e.g. "https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-cert-pitch-v1.mp4"
+  fallbackChunks: Array.from({ length: 38 }, function(_, i){ return "/assets/app/step-two-v23-" + i + ".b64?v=20261223v23"; })
+};
+(function(){
+  var modal = document.getElementById("cert-video-modal");
+  var openBtn = document.getElementById("open-cert-modal-btn");
+  var closeBtn = document.getElementById("close-cert-modal-btn");
+  var video = document.getElementById("cert-modal-video");
+  var statusEl = document.getElementById("cert-video-status-text");
+  if (!modal || !openBtn || !video) return;
+  var loaded = false;
+  function loadVideo(){
+    if (loaded) return;
+    loaded = true;
+    var cfg = window.CERT_VIDEO_CONFIG || {};
+    if (cfg.directUrl) {
+      video.src = cfg.directUrl;
+      video.play().catch(function(){});
+      return;
+    }
+    if (statusEl) statusEl.textContent = "Loading walkthrough video...";
+    Promise.all((cfg.fallbackChunks || []).map(function(u){
+      return fetch(u).then(function(r){ if(!r.ok) throw new Error("load"); return r.text(); });
+    })).then(function(parts){
+      var bytes = parts.map(function(p){
+        var bin = atob(p.trim());
+        var a = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+        return a;
+      });
+      video.src = URL.createObjectURL(new Blob(bytes, { type: "video/mp4" }));
+      if (statusEl) statusEl.textContent = "Ready: Certification + Launch Kit walkthrough";
+      video.play().catch(function(){});
+    }).catch(function(){
+      if (statusEl) statusEl.textContent = "Could not load video inline. Use the full details page link on the right.";
+    });
+  }
+  function openModal(){
+    modal.classList.add("open");
+    document.body.style.overflow = "hidden";
+    loadVideo();
+  }
+  function closeModal(){
+    modal.classList.remove("open");
+    document.body.style.overflow = "";
+    try { video.pause(); } catch(e){}
+  }
+  openBtn.addEventListener("click", openModal);
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", function(e){ if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+})();
+</script>
+
 </body>
 </html>
