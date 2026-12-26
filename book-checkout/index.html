@@ -246,6 +246,37 @@ footer p{max-width:780px;margin:8px auto}
     if (qs.get("email")) emailEl.value = qs.get("email");
   } catch (e) {}
 
+  var test50 = false;
+  var testKey = "";
+  var testRequested = false;
+  var paymentLabel = "Continue to Secure Payment ($4.99) →";
+  try {
+    var testParams = new URLSearchParams(window.location.search);
+    testRequested = testParams.get("test") === "50";
+    if (testRequested) {
+      testKey = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("key") || "";
+      test50 = !!testKey;
+    }
+  } catch (e) {}
+
+  if (test50) {
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    var node;
+    while ((node = walker.nextNode())) {
+      if (node.parentElement && node.parentElement.closest("script, style")) continue;
+      if (node.nodeValue && node.nodeValue.indexOf("$4.99") !== -1) {
+        node.nodeValue = node.nodeValue.split("$4.99").join("$0.50");
+      }
+    }
+    document.title = document.title.replace("$4.99", "$0.50");
+    paymentLabel = "Continue to Secure Payment ($0.50) →";
+    btn.textContent = paymentLabel;
+    var testNotice = document.createElement("p");
+    testNotice.className = "small-note";
+    testNotice.textContent = "Private live test: your card will be charged $0.50 and you will receive the complete bundle.";
+    form.insertBefore(testNotice, form.firstChild);
+  }
+
   function showErr(msg) {
     errBox.textContent = msg;
     errBox.style.display = "block";
@@ -254,6 +285,10 @@ footer p{max-width:780px;margin:8px auto}
   form.addEventListener("submit", function(e) {
     e.preventDefault();
     errBox.style.display = "none";
+    if (testRequested && !test50) {
+      showErr("This private test checkout link is incomplete. Use the full private link, or open the regular checkout page.");
+      return;
+    }
     var first = (firstEl.value || "").trim();
     var email = (emailEl.value || "").trim();
     if (!first) { showErr("Please enter your first name."); firstEl.focus(); return; }
@@ -273,7 +308,7 @@ footer p{max-width:780px;margin:8px auto}
         kind: "ebook",
         audiobook: true,
         source_site: "mortgagesmoke"
-      }, (function(){ try { var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution(); return a && a.ad ? { ad: a.ad, utm_source: a.utm_source || "", utm_campaign: a.utm_campaign || "", visitor_id: a.visitor_id || "" } : {}; } catch (e) { return {}; } })()))
+      }, (function(){ try { var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution(); return a && a.ad ? { ad: a.ad, utm_source: a.utm_source || "", utm_campaign: a.utm_campaign || "", visitor_id: a.visitor_id || "" } : {}; } catch (e) { return {}; } })(), test50 ? { test_50: true, test_key: testKey } : {}))
     })
     .then(function(r) { return r.json(); })
     .then(function(d) {
@@ -282,12 +317,12 @@ footer p{max-width:780px;margin:8px auto}
         return;
       }
       btn.disabled = false;
-      btn.textContent = "Continue to Secure Payment ($4.99) →";
+      btn.textContent = paymentLabel;
       showErr((d && d.error) || "Checkout could not start. Please try again.");
     })
     .catch(function() {
       btn.disabled = false;
-      btn.textContent = "Continue to Secure Payment ($4.99) →";
+      btn.textContent = paymentLabel;
       showErr("Connection error. Please try again or email hello@mortgagesmoke.com.");
     });
   });
