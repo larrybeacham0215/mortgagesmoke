@@ -460,14 +460,9 @@ footer .fdisc{max-width:760px;margin:10px auto 0;font-size:12px;color:#8fa3bf;li
        +'<p class="fine" style="margin:8px 0 0">Larry’s certificate. Yours is waiting at Lesson 8.5.</p></div>';
    }
    if(curLid==='lesson-9-5'){
-     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>🎓 Claim your Certified MPS certificate</h3>'
-       +'<p style="margin:0 0 12px">Congratulations, you did it. Enter your full name <strong>exactly as you want it printed</strong>, and we will email your personalized PDF certificate to your account email'+(d.email?' (<strong>'+esc(d.email)+'</strong>)':'')+'.</p>'
-       +'<div style="background:#0d1b2e;padding:10px;border-radius:10px;margin:0 0 14px"><svg viewBox="0 0 792 612" role="img" aria-label="Sample certificate with blank name line" style="display:block;width:100%;height:auto;background:#fcf9f1"><rect x="16" y="16" width="760" height="580" fill="#fcf9f1" stroke="#c68f23" stroke-width="3"/><rect x="28" y="28" width="736" height="556" fill="none" stroke="#c68f23"/><text x="396" y="72" text-anchor="middle" font-family="Arial" font-size="13" font-weight="bold" letter-spacing="4" fill="#0d1b2e">MORTGAGESMOKE.COM</text><line x1="264" y1="88" x2="528" y2="88" stroke="#c68f23" stroke-width="2"/><text x="396" y="142" text-anchor="middle" font-family="Georgia,serif" font-size="36" font-weight="bold" fill="#0d1b2e">Certificate of Completion</text><text x="396" y="178" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="16" fill="#5c687c">This certifies that</text><line x1="196" y1="228" x2="596" y2="228" stroke="#beae8c" stroke-width="2"/><text x="396" y="258" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="15" fill="#5c687c">has successfully completed the</text><text x="396" y="292" text-anchor="middle" font-family="Georgia,serif" font-size="22" font-weight="bold" fill="#0d1b2e">Remote MPS Certification Training + Launch Kit</text><text x="396" y="322" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="14" fill="#5c687c">and is recognized as a</text><text x="396" y="354" text-anchor="middle" font-family="Georgia,serif" font-size="21" font-weight="bold" fill="#c68f23">Certified Remote Mortgage Payoff Specialist (MPS)</text><circle cx="396" cy="455" r="45" fill="#c68f23"/><circle cx="396" cy="455" r="38" fill="#0d1b2e"/><circle cx="396" cy="455" r="33" fill="#f5be48"/><text x="396" y="462" text-anchor="middle" font-family="Arial" font-size="15" font-weight="bold" fill="#0d1b2e">MPS</text><line x1="90" y1="478" x2="255" y2="478" stroke="#182b44"/><text x="172" y="500" text-anchor="middle" font-family="Arial" font-size="9" letter-spacing="1" fill="#5c687c">DATE OF COMPLETION</text><text x="620" y="468" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="22" fill="#0d1b2e">Larry Beacham</text><line x1="537" y1="478" x2="702" y2="478" stroke="#182b44"/><text x="620" y="500" text-anchor="middle" font-family="Arial" font-size="9" letter-spacing="1" fill="#5c687c">BEACHAM HOLDINGS LLC</text><text x="396" y="558" text-anchor="middle" font-family="Arial" font-size="10" letter-spacing="3" fill="#c68f23">SAMPLE: YOUR NAME GOES HERE</text></svg></div>'
-       +'<label for="cert-name" style="display:block;font-weight:700;margin:0 0 6px">Full name for your certificate</label>'
-       +'<input id="cert-name" type="text" autocomplete="name" maxlength="80" placeholder="Enter your full name exactly as it should appear" style="width:100%;box-sizing:border-box;font-size:16px;padding:12px;border:1px solid #c9d3e2;border-radius:8px;margin:0 0 10px">'
-       +'<button type="button" id="cert-send" style="line-height:1.35">Email my certificate →</button>'
-       +'<p id="cert-status" role="status" style="margin:10px 0 0"></p>'
-       +'<p class="fine" style="margin:8px 0 0">Your certificate unlocks when every lesson is complete and is sent only to your signed-in account email.</p></div>';
+     html+='<div class="check" style="background:#fff8e6;border-color:#f5a300;margin-bottom:14px"><h3>&#127891; Your final step: the Certification Exam</h3>'
+       +'<p style="margin:0">Congratulations on reaching the finish line. Complete the <strong>25-question Certification Exam</strong> below. You need <strong>20 of 25 correct (80%)</strong> to pass, retakes are free and unlimited, and you get instant feedback with an explanation for every question. When you pass, your personalized Certified MPS certificate with Larry Beacham\u2019s real signature and your shareable Certified MPS badge unlock right here.</p></div>'
+       +'<div id="ms-exam-root" data-ms-exam></div>';
    }
    if(curLid==='lesson-9-4'){
      html+='<div class="check" style="background:#fff8e6;border-color:#f5a300"><h3>Open your RYU Partner Community</h3>'
@@ -854,6 +849,7 @@ if(curLid==='lesson-4-2'){
    var mb=document.getElementById('mark-complete');
    if(mb)mb.onclick=function(){var doneNow=!!doneLessons()[curLid];if(!doneNow&&lv&&!(WATCHED[curLid]&&WATCHED[curLid].completed))return;setLessonComplete(curLid,!doneNow);};
 
+   if(curLid==='lesson-9-5'&&document.getElementById('ms-exam-root'))mountMpsExam(d);
    var certBtn=document.getElementById('cert-send');
    if(certBtn)certBtn.onclick=async function(){
      var input=document.getElementById('cert-name'),st=document.getElementById('cert-status');
@@ -951,8 +947,90 @@ if(curLid==='lesson-4-2'){
    else{show('Could not save that password, your link may have expired. Tap Forgot password on the sign-in screen to get a fresh link.');document.getElementById('setpw').classList.add('hidden');document.getElementById('auth-form').classList.remove('hidden');document.getElementById('auth-intro').classList.remove('hidden');}
  };
 
+
+ // MortgageSmoke Certification Exam (Lesson 8.5): mount the 25-question exam widget,
+ // record every submission server-side (course-content grades it), and restore a
+ // recorded pass on any device.
+ function msExamCall(payload){
+   return window.MSAuth.ensureSession(false).then(function(sess){
+     if(!sess)throw new Error('Please sign in again, then try once more.');
+     return fetch(SB+'/functions/v1/course-content',{method:'POST',headers:{'Content-Type':'application/json',apikey:KEY,Authorization:'Bearer '+sess.access_token},body:JSON.stringify(payload)});
+   }).then(function(r){return r.json().catch(function(){return {};}).then(function(j){j.__status=r.status;j.__ok=r.ok;return j;});});
+ }
+ function msExamAnswers(res){
+   return ((res&&res.details)||[]).map(function(x){return {id:x.item.q.id,choice:x.pickedOrig};});
+ }
+ function mountMpsExam(d){
+   var root=document.getElementById('ms-exam-root'); if(!root)return;
+   var email=String((d&&d.email)||'').toLowerCase();
+   var key='mortgagesmoke-mps-exam-v1:'+email;
+   var ansKey=key+':answers';
+   var serverExam=(d&&d.exam)||null;
+   function readSaved(){try{return JSON.parse(localStorage.getItem(key)||'null');}catch(e){return null;}}
+   function syncFromServer(){
+     if(!serverExam||!serverExam.exam_passed)return;
+     var saved=readSaved()||{}; var p=saved.passed||{};
+     var correct=Math.max(Number(p.correct)||0, Number(serverExam.exam_score)||0, 20);
+     p.correct=correct; p.total=25; p.percent=Math.round(100*correct/25);
+     p.at=p.at||serverExam.passed_at||new Date().toISOString();
+     p.fullName=p.fullName||serverExam.certificate_name||'';
+     if(serverExam.certificate_id){p.certificateId=serverExam.certificate_id;p.issuedDate=serverExam.certificate_issued_date||p.issuedDate||'';p.official=true;}
+     else {p.certificateId=p.certificateId||'';p.issuedDate=p.issuedDate||'';p.official=!!p.official;}
+     try{localStorage.setItem(key,JSON.stringify({passed:p}));}catch(e){}
+   }
+   function recordSubmission(res){
+     var answers=msExamAnswers(res);
+     if(answers.length!==25)return Promise.resolve(null);
+     try{localStorage.setItem(ansKey,JSON.stringify(answers));}catch(e){}
+     return msExamCall({action:'submit_exam',answers:answers}).then(function(j){
+       if(j&&j.ok&&DATA){DATA.exam=DATA.exam||{};DATA.exam.exam_passed=!!j.exam_passed;DATA.exam.exam_score=Math.max(Number(DATA.exam.exam_score)||0,Number(j.exam_score)||0);serverExam=DATA.exam;}
+       return j;
+     }).catch(function(){return null;});
+   }
+   window.MortgageSmokeExamConfig={
+     questionsUrl:'/course/exam/exam-questions.json?v=1',
+     assetBase:'/course/exam/exam-assets/',
+     storageKey:key,
+     accountEmail:email,
+     onSubmit:function(res){recordSubmission(res);},
+     issueCertificate:function(fullName){
+       var pre=Promise.resolve();
+       if(!(serverExam&&serverExam.exam_passed)){
+         var stored=null; try{stored=JSON.parse(localStorage.getItem(ansKey)||'null');}catch(e){}
+         if(stored&&stored.length===25)pre=msExamCall({action:'submit_exam',answers:stored}).then(function(j){if(j&&j.ok&&DATA){DATA.exam=DATA.exam||{};DATA.exam.exam_passed=!!j.exam_passed;serverExam=DATA.exam;}}).catch(function(){});
+         else pre=msExamCall({action:'exam_status'}).then(function(j){if(j&&j.ok&&DATA){DATA.exam=DATA.exam||{};DATA.exam.exam_passed=!!j.exam_passed;serverExam=DATA.exam;}}).catch(function(){});
+       }
+       return pre.then(function(){return msExamCall({action:'issue_certificate',full_name:fullName});}).then(function(j){
+         if(!j.__ok||!j.ok)throw new Error(j.error||'We could not email your certificate just now. Please try again.');
+         return j;
+       });
+     }
+   };
+   function start(){
+     if(!window.MortgageSmokeExam)return;
+     var statusP=(serverExam&&serverExam.exam_passed)?Promise.resolve():msExamCall({action:'exam_status'}).then(function(j){
+       if(j&&j.ok){serverExam=Object.assign({},serverExam||{},j);if(DATA)DATA.exam=Object.assign({},DATA.exam||{},j);}
+     }).catch(function(){});
+     statusP.then(function(){
+       if(!document.getElementById('ms-exam-root')||document.getElementById('ms-exam-root')!==root)return;
+       syncFromServer();
+       root.__msExam=null;
+       window.MortgageSmokeExam.mount(root);
+     });
+   }
+   if(window.MortgageSmokeExam){start();return;}
+   var s=document.getElementById('ms-exam-script');
+   if(!s){
+     s=document.createElement('script'); s.id='ms-exam-script'; s.src='/course/exam/exam-widget.js?v=1';
+     s.onload=start;
+     s.onerror=function(){root.innerHTML='<p>The Certification Exam could not load. Please refresh the page.</p>';};
+     document.body.appendChild(s);
+   } else { s.addEventListener('load',start); }
+ }
+
  loadCourse();
 })();
+
 </script>
 <script src="/assets/course/member-library.js?v=1" defer></script>
 <script src="/assets/course/live-chat.js?v=1" defer></script>

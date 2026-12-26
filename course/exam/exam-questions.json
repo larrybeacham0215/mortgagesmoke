@@ -1,0 +1,384 @@
+{
+  "examId": "mortgagesmoke-mps-certification-exam",
+  "title": "MortgageSmoke Certified Mortgage Payoff Specialist (MPS) Certification Exam",
+  "version": "1.0",
+  "lesson": "8.5",
+  "questionCount": 25,
+  "optionsPerQuestion": 4,
+  "passRule": {
+    "passPercent": 80,
+    "passCorrect": 20,
+    "totalQuestions": 25,
+    "unlimitedFreeRetakes": true,
+    "feedback": "immediate_after_submission",
+    "certificateUnlock": "score of 80% (20 of 25) or higher"
+  },
+  "randomization": {
+    "shuffleQuestions": true,
+    "shuffleOptions": true,
+    "note": "correctIndex refers to the options array as stored. When options are shuffled, track the correct option by its original index or text."
+  },
+  "modules": [
+    "Module 1: Foundations",
+    "Module 2: Positioning",
+    "Module 3: Your Accounts, Muse Builds, Test Green, Launch",
+    "Module 4: Classifieds First and Faceless Content",
+    "Module 5: Partner Placements",
+    "Module 6: Buyer Capture and Nurture",
+    "Module 7: Run the Business",
+    "Module 8: Graduation, Certification and System Audit",
+    "Compliance"
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "module": "Module 1",
+      "lesson": "1.1",
+      "question": "According to Lesson 1.1, what do many homeowners fail to realize about their mortgage?",
+      "options": [
+        "That every monthly payment goes entirely to principal from the first month",
+        "That a large share of each early payment goes to interest rather than principal, and that the total of payments and total interest percentage appear on their loan documents",
+        "That their lender is required to send them a yearly payoff plan",
+        "That mortgage interest is only charged in the final years of the loan"
+      ],
+      "correctIndex": 1,
+      "explanation": "Lesson 1.1 teaches that most homeowners have never looked at the total of payments or the total interest percentage, and many do not realize how much of each early payment goes to interest. That gap is where The FLIP Method book belongs."
+    },
+    {
+      "id": "q02",
+      "module": "Module 1",
+      "lesson": "1.2",
+      "question": "Lesson 1.2 says you should learn what The FLIP Method teaches, chapter by chapter. Why?",
+      "options": [
+        "So you can summarize the book live for every homeowner who asks",
+        "So you can rewrite the book to fit each homeowner",
+        "So everything you publish about it is true, and your book page and content describe its real contents without inventing claims",
+        "So you can quote payoff dates from each chapter"
+      ],
+      "correctIndex": 2,
+      "explanation": "Know the book, position the book, and let the book do the teaching. Knowing its chapters lets you write an honest book page and choose content angles that match what the book actually says."
+    },
+    {
+      "id": "q03",
+      "module": "Compliance",
+      "lesson": "1.3",
+      "question": "In the faceless model taught in Lesson 1.3, who handles the homeowner conversations after a qualified homeowner follows the built-in next step?",
+      "options": [
+        "You, the Mortgage Payoff Specialist, by phone",
+        "The homeowner's own lender",
+        "Muse, through automated sales calls",
+        "The specialists at our preferred partner, who run their own process directly with the homeowner"
+      ],
+      "correctIndex": 3,
+      "explanation": "You position the front door and stay faceless. The book educates, your site presents the offer, and the built-in next steps lead qualified homeowners to our preferred partner, whose specialists handle every homeowner conversation from there."
+    },
+    {
+      "id": "q04",
+      "module": "Module 2",
+      "lesson": "2.1",
+      "question": "How does Lesson 2.1 describe the homeowner you are here to help?",
+      "options": [
+        "A motivated homeowner who wants to accelerate mortgage payoff without extra payments or changing their lifestyle",
+        "Any homeowner who is behind on payments and needs debt relief",
+        "Only homeowners who already own their home outright",
+        "Friends and family members you can reach by phone"
+      ],
+      "correctIndex": 0,
+      "explanation": "You do not have to choose who this is for. The homeowner is already defined: motivated, already looking, and tired of the interest they are paying. Your job is to position the book where that homeowner can find it."
+    },
+    {
+      "id": "q05",
+      "module": "Module 2",
+      "lesson": "2.2",
+      "question": "Why does the sample one-sentence homeowner message in Lesson 2.2 use words like \"may\" and \"the right homeowner\"?",
+      "options": [
+        "To make the sentence sound more casual",
+        "To keep the outcome conditional, so no payoff date, savings amount, enrollment, or income is promised",
+        "Because the book does not explain how mortgage interest works",
+        "To meet a minimum word count for profile bios"
+      ],
+      "correctIndex": 1,
+      "explanation": "The sentence names the problem, names the book as the education, and keeps the outcome conditional with \"may\" and \"the right homeowner.\" You then use that one honest sentence consistently everywhere your link appears."
+    },
+    {
+      "id": "q06",
+      "module": "Module 2",
+      "lesson": "2.3",
+      "question": "What does Lesson 2.3 say a profile that carries your book link needs?",
+      "options": [
+        "Personal photos, lifestyle images, and earnings screenshots",
+        "A daily routine of replying to every comment",
+        "Your business name, one clear line about homeowner mortgage education built from your one-sentence message, and the correct link to your book site",
+        "A statement that you are a lender or financial advisor"
+      ],
+      "correctIndex": 2,
+      "explanation": "Profiles are not personal brand building. Keep each one clean and consistent: business name, one line about homeowner mortgage education, and the correct book site link, with no hype, no earnings claims, and nothing that presents you as a lender or financial advisor."
+    },
+    {
+      "id": "q07",
+      "module": "Module 3",
+      "lesson": "3.2",
+      "question": "Which front-end offer stack does Lesson 3.2 teach you to sell through your own Stripe checkout?",
+      "options": [
+        "The Remote MPS Certification Training, resold to other students",
+        "The FLIP Method ebook at $4.99, the audiobook add-on at $12, and the homeowner companion course upsell at $37",
+        "Personalized financial advice sessions priced by the hour",
+        "The FLIP Method ebook given away free as a lead magnet"
+      ],
+      "correctIndex": 1,
+      "explanation": "Your resell rights cover The FLIP Method ebook at $4.99, the audiobook add-on at $12, and the $37 homeowner companion course. You may not resell, share, or sublicense this certification training, sell personalized financial advice, or give the book files away free."
+    },
+    {
+      "id": "q08",
+      "module": "Module 3",
+      "lesson": "3.3",
+      "question": "Lesson 3.3 splits the setup work. Which statement matches that split?",
+      "options": [
+        "Muse opens every account for you, including identity and bank verification",
+        "You build the pages, wire the checkout, and create the database tables yourself",
+        "You personally enroll in each account in your own name, and Muse connects by secure invite and does the building",
+        "Larry opens the accounts and transfers them to you after launch"
+      ],
+      "correctIndex": 2,
+      "explanation": "You set up accounts, Muse builds. You enroll in your domain, GitHub, Supabase, Brevo, Stripe, and the partner program yourself, in your own name. Muse connects only through official invite, collaborator, connector, or secure vault flows."
+    },
+    {
+      "id": "q09",
+      "module": "Module 3",
+      "lesson": "3.3",
+      "question": "Which of these is one of the four security rules in Lesson 3.3 that never change?",
+      "options": [
+        "Share your passwords with Muse so it can log in faster",
+        "Reuse one strong password across all of your accounts",
+        "Paste secret keys into chat so Muse can copy them",
+        "Never share passwords or secret keys with Muse, Larry, or the Done For You agency"
+      ],
+      "correctIndex": 3,
+      "explanation": "The four rules: unique passwords in a password manager, two-factor authentication on everywhere, identity, tax, bank, and payment verification is owner-only, and never share passwords or secret keys with Muse, Larry, or the Done For You agency."
+    },
+    {
+      "id": "q10",
+      "module": "Module 3",
+      "lesson": "3.10",
+      "question": "In Lesson 3.10, \"Test until green,\" what does a green checkbox mean?",
+      "options": [
+        "Muse tested that item, showed you the proof, and your own spot check confirmed it works",
+        "Muse checked the box for you after planning the test",
+        "The item is optional and can be skipped before launch",
+        "The site has made its first sale"
+      ],
+      "correctIndex": 0,
+      "explanation": "Muse tests, Muse shows proof, you verify, and green means go. Muse never checks your boxes for you, and while any box is still unchecked, you are not ready to go live."
+    },
+    {
+      "id": "q11",
+      "module": "Module 4",
+      "lesson": "4.2",
+      "question": "On classified sites, how should you present The FLIP Method ebook?",
+      "options": [
+        "As a business opportunity with join my team language",
+        "As a gig or financial service under the services category",
+        "As a product: a digital ebook sold by a bookseller, with the real price and an honest digital disclosure",
+        "As a free download with no price shown"
+      ],
+      "correctIndex": 2,
+      "explanation": "Classified sites ban selling an opportunity, but selling a book is selling a product. On classifieds you are a bookseller. Say it is a digital ebook delivered after checkout, state the real $4.99 price, and disclose that you are the seller."
+    },
+    {
+      "id": "q12",
+      "module": "Module 4",
+      "lesson": "4.3",
+      "question": "Which platforms does Lesson 4.3 say to skip for listing this ebook?",
+      "options": [
+        "Craigslist, Jibo, and Locanto",
+        "Facebook Marketplace, OfferUp, and Nextdoor's For Sale and Free section",
+        "ClassifiedAds and AdlandPro",
+        "Every site that charges a small listing fee"
+      ],
+      "correctIndex": 1,
+      "explanation": "Facebook Marketplace prohibits downloadable digital content, OfferUp prohibits ebooks and digital goods, and Nextdoor's For Sale and Free section is for neighbors selling personal property. Skipping them keeps your accounts alive."
+    },
+    {
+      "id": "q13",
+      "module": "Module 4",
+      "lesson": "4.5",
+      "question": "What are the three faceless content pillars taught in Lesson 4.5?",
+      "options": [
+        "Teach the interest, share book ideas, and answer searched questions",
+        "Show your face, share your lifestyle, and post earnings screenshots",
+        "Recruit partners, host webinars, and run sales calls",
+        "Buy ads, send cold emails, and call homeowners"
+      ],
+      "correctIndex": 0,
+      "explanation": "Every post, page, and video comes from three pillars: teach the interest, share book ideas, and answer searched questions. Write four hooks from each pillar for a 12-hook bank, and give every piece one tagged link to your book page."
+    },
+    {
+      "id": "q14",
+      "module": "Module 4",
+      "lesson": "4.4",
+      "question": "Why does Lesson 4.4 teach one source tagged link per platform?",
+      "options": [
+        "So each platform can change the price of the book",
+        "So every lead and sale proves where it came from, letting you keep what produces sales and retire what does not",
+        "So homeowners can skip checkout",
+        "So you can track which homeowners opened the book"
+      ],
+      "correctIndex": 1,
+      "explanation": "Track every site separately. One source tagged link per platform means every lead and sale proves where it came from, so you keep posting where sales prove out and retire sites that only produce spam."
+    },
+    {
+      "id": "q15",
+      "module": "Module 5",
+      "lesson": "5.1",
+      "question": "According to Lesson 5.1, what are you asking a placement partner for?",
+      "options": [
+        "To sell the book for you and send you their clients",
+        "To endorse you publicly on their website",
+        "Whether a clearly labeled book listing may sit on a page their readers already use",
+        "To schedule a call to discuss a partnership"
+      ],
+      "correctIndex": 2,
+      "explanation": "You are not asking anyone to sell for you, endorse you, or send you people. You are asking whether a clearly labeled book listing may sit where their readers already look. It is a small ask, easy to say yes or no to, which is what keeps it faceless."
+    },
+    {
+      "id": "q16",
+      "module": "Compliance",
+      "lesson": "5.4",
+      "question": "Under the permission rule in Lesson 5.4, how should you handle a placement that never replies to your one written request?",
+      "options": [
+        "Follow up by phone and then through other channels",
+        "Send the request again every week until they answer",
+        "Use a purchased address list to reach someone else there",
+        "Treat no reply as a no, with no repeated chasing"
+      ],
+      "correctIndex": 3,
+      "explanation": "Send one request per placement through an official submission page or a published business email, and treat no reply as a no. Honor every no, removal request, and opt-out immediately and permanently, and never use purchased or scraped address lists."
+    },
+    {
+      "id": "q17",
+      "module": "Module 6",
+      "lesson": "6.1",
+      "question": "On your book site, where is a buyer captured and tagged?",
+      "options": [
+        "At checkout, which saves the source, the right tags, and the checkout consent for delivery and nurture email",
+        "Through a non-buyer email opt-in form on the book page",
+        "When the homeowner fills out a contact form",
+        "Manually, after you notice a new order"
+      ],
+      "correctIndex": 0,
+      "explanation": "There is no non-buyer email opt-in on your book site. Checkout is the capture point, and the source tag in the link must survive into the buyer record so you know which placement produced the sale."
+    },
+    {
+      "id": "q18",
+      "module": "Module 6",
+      "lesson": "6.3",
+      "question": "What is the main job of the 30-day book buyer email campaign?",
+      "options": [
+        "To ask buyers to resell the certification training",
+        "To nurture the relationship, teach from the book in small pieces, and invite the homeowner to speak with Replace Your University about their payoff journey",
+        "To pressure buyers into enrolling within seven days",
+        "To collect sensitive financial documents from buyers"
+      ],
+      "correctIndex": 1,
+      "explanation": "Day 1 delivers exactly what the buyer purchased. Days 2 through 30 teach from the book, chapter by chapter, and every email carries your Replace Your University next step link as a calm invitation, with the compensation disclosure, conditional language, and a working unsubscribe."
+    },
+    {
+      "id": "q19",
+      "module": "Module 6",
+      "lesson": "6.5",
+      "question": "After Day 30, what cadence does Lesson 6.5 set for buyer nurture?",
+      "options": [
+        "Stop emailing so buyers are not bothered",
+        "Send one email per month",
+        "Continue teaching at least twice a week and keep the Replace Your University invitation available",
+        "Email daily until the buyer unsubscribes"
+      ],
+      "correctIndex": 2,
+      "explanation": "Do not drop to monthly and disappear. Keep teaching at least twice a week after Day 30. Each long-term email stays simple: one idea, one question worth asking, and one clear link, with education-only, conditional language and no promises."
+    },
+    {
+      "id": "q20",
+      "module": "Module 6",
+      "lesson": "6.6",
+      "question": "In the six-step buyer pipeline, what moves a buyer to the enrolled stage?",
+      "options": [
+        "The buyer clicks through to speak with Replace Your University",
+        "The buyer adds the audiobook or companion course",
+        "You decide the buyer is likely to enroll",
+        "Replace Your University confirms the enrollment"
+      ],
+      "correctIndex": 3,
+      "explanation": "Only a confirmation from Replace Your University moves a buyer to enrolled. Never assume a click became a client."
+    },
+    {
+      "id": "q21",
+      "module": "Module 7",
+      "lesson": "7.2",
+      "question": "Your listings are live, but nobody clicks. What does Lesson 7.2 say to do?",
+      "options": [
+        "Fix the hook, title, cover image, or category fit, changing one variable at a time and giving it a fair test",
+        "Change the book page, checkout, emails, and listings all at once",
+        "Add a payoff promise to the listing headline",
+        "Stop renewing the listings and wait"
+      ],
+      "correctIndex": 0,
+      "explanation": "Match the fix to the weak stage. Live listings with no clicks point to the hook, title, cover image, or category fit. Change one variable at a time and give it a fair test, or you will never know what worked."
+    },
+    {
+      "id": "q22",
+      "module": "Module 7",
+      "lesson": "7.3",
+      "question": "On the back end, which enrollments count when you reconcile expected and received payouts?",
+      "options": [
+        "Every buyer who clicked your partner link",
+        "Every book sale in your Stripe account",
+        "Only enrollments confirmed by Replace Your University",
+        "Every homeowner who replied to a nurture email"
+      ],
+      "correctIndex": 2,
+      "explanation": "Only Replace Your University confirmed enrollments count on the back end. If something expected is missing, check your exact link, source tag, and conversion status first, then raise it through the partner channel with dates and records."
+    },
+    {
+      "id": "q23",
+      "module": "Module 8",
+      "lesson": "8.1",
+      "question": "What is the purpose of the asset audit in Lesson 8.1?",
+      "options": [
+        "To move your accounts into the builder's name for safekeeping",
+        "To confirm every account, page, and tracker is in your name, with invite-only access and two-factor authentication, so your business stands even if a tool or helper disappeared",
+        "To count how many listings you published",
+        "To apply for a mortgage license"
+      ],
+      "correctIndex": 1,
+      "explanation": "Your business stands on your own structure. Whether Muse or the Done For You agency built it, every account is registered to you. Anything not in your name gets fixed during the audit, while it is small."
+    },
+    {
+      "id": "q24",
+      "module": "Module 8",
+      "lesson": "8.2",
+      "question": "During the final end-to-end system audit, how far should you go when testing the partner next step?",
+      "options": [
+        "Submit a fake homeowner form so you can see the partner's reply",
+        "Skip the partner link, since it was tested during setup",
+        "Ask a friend to enroll as a test homeowner",
+        "Click through to the partner form landing page, confirm attribution is intact, and stop there without submitting a fake homeowner form"
+      ],
+      "correctIndex": 3,
+      "explanation": "Lesson 8.2 says to confirm the thank-you page and delivery email present the next step with your partner link and compensation disclosure, click through to the partner landing page with attribution intact, and stop there. Never submit a fake homeowner form."
+    },
+    {
+      "id": "q25",
+      "module": "Compliance",
+      "lesson": "1.3, 1.4, 1.5",
+      "question": "Which statement about your role as a Mortgage Payoff Specialist is compliant?",
+      "options": [
+        "You are a licensed mortgage broker who can quote rates and terms",
+        "You provide personalized financial, legal, and tax advice to homeowners",
+        "You are not a lender, mortgage broker, or financial advisor, you position homeowner education, and you never present yourself as licensed unless you hold that license",
+        "You decide whether a homeowner is eligible to enroll with the preferred partner"
+      ],
+      "correctIndex": 2,
+      "explanation": "Lesson 1.3 is clear: you are not a lender, broker, loan officer, or licensed advisor, and you never present yourself as one unless you hold that license. You do not take loan applications, collect sensitive financial documents, quote rates or terms, or decide eligibility."
+    }
+  ]
+}
