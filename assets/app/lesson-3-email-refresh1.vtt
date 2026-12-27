@@ -1,0 +1,127 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.200
+This is the email step, and it comes right after buying your domain before your other accounts.
+
+00:00:05.200 --> 00:00:07.600
+Here's the part nobody explains clearly.
+
+00:00:07.600 --> 00:00:13.200
+You do not buy an email package, and you decline to that upsell at the registrar on purpose.
+
+00:00:13.200 --> 00:00:18.200
+Your public business address, hello at your domain, gets set up free by Muse.
+
+00:00:18.200 --> 00:00:23.000
+This short lesson shows you exactly how, so email never confuses you again.
+
+00:00:23.000 --> 00:00:27.000
+There are three emails in this business, and they have three different jobs.
+
+00:00:27.400 --> 00:00:31.800
+One, your account email, the existing email you control, like your Gmail,
+
+00:00:31.800 --> 00:00:38.600
+that is what you sign up with for Muse, your domain, GitHub, Supabase, Brevo, Stripe, and your partner account.
+
+00:00:38.600 --> 00:00:41.600
+You never buy a mailbox just to enroll.
+
+00:00:41.600 --> 00:00:48.400
+Two, your support email, hello at your domain, that is the public address homeowners and buyers see in your footer,
+
+00:00:48.400 --> 00:00:52.800
+on your contact page, on receipts, and as the reply to on your emails.
+
+00:00:52.800 --> 00:01:00.200
+Three, your Brevo sending identity, that same hello address authenticated by Muse during the build in Lesson 3.9
+
+00:01:00.200 --> 00:01:04.400
+to help your automated delivery and nurture emails reach the inbox.
+
+00:01:04.400 --> 00:01:06.600
+Three jobs, one simple setup.
+
+00:01:06.600 --> 00:01:09.600
+Here's how receiving works without paying for a mailbox.
+
+00:01:09.600 --> 00:01:14.000
+Muse sets up free forwarding, so anything sent to hello at your domain
+
+00:01:14.000 --> 00:01:17.200
+lands in the inbox you already use, like your Gmail.
+
+00:01:17.200 --> 00:01:24.600
+Every Porkbun domain includes free email forwarding for up to 20 addresses with no paid mailbox and no monthly email bill.
+
+00:01:24.600 --> 00:01:31.600
+On Porkbun, Muse opens account, then domain management, clicks the envelope icon under email next to your domain,
+
+00:01:31.600 --> 00:01:35.200
+and creates a forward from hello to your existing inbox.
+
+00:01:35.200 --> 00:01:40.400
+Muse guides you through the exact clicks and sets the mail records carefully, so nothing breaks.
+
+00:01:40.400 --> 00:01:43.600
+Already own a domain at GoDaddy or another registrar?
+
+00:01:43.600 --> 00:01:48.200
+GoDaddy does not include free email forwarding by default with new domains.
+
+00:01:48.200 --> 00:01:55.600
+Muse keeps any email you already have, otherwise it guides you through free cloud flare email routing or sends you to our free support.
+
+00:01:55.600 --> 00:01:58.000
+Muse never buys anything for you.
+
+00:01:58.000 --> 00:02:03.000
+If you are using a GitHub pages address to preview your site, you can skip forwarding for now.
+
+00:02:03.000 --> 00:02:05.200
+That addresses for preview only.
+
+00:02:05.200 --> 00:02:08.800
+Get your own domain and finish this email step before launch.
+
+00:02:08.800 --> 00:02:14.800
+One honest detail about sending and replying, your automated emails, welcome, delivery, and nurture,
+
+00:02:14.800 --> 00:02:22.800
+send from hello at your domain through Brevo, and Muse authenticates your domain with SPF, DKIM, and DMARC records,
+
+00:02:22.800 --> 00:02:25.000
+so inbox providers can verify them.
+
+00:02:25.000 --> 00:02:27.800
+Authentication alone is not an inbox.
+
+00:02:27.800 --> 00:02:29.800
+Forwarding is what receives your mail.
+
+00:02:29.800 --> 00:02:35.800
+When a buyer replies, it arrives in your regular inbox through the forwarding, and you simply reply from there.
+
+00:02:35.800 --> 00:02:42.800
+If you later want to send manual email as hello at your domain, you can add a paid mailbox or a send as set up then.
+
+00:02:42.800 --> 00:02:45.800
+It is optional, and you do not need it to launch.
+
+00:02:45.800 --> 00:02:46.800
+Your move is simple.
+
+00:02:46.800 --> 00:02:49.800
+Below this video is a copyable prompt.
+
+00:02:49.800 --> 00:02:56.800
+Paste it into your My Book Business Chat in Muse, and fill in your domain, your registrar, and the inbox where forwarded mail should land.
+
+00:02:56.800 --> 00:03:04.800
+Muse sets up hello at your domain forwarding, protects your existing mail records, sends a test message, and confirms it arrives in your inbox.
+
+00:03:04.800 --> 00:03:07.800
+You approve the changes, Muse does the connecting.
+
+00:03:07.800 --> 00:03:17.800
+When Muse reports done and you have seen the test email arrive, check this lesson off and continue to lesson 3.5, your GitHub account, signing up with your regular account email.

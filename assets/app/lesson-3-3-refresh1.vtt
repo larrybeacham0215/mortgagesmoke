@@ -1,0 +1,217 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.240
+Here is the whole setup in order.
+
+00:00:02.240 --> 00:00:05.200
+You already enrolled in Muse and redeemed Larry's code
+
+00:00:05.200 --> 00:00:07.000
+in the Meet Muse lesson.
+
+00:00:07.000 --> 00:00:09.780
+Muse does not open your remaining accounts for you.
+
+00:00:09.780 --> 00:00:13.160
+You personally enroll in each one, in your own name,
+
+00:00:13.160 --> 00:00:16.160
+using your account email, the existing email you control
+
+00:00:16.160 --> 00:00:17.400
+like your Gmail.
+
+00:00:17.400 --> 00:00:19.880
+You do not buy a mailbox to enroll.
+
+00:00:19.880 --> 00:00:23.920
+Then you connect your own Muse and Muse does all the building.
+
+00:00:23.920 --> 00:00:25.280
+The order is this.
+
+00:00:25.280 --> 00:00:28.200
+One, your domain, lesson 3.4.
+
+00:00:28.200 --> 00:00:31.040
+Buy it yourself one year, no upsells,
+
+00:00:31.040 --> 00:00:32.680
+then go back to Muse.
+
+00:00:32.680 --> 00:00:35.640
+We recommend Porkbun, which includes free email forwarding
+
+00:00:35.640 --> 00:00:37.800
+for up to 20 addresses.
+
+00:00:37.800 --> 00:00:40.200
+Two, the email step right after it.
+
+00:00:40.200 --> 00:00:43.200
+Muse sets up hello at your domain for free,
+
+00:00:43.200 --> 00:00:46.400
+forwarding to your inbox so your public support address
+
+00:00:46.400 --> 00:00:48.280
+exists before you need it.
+
+00:00:48.280 --> 00:00:50.280
+Three, your platform accounts.
+
+00:00:50.280 --> 00:00:55.760
+GitHub in lesson 3.5, Supabase in 3.6, Brevo in 3.7,
+
+00:00:55.760 --> 00:00:57.480
+and Stripe in 3.8.
+
+00:00:57.480 --> 00:01:00.160
+Each with an on-screen enrollment walkthrough.
+
+00:01:00.160 --> 00:01:01.840
+Four, the partner step.
+
+00:01:01.840 --> 00:01:04.680
+Enroll in, Replace Your University through Larry's link.
+
+00:01:04.680 --> 00:01:07.720
+Sign the RYU compliance and partner agreement.
+
+00:01:07.720 --> 00:01:10.080
+Copy your watch overview and book a call,
+
+00:01:10.080 --> 00:01:13.040
+homeowner link, and complete your payout details.
+
+00:01:13.040 --> 00:01:14.200
+Already have an account?
+
+00:01:14.200 --> 00:01:16.400
+Sign in and confirm it is in your name
+
+00:01:16.400 --> 00:01:18.000
+instead of duplicating it.
+
+00:01:18.000 --> 00:01:19.880
+That is the whole manual part.
+
+00:01:19.880 --> 00:01:22.400
+There are no lessons teaching you to build pages,
+
+00:01:22.400 --> 00:01:24.720
+wire a checkout, create database tables
+
+00:01:24.720 --> 00:01:26.200
+or install an upsell.
+
+00:01:26.200 --> 00:01:29.200
+In lesson 3.9, you paste one master prompt
+
+00:01:29.200 --> 00:01:31.840
+into your one Muse chat, my book business,
+
+00:01:31.840 --> 00:01:33.960
+and Muse builds everything on your accounts,
+
+00:01:33.960 --> 00:01:37.240
+including adding your QR code to Larry's clean book edition
+
+00:01:37.240 --> 00:01:38.800
+with no QR codes.
+
+00:01:38.800 --> 00:01:41.880
+Then lesson 3.10, tests your private preview
+
+00:01:41.880 --> 00:01:43.960
+with the pre-launch test checklist,
+
+00:01:43.960 --> 00:01:47.400
+and lesson 3.11 is launch on your explicit go,
+
+00:01:47.400 --> 00:01:50.160
+followed by the post-launch live checklist.
+
+00:01:50.160 --> 00:01:52.160
+Four security rules never change.
+
+00:01:52.160 --> 00:01:54.480
+Unique passwords and a password manager,
+
+00:01:54.480 --> 00:01:56.600
+two-factor authentication on everywhere,
+
+00:01:56.600 --> 00:01:59.360
+identity, tax, bank, and payment verification
+
+00:01:59.360 --> 00:02:01.600
+is owner only, that is you,
+
+00:02:01.600 --> 00:02:04.840
+and never share passwords or secret keys with Muse,
+
+00:02:04.840 --> 00:02:07.440
+Larry, or the done for you agency.
+
+00:02:07.440 --> 00:02:08.800
+After your accounts exist,
+
+00:02:08.800 --> 00:02:12.080
+you connect your own Muse to them in lesson 3.9.
+
+00:02:12.080 --> 00:02:14.800
+For GitHub and Stripe, open settings in Muse,
+
+00:02:14.800 --> 00:02:16.920
+then connectors, choose the platform
+
+00:02:16.920 --> 00:02:19.160
+and sign in to approve the connection.
+
+00:02:19.160 --> 00:02:22.360
+For Supabase, Brevo, and your domain registrar,
+
+00:02:22.360 --> 00:02:26.040
+Muse opens the website in the browser inside your Muse chat.
+
+00:02:26.040 --> 00:02:27.560
+You take control of that browser,
+
+00:02:27.560 --> 00:02:30.120
+sign in yourself, and hand control back.
+
+00:02:30.120 --> 00:02:33.560
+You do not invite anyone for the do-it-yourself path.
+
+00:02:33.560 --> 00:02:36.320
+If Muse ever asks you to install software,
+
+00:02:36.320 --> 00:02:40.120
+run terminal commands, download zip files or edit code,
+
+00:02:40.120 --> 00:02:42.200
+stop and use free support.
+
+00:02:42.200 --> 00:02:43.160
+Too difficult?
+
+00:02:43.160 --> 00:02:44.680
+The done for you button below
+
+00:02:44.680 --> 00:02:47.880
+orders the full site setup cloned onto your own accounts
+
+00:02:47.880 --> 00:02:49.880
+for $67 one time.
+
+00:02:49.880 --> 00:02:51.880
+Accounts stay in your name either way.
+
+00:02:51.880 --> 00:02:53.720
+Review the costs below this video,
+
+00:02:53.720 --> 00:02:55.080
+mark this lesson complete,
+
+00:02:55.080 --> 00:02:57.160
+and start with your domain next lesson.
