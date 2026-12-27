@@ -116,6 +116,11 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
   <!-- Welcome video placeholder: drop the new 60-second welcome video here once the voiceover is ready. The old agency-intake-debra1.mp4 was removed because it described the old single-form intake. -->
   <div class="timeline"><strong>Timeline:</strong> once all 4 accounts are created and our build team is invited, your RYU link is verified, and Stripe is activated, please allow <strong>up to 2 business days</strong>. <strong>You will receive an email when your site is ready.</strong></div>
   <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We only ever get in by invite, and you can remove our access any time.</div>
+  <div class="free-support" style="background:#f0fdf4;border:2px solid #2e9e5b;border-radius:12px;padding:16px 18px;margin:16px 0;color:#173322">
+   <strong style="display:block;font-size:18px;margin-bottom:6px">Free support</strong>
+   <p style="margin:0 0 12px">Stuck or a screen looks different? Stop. Don't google it. Open Debra chat or email <a href="mailto:hello@mortgagesmoke.com?subject=Help%20with%20my%20Done-For-You%20setup">hello@mortgagesmoke.com</a> with the step you are on and a screenshot. You only need to send your account invites. We handle the build, and everything happens in your web browser.</p>
+   <button type="button" class="secondary small" id="free-support-debra">Open Debra chat</button>
+  </div>
   <p class="status" id="status" role="status" aria-live="polite"></p>
 
   <form id="signin-form" class="hidden">
@@ -203,7 +208,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <div class="prog"><div class="lbl" id="prog-label">0 of 4 accounts ready</div><div class="bar"><span id="prog-bar"></span></div></div>
    <p class="saved" id="save-state" aria-live="polite"></p>
    <p class="setupnote"><strong>Each walkthrough shows you how to create the account.</strong> You do not build anything in these accounts. Create it, invite our build team, mark it done.</p>
-   <p class="fine"><strong>Exact access our build team needs:</strong> GitHub invite to username <strong>larrybeacham0215</strong> <strong>plus</strong> install the <strong>Muse GitHub App</strong> on your repository (the invite alone does not let us publish your site). Supabase: invite <strong>both</strong> <strong>hello@mortgagesmoke.com</strong> and <strong>larrybeacham@gmail.com</strong> as <strong>Admin/Owner</strong> - one without the other stalls your backend deploy. Brevo: add <strong>hello@mortgagesmoke.com</strong> as a <strong>regular team user</strong> (Settings → Users); do not use the Agency Partner / PartnerStack route. Stripe: invite <strong>hello@mortgagesmoke.com</strong> as <strong>Administrator</strong>. Never share a password.</p>
+   <p class="fine"><strong>Exact access our build team needs:</strong> GitHub invite to username <strong>larrybeacham0215</strong>. That one GitHub invite is all we need. Supabase: invite <strong>hello@mortgagesmoke.com</strong> as <strong>Admin/Owner</strong>. Brevo: add <strong>hello@mortgagesmoke.com</strong> as a <strong>regular team user</strong> (Settings → Users); do not use the Agency Partner / PartnerStack route. Stripe: invite <strong>hello@mortgagesmoke.com</strong> as <strong>Administrator</strong>. Never share a password.</p>
 
    <div class="acct" id="card-github">
     <div class="acct-head"><span class="num">1</span><h3>GitHub</h3><span class="what">Hosts your website for free.</span></div>
@@ -214,8 +219,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      <li>After we create your site repository, open it and go to <strong>Settings</strong>, then <strong>Collaborators</strong>. (No repository yet? That is fine. Mark "Created, need help inviting" and we will send the exact link.)</li>
      <li>Click <strong>Add people</strong> and enter <span class="copybox">larrybeacham0215 <button type="button" class="small" data-copy="larrybeacham0215">Copy</button></span></li>
      <li>Send the invite.</li>
-     <li>Then install the <strong>Muse GitHub App</strong> on your account and select this repository. The collaborator invite alone does not let us push your site or turn on hosting - the app install is what unlocks publishing.</li>
-     <li>Both done? Mark it done below.</li>
+     <li>Invite sent? Mark it done below. You do not need to install anything.</li>
     </ol>
     <div class="grid">
      <div><label for="f-github_username">Your GitHub username</label><input id="f-github_username" name="github_username" autocapitalize="none" placeholder="your-business-name"></div>
@@ -233,8 +237,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <ol class="invite">
      <li>In Supabase, open your <strong>Organization</strong>, then <strong>Team</strong>.</li>
      <li>Click <strong>Invite member</strong>, enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span> and choose <strong>Admin/Owner</strong>. Send it.</li>
-     <li>Invite a second member the same way: <span class="copybox">larrybeacham@gmail.com <button type="button" class="small" data-copy="larrybeacham@gmail.com">Copy</button></span> as <strong>Admin/Owner</strong>. Both addresses are required - the company address receives the invite, and the Gmail account is the one connected for deployment. One without the other stalls your backend.</li>
-     <li>Both invites sent? Mark it done below.</li>
+     <li>Invite sent? Mark it done below.</li>
     </ol>
     <div class="grid">
      <div><label for="f-supabase_email">Your Supabase account email</label><input id="f-supabase_email" name="supabase_email" type="email"></div>
@@ -675,7 +678,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  function debraContext(){
    var parts=[];
    ACCTS.forEach(function(k){var v=field(k+'_checklist').value;parts.push(LABEL[k]+': '+(v==='need_help'?'created, need help inviting':v==='done_invited'?'done and invited':v==='activated_invited'?'activated and invited':v==='verification_pending'?'verification pending':'not started'));});
-   return '[Context: I already bought the $67 Done-For-You setup and I am on Step 2 of 2, the 4-account checklist on the agency intake page. Please give exact click-by-click help for inviting the Done-For-You build team. GitHub invite goes to username larrybeacham0215 (repository Settings, Collaborators, Add people). GitHub also needs the Muse GitHub App installed on the repository. Supabase invites go to BOTH hello@mortgagesmoke.com and larrybeacham@gmail.com as Admin/Owner. Brevo invite goes to hello@mortgagesmoke.com as a regular team user, never the Agency Partner/PartnerStack route. Stripe invite goes to hello@mortgagesmoke.com as Administrator. Never ask for passwords. My current checklist status: '+parts.join('; ')+'.] ';
+   return '[Context: I already bought the $67 Done-For-You setup and I am on Step 2 of 2, the 4-account checklist on the agency intake page. Please give exact click-by-click help for inviting the Done-For-You build team. GitHub invite goes to username larrybeacham0215 (repository Settings, Collaborators, Add people). That one GitHub invite is all we need. The Supabase invite goes to hello@mortgagesmoke.com as Admin/Owner. Brevo invite goes to hello@mortgagesmoke.com as a regular team user, never the Agency Partner/PartnerStack route. Stripe invite goes to hello@mortgagesmoke.com as Administrator. Never ask for passwords. My current checklist status: '+parts.join('; ')+'.] ';
  }
  async function dtSend(text,shown){
    text=(text||'').trim(); if(!text||dtBusy)return;
@@ -717,5 +720,15 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 
  load();
 })();
+</script>
+<script>
+document.getElementById('free-support-debra').addEventListener('click',function(){
+ var panel=document.getElementById('dt-panel');
+ panel.classList.add('open');
+ var bubble=document.getElementById('dt-bubble');if(bubble)bubble.style.display='none';
+ var msgs=document.getElementById('dt-msgs');
+ if(msgs&&!msgs.children.length){var m=document.createElement('div');m.className='dt-m dt-bot';m.textContent="Hi, I'm Debra. Which step are you on, and what do you see on your screen?";msgs.appendChild(m);}
+ var input=document.getElementById('dt-in');if(input)input.focus();
+});
 </script>
 </body></html>
