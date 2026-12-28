@@ -629,7 +629,7 @@
       '<button type="button" class="msx-btn msx-primary" data-act="email-cert">Email my certificate</button>' +
       '</div>' +
       '<div class="msx-badges"><canvas data-badge-canvas aria-label="Your shareable Certified MPS badge"></canvas>' +
-      '<div><h3 style="font-size:26px">Your shareable Certified MPS badge</h3><p>Download your badge and share it on your profiles or with your network.</p>' +
+      '<div><h3 style="font-size:26px">Your shareable Certified MPS badge</h3><p>Download your badge and share it on your branded profiles.</p>' +
       '<div class="msx-actions"><button type="button" class="msx-btn msx-gold" data-act="dl-badge">Download badge (PNG)</button>' +
       '<button type="button" class="msx-btn msx-dark" data-act="share-badge">Share badge</button></div>' +
       '<p class="msx-small" data-cert-meta></p></div></div>' +
