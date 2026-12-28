@@ -496,6 +496,29 @@ section.hero{padding:10px 0 32px !important}
  header.topbar .top-cta{font-size:11.5px;padding:8px 9px;white-space:nowrap;line-height:1.2}
 }
 </style>
+<style>
+.mv-transition{box-sizing:border-box;background:linear-gradient(135deg,#071426,#102b50);color:#fff;border:1px solid #d9ad60;border-radius:16px;padding:30px 26px;margin:28px 0;font-family:'Public Sans',sans-serif}
+.mv-transition *{box-sizing:border-box}
+.mv-tr-kicker{color:#efc477;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:8px}
+.mv-transition h2{font:600 clamp(27px,3.5vw,36px)/1.1 Oswald,sans-serif;color:#fff;margin:0 0 20px}
+.mv-tr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mv-tr-grid>div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:10px;padding:18px}
+.mv-tr-grid span{display:flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#efc477;color:#071426;font-weight:800;margin-bottom:12px}
+.mv-transition h3{font:600 20px/1.15 Oswald,sans-serif;color:#fff;margin:0 0 10px}
+.mv-transition p{font-size:14px;line-height:1.55;color:#dce6f3;margin:0}
+.mv-tr-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:22px}
+.mv-transition .mv-tr-btn,.mv-transition .mv-tr-secondary{display:inline-flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;border-radius:9px;padding:13px 20px;font:800 15px/1.3 'Public Sans',sans-serif;cursor:pointer}
+.mv-transition .mv-tr-btn{background:linear-gradient(135deg,#ffc44d,#f5a300);color:#191000;border:0}
+.mv-transition .mv-tr-secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+@media(max-width:760px){.mv-transition{padding:20px 15px}.mv-tr-grid{grid-template-columns:1fr}.mv-tr-actions>*{width:100%}}
+
+.mv-cert-pitch{background:#f8f4eb;color:#172338;border-radius:14px;padding:26px;font-family:'Public Sans',sans-serif}
+.mv-cert-pitch .mv-tr-kicker{color:#9b5726}
+.mv-cert-pitch h2{font:600 30px/1.12 Oswald,sans-serif;color:#071B3A;margin:0 0 14px}
+.mv-cert-pitch p,.mv-cert-pitch li{font-size:15px;line-height:1.6;color:#263449;margin:0 0 10px}
+.mv-cert-pitch ol{padding-left:24px}
+@media(max-width:600px){.mv-cert-pitch{padding:18px}.mv-cert-pitch h2{font-size:25px}}
+</style>
 </head>
 <body>
 
@@ -514,12 +537,15 @@ section.hero{padding:10px 0 32px !important}
     <div class="order-confirm-in">
       <div class="oc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div>
-        <div class="oc-title"><span class="ok">Order Confirmed</span> &middot; Your First-Referral Quick-Start Kit</div>
-        <div class="oc-sub" id="qs-cert-status">Your private access link to your First-Referral Quick-Start Kit will arrive by email from hello@mortgagesmoke.com. Open that email to download your scripts and action plan.</div>
+        <div class="oc-title"><span class="ok">Order Confirmed</span> &middot; Your 20 Pain Points Market Validation Report</div>
+        <div class="oc-sub" id="qs-cert-status">Your private access link to your 20 Pain Points Market Validation Report and free bonuses will arrive by email from hello@mortgagesmoke.com. Open that email to download your report, The FLIP Method eBook and Complete Audiobook, and your other bonuses.</div>
         <div id="qs-cert-delivery" hidden>
-          <a href="/assets/15-Faceless-Post-Ad-Templates.pdf?v=20261228-faceless" download="15-Faceless-Post-Ad-Templates.pdf">Download Faceless Templates &darr;</a>
-          <a href="/assets/7-Day-First-Referral-Action-Plan.pdf?v=20261228-faceless" download="7-Day-First-Referral-Action-Plan.pdf">Download 7-Day Action Plan &darr;</a>
-          <a id="qs-cert-access" class="secondary" href="/book-access/">Open My Complete Kit &rarr;</a>
+          <a id="cert-download-report" href="/assets/20-Pain-Points-Homeowners-Pay-5-To-Solve.pdf?v=20261228-20pain" download="20-Pain-Points-Homeowners-Pay-5-To-Solve.pdf">Download 20 Pain Points Report &darr;</a>
+          <a href="/assets/15-Faceless-Post-Ad-Templates.pdf?v=20261228-faceless" download="15-Faceless-Post-Ad-Templates.pdf">Free Bonus: Faceless Templates &darr;</a>
+          <a href="/assets/7-Day-First-Referral-Action-Plan.pdf?v=20261228-faceless" download="7-Day-First-Referral-Action-Plan.pdf">Free Bonus: 7-Day Action Plan &darr;</a>
+          <a id="qs-cert-flip" class="secondary" href="/book-access/#ebook">Free Bonus: FLIP Method eBook</a>
+          <a id="qs-cert-audio" class="secondary" href="/book-access/#audiobook">Free Bonus: Complete Audiobook</a>
+          <a id="qs-cert-access" class="secondary" href="/book-access/">Open My Complete Library &rarr;</a>
         </div>
       </div>
     </div>
@@ -560,6 +586,33 @@ section.hero{padding:10px 0 32px !important}
     </div>
   </section>
 
+<!-- MARKET VALIDATION TRANSITION -->
+<section id="market-validation-transition" style="padding:8px 20px 30px;background:#061326">
+<div style="max-width:1180px;margin:auto">
+<section class="mv-transition" id="certification-next-step">
+<div class="mv-tr-kicker">Your Next Step</div>
+<h2>Turn Your Top 3 Angles Into a Complete Faceless System</h2>
+<div class="mv-tr-grid">
+<div><span>1</span><h3>Step 1: Circle Your Top 3 Angles</h3><p>Circle the 3 angles above that stood out to you most. Those are your first three faceless ad campaigns.</p></div>
+<div><span>2</span><h3>Step 2: The Open Loop</h3><p>Knowing WHAT homeowners buy is half the battle. Now you need the actual $5 guide to fulfill the order, the ad targeting settings to reach those exact homeowners, and the automated system that runs it while you sleep.</p></div>
+<div><span>3</span><h3>Step 3: The Turnkey Certification &amp; Launch Kit</h3><p>Get trained and certified, receive front-end resale rights to The FLIP Method products, and have our team build your website and automated funnel around the exact angles you picked.</p></div>
+</div>
+<div class="mv-tr-actions"><a class="mv-tr-btn" href="#what-it-takes">See How Certification Builds Your System &darr;</a></div>
+</section>
+<div class="mv-cert-pitch">
+<div><span class="mv-tr-kicker">The Market Validation Report</span>
+<h2>20 Pain Points Homeowners Will Gladly Pay $5 to Solve</h2>
+<p>You don't need to be a financial expert to sell a $5 guide. You just need to hit a nerve homeowners are already desperate to fix.</p>
+<p>Before you spend a single dollar on ads, see the exact 20 financial 'bleeding neck' problems homeowners are pulling out their credit cards to solve right now.</p>
+<p>This market validation report helps you avoid picking the wrong angle. Each of its 20 Mini Ad Briefs covers four parts:</p>
+<ol><li><strong>The Urgent Pain Point:</strong> The homeowner chose a fixed-rate mortgage expecting a predictable payment. Then the annual escrow review arrives, and the monthly bill jumps because property taxes and homeowners insurance went up, sometimes with a shortage added on top.</li>
+<li><strong>Why They Pay $5 Immediately:</strong> An unexpected increase creates immediate anxiety about next month&#x27;s budget. A $5 explanation of the escrow statement gives the homeowner a quick sense of relief and a clear place to start reviewing the bill.</li>
+<li><strong>The "Hook" Headline:</strong> Your Mortgage Is Fixed. So Why Did Your Monthly Payment Just Go Up?</li>
+<li><strong>Demand &amp; Market Size Proof:</strong> Combined monthly escrow costs for property taxes and homeowners insurance rose from $334 in 2019 to $419 in 2024. <em>Source: National Association of REALTORS (2026).</em></li></ol>
+<p><strong>Bonus: The FLIP Method eBook + Complete Audiobook.</strong> See the exact homeowner book people happily pay $5 for so you know firsthand why these 20 pain points convert.</p>
+<p>Also included free: 15 Copy-and-Paste Faceless Post &amp; Ad Templates and the 7-Day First-Referral Action Plan.</p>
+</div></div>
+</div></section>
   <!-- PART 01: WHAT IT TAKES (3 PILLARS) -->
   <section class="sec cream" id="what-it-takes">
     <div class="wrap">
@@ -1010,8 +1063,10 @@ section.hero{padding:10px 0 32px !important}
   .then(function(r){return r.json();})
   .then(function(d){
    if(d&&d.ok){
-    status.textContent="Your First-Referral Quick-Start Kit is ready. Download your PDFs now or open your complete kit.";
+    status.textContent="Your 20 Pain Points Market Validation Report is ready. Download your PDFs now or open your complete kit.";
     link.href="/book-access/?"+(d.token?"t="+encodeURIComponent(d.token):"session_id="+encodeURIComponent(sid));
+    document.getElementById("qs-cert-flip").href=link.href+"#ebook";
+    document.getElementById("qs-cert-audio").href=link.href+"#audiobook";
     box.hidden=false;
    }else if(tries<15){setTimeout(load,2500);}
    else{status.textContent="Please check your email from hello@mortgagesmoke.com for your private access link, or refresh this page.";}
