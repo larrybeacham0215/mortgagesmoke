@@ -287,3 +287,57 @@ footer a{color:#ffc44d}
  .ty .hero{padding-top:12px}
  .ty h1{font-size:29px}
 }
+
+/* Mobile blueprint preview */
+.mobile-blueprint{display:none}
+@media(max-width:800px){
+ .mobile-blueprint{
+  order:2;display:grid;grid-template-columns:108px minmax(0,1fr);align-items:center;gap:12px;
+  min-height:140px;padding:0 14px 0 0;overflow:hidden;border-radius:14px;
+  border:1px solid rgba(255,196,77,.55);
+  background:linear-gradient(110deg,#102b50 0%,#0b2142 42%,#081a34 100%);
+  box-shadow:0 12px 28px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.06);
+ }
+ .mobile-blueprint-art{
+  align-self:stretch;display:flex;align-items:center;justify-content:center;position:relative;
+  background:radial-gradient(circle at 50% 45%,rgba(245,163,0,.30),transparent 70%),linear-gradient(160deg,#13345e,#071b3a);
+  border-right:1px solid rgba(255,196,77,.18);
+ }
+ .mobile-blueprint-paper{
+  width:80px;padding:3px;background:#fff;border-radius:4px;transform:rotate(-5deg);
+  box-shadow:5px 5px 0 -1px #f5a300,0 8px 16px rgba(0,0,0,.45);
+ }
+ .mobile-blueprint-paper img{width:100%;height:auto;border-radius:2px}
+ .mobile-blueprint-kicker{font-size:9.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#ffc44d;line-height:1.2;margin-bottom:3px}
+ .mobile-blueprint-title{font:600 18px/1.05 Oswald,sans-serif;color:#fff;margin-bottom:7px}
+ .mobile-blueprint ul{list-style:none;padding:0;margin:0;display:grid;gap:3px}
+ .mobile-blueprint li{display:flex;align-items:center;gap:6px;font-size:11.5px;line-height:1.25;color:#dce6f3}
+ .mobile-blueprint li:before{content:"✓";color:#ffc44d;font-weight:800;flex:none}
+ .capture .capture-mock{display:none}
+ .capture .topbar-in{padding-top:8px;padding-bottom:8px}
+ .capture .hero{padding-top:11px}
+ .capture-grid{gap:10px}
+ .capture .eyebrow{margin-bottom:7px}
+ .capture-copy h1{font-size:27px;line-height:1.04;margin-bottom:6px}
+ .capture .lead{font-size:13px;line-height:1.35}
+ .capture .form-card{padding:12px 14px}
+ .capture .form-card h2{font-size:22px;margin-bottom:8px}
+ .capture .consent{margin:8px 0}
+}
+@media(max-width:370px){
+ .mobile-blueprint{grid-template-columns:92px minmax(0,1fr);min-height:126px;gap:10px;padding-right:10px}
+ .mobile-blueprint-paper{width:68px}
+ .mobile-blueprint-title{font-size:17px;margin-bottom:5px}
+ .mobile-blueprint li{font-size:11px}
+ .capture-copy h1{font-size:25px}
+}
+
+@media(max-width:800px){
+ .capture .form-card h2{text-wrap:balance}
+}
+@media(min-width:371px) and (max-width:800px){
+ .capture .form-card h2{font-size:22px}
+}
+@media(max-width:370px){
+ .capture .form-card h2{font-size:21px}
+}
