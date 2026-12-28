@@ -660,27 +660,6 @@ section.cb-walk{padding:34px 0 64px}
     </div>
   </section>
 
-  <!-- FULL 20-MINUTE WALKTHROUGH -->
-  <section class="sec navy cb-walk" id="walkthrough" tabindex="-1">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="sec-kicker">Full 20-Minute Walkthrough</div>
-        <h2>See The Complete <span class="gold">Certification + Launch Kit</span></h2>
-        <p>Press play to see what it takes to get certified, the five training categories, and the tools included with enrollment.</p>
-      </div>
-      <div class="video-shell">
-        <video id="step-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg?v=2" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-certification-launch-kit-v14.mp4?v=3"></video>
-        <div class="video-bar">
-          <span><strong>Certification + Launch Kit Walkthrough (20:41)</strong> &middot; Training, Support, Tools, Cost &amp; All 8 FAQs</span>
-          <span class="watch-pill" id="watch-pct">Press play to begin</span>
-        </div>
-      </div>
-      <div class="hero-cta-row">
-        <a class="btn-primary" href="/checkout/">I Want To Get Certified &rarr;</a>
-      </div>
-    </div>
-  </section>
-
 <!-- MARKET VALIDATION TRANSITION -->
 <section id="market-validation-transition" style="padding:8px 20px 30px;background:#061326">
 <div style="max-width:1180px;margin:auto">
@@ -709,12 +688,24 @@ section.cb-walk{padding:34px 0 64px}
 </div></div>
 </div></section>
   <!-- PART 01: WHAT IT TAKES (3 PILLARS) -->
-  <section class="sec cream" id="what-it-takes">
+  <section class="sec cream" id="what-it-takes" style="scroll-margin-top:60px">
     <div class="wrap">
       <div class="sec-head">
         <div class="sec-kicker">Part 01 &middot; What Does It Actually Take To Get Started?</div>
         <h2>Professional Training. Real Support. <span style="color:#C87800">The Right Tools.</span></h2>
         <p>Every serious real estate finance profession runs on a real foundation. Certification is how you step into this role properly instead of guessing your way through it.</p>
+      </div>
+      <div class="cb-walk" id="walkthrough" tabindex="-1" style="margin:0 auto 44px">
+      <div class="video-shell">
+        <video id="step-video" controls playsinline preload="metadata" poster="/assets/ms-certification-launch-kit-v14-poster.jpg?v=2" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/ms-certification-launch-kit-v14.mp4?v=3"></video>
+        <div class="video-bar">
+          <span><strong>Certification + Launch Kit Walkthrough (20:41)</strong> &middot; Training, Support, Tools, Cost &amp; All 8 FAQs</span>
+          <span class="watch-pill" id="watch-pct">Press play to begin</span>
+        </div>
+      </div>
+      <div class="hero-cta-row">
+        <a class="btn-primary" href="/checkout/">I Want To Get Certified &rarr;</a>
+      </div>
       </div>
 
       <div class="grid-3">
@@ -1131,7 +1122,7 @@ section.cb-walk{padding:34px 0 64px}
 <script>
 (function(){
   var link = document.getElementById("cb-scroll");
-  var target = document.getElementById("walkthrough");
+  var target = document.getElementById("what-it-takes");
   var bridge = document.getElementById("bridge-video");
   var full = document.getElementById("step-video");
   var heroCta = document.getElementById("cb-hero-cta");
