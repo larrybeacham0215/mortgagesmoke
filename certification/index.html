@@ -647,8 +647,7 @@ section.cb-walk{padding:34px 0 64px}
         </div>
 
         <div class="hero-cta-row">
-        <a class="btn-primary" href="/checkout/">I Want To Get Certified &rarr;</a>
-        <a class="btn-ghost" href="#what-it-takes">Read the Full Breakdown &darr;</a>
+        <a class="btn-primary" id="cb-hero-cta" href="#walkthrough">I Want To Get Certified &rarr;</a>
       </div>
       </div>
 
@@ -1135,8 +1134,8 @@ section.cb-walk{padding:34px 0 64px}
   var target = document.getElementById("walkthrough");
   var bridge = document.getElementById("bridge-video");
   var full = document.getElementById("step-video");
-  if (link && target) {
-    link.addEventListener("click", function(e){
+  var heroCta = document.getElementById("cb-hero-cta");
+  if (target) [link, heroCta].forEach(function(el){ if (el) el.addEventListener("click", function(e){
       e.preventDefault();
       if (bridge && !bridge.paused) bridge.pause();
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1146,8 +1145,7 @@ section.cb-walk{padding:34px 0 64px}
       window.scrollTo({top: Math.max(0, top), behavior: reduce ? "auto" : "smooth"});
       if (history.replaceState) history.replaceState(null, "", "#walkthrough");
       try { target.focus({preventScroll:true}); } catch (err) {}
-    });
-  }
+    }); });
   if (bridge && full) {
     bridge.addEventListener("play", function(){ if (!full.paused) full.pause(); });
     full.addEventListener("play", function(){ if (!bridge.paused) bridge.pause(); });
