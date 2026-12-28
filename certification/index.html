@@ -537,14 +537,15 @@ section.hero{padding:10px 0 32px !important}
     <div class="order-confirm-in">
       <div class="oc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div>
-        <div class="oc-title"><span class="ok">Order Confirmed</span> &middot; Your 20 Pain Points Market Validation Report</div>
-        <div class="oc-sub" id="qs-cert-status">Your private access link to your 20 Pain Points Market Validation Report and free bonuses will arrive by email from hello@mortgagesmoke.com. Open that email to download your report, The FLIP Method eBook and Complete Audiobook, and your other bonuses.</div>
+        <div class="oc-title"><span class="ok">Order Confirmed</span> &middot; Welcome to The MPS Insider Kit</div>
+        <div class="oc-sub" id="qs-cert-status">Your private access link to The MPS Insider Kit will arrive by email from hello@mortgagesmoke.com. Open that email to access your report, The FLIP Method eBook, Complete Audiobook, and Companion Video Course, your faceless templates, and your 7-day action plan.</div>
         <div id="qs-cert-delivery" hidden>
           <a id="cert-download-report" href="/assets/20-Pain-Points-Homeowners-Pay-5-To-Solve.pdf?v=20261228-20pain" download="20-Pain-Points-Homeowners-Pay-5-To-Solve.pdf">Download 20 Pain Points Report &darr;</a>
-          <a href="/assets/15-Faceless-Post-Ad-Templates.pdf?v=20261228-faceless" download="15-Faceless-Post-Ad-Templates.pdf">Free Bonus: Faceless Templates &darr;</a>
-          <a href="/assets/7-Day-First-Referral-Action-Plan.pdf?v=20261228-faceless" download="7-Day-First-Referral-Action-Plan.pdf">Free Bonus: 7-Day Action Plan &darr;</a>
-          <a id="qs-cert-flip" class="secondary" href="/book-access/#ebook">Free Bonus: FLIP Method eBook</a>
-          <a id="qs-cert-audio" class="secondary" href="/book-access/#audiobook">Free Bonus: Complete Audiobook</a>
+          <a href="/assets/15-Faceless-Post-Ad-Templates.pdf?v=20261228-faceless" download="15-Faceless-Post-Ad-Templates.pdf">Download Faceless Templates &darr;</a>
+          <a href="/assets/7-Day-First-Referral-Action-Plan.pdf?v=20261228-faceless" download="7-Day-First-Referral-Action-Plan.pdf">Download 7-Day Action Plan &darr;</a>
+          <a id="qs-cert-flip" class="secondary" href="/book-access/#ebook">Open FLIP Method eBook</a>
+          <a id="qs-cert-audio" class="secondary" href="/book-access/#audiobook">Open Complete Audiobook</a>
+          <a id="qs-cert-course" class="secondary" href="/book-access/#course">Watch Companion Video Course</a>
           <a id="qs-cert-access" class="secondary" href="/book-access/">Open My Complete Library &rarr;</a>
         </div>
       </div>
@@ -1063,10 +1064,11 @@ section.hero{padding:10px 0 32px !important}
   .then(function(r){return r.json();})
   .then(function(d){
    if(d&&d.ok){
-    status.textContent="Your 20 Pain Points Market Validation Report is ready. Download your PDFs now or open your complete kit.";
+    status.textContent="The MPS Insider Kit is ready. Download your PDFs now or open your complete kit to watch the Companion Video Course.";
     link.href="/book-access/?"+(d.token?"t="+encodeURIComponent(d.token):"session_id="+encodeURIComponent(sid));
     document.getElementById("qs-cert-flip").href=link.href+"#ebook";
     document.getElementById("qs-cert-audio").href=link.href+"#audiobook";
+    document.getElementById("qs-cert-course").href=link.href+"#course";
     box.hidden=false;
    }else if(tries<15){setTimeout(load,2500);}
    else{status.textContent="Please check your email from hello@mortgagesmoke.com for your private access link, or refresh this page.";}
