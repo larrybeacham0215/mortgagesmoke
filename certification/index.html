@@ -475,6 +475,27 @@ section.hero{padding:10px 0 32px !important}
   .order-confirm .order-confirm-in,.order-confirm .oc-title{animation:none;opacity:1}
 }
 </style>
+<style>
+#qs-cert-delivery{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#qs-cert-delivery[hidden]{display:none}
+#qs-cert-delivery a{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#ffc44d,#f5a300);color:#191000;text-decoration:none;font-weight:800;font-size:13px;line-height:1.2;padding:10px 13px;border-radius:8px}
+#qs-cert-delivery a.secondary{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
+
+#qs-cert-delivery{max-width:100%}
+@media(max-width:640px){
+ .order-confirm .order-confirm-in{max-width:100%;min-width:0}
+ .order-confirm .order-confirm-in>div:not(.oc-check){min-width:0;flex:1}
+ .order-confirm .oc-check{flex:0 0 30px!important;width:30px!important;height:30px!important;align-self:flex-start;margin-top:4px}
+ #qs-cert-delivery{flex-direction:column;align-items:stretch}
+}
+</style>
+<style>
+@media(max-width:480px){
+ header.topbar .topbar-in{flex-wrap:nowrap;gap:8px}
+ header.topbar .brand{font-size:21px;white-space:nowrap}
+ header.topbar .top-cta{font-size:11.5px;padding:8px 9px;white-space:nowrap;line-height:1.2}
+}
+</style>
 </head>
 <body>
 
@@ -493,8 +514,13 @@ section.hero{padding:10px 0 32px !important}
     <div class="order-confirm-in">
       <div class="oc-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <div>
-        <div class="oc-title"><span class="ok">Order Confirmed</span> &middot; Your Complete Bundle Is On The Way To Your Inbox</div>
-        <div class="oc-sub">Your private access link to The FLIP Method Digital Book, 21-Chapter Audiobook, and MPS $100,000 Roadmap Video will arrive by email in the next couple of minutes. While you wait, watch this private 20-minute Certification + Launch Kit walkthrough below.</div>
+        <div class="oc-title"><span class="ok">Order Confirmed</span> &middot; Your First-Referral Quick-Start Kit</div>
+        <div class="oc-sub" id="qs-cert-status">Your private access link to your First-Referral Quick-Start Kit will arrive by email from hello@mortgagesmoke.com. Open that email to download your scripts and action plan.</div>
+        <div id="qs-cert-delivery" hidden>
+          <a href="/assets/15-Copy-Paste-Outreach-Scripts.pdf?v=20261228-qs1" download="15-Copy-Paste-Outreach-Scripts.pdf">Download Outreach Scripts &darr;</a>
+          <a href="/assets/7-Day-First-Referral-Action-Plan.pdf?v=20261228-qs1" download="7-Day-First-Referral-Action-Plan.pdf">Download 7-Day Action Plan &darr;</a>
+          <a id="qs-cert-access" class="secondary" href="/book-access/">Open My Complete Kit &rarr;</a>
+        </div>
       </div>
     </div>
   </div>
@@ -964,6 +990,37 @@ section.hero{padding:10px 0 32px !important}
       w.textContent = Math.min(100, Math.round((v.currentTime / v.duration) * 100)) + "% watched";
     }
   });
+})();
+</script>
+<script>
+(function(){
+ var sid=new URLSearchParams(location.search).get("session_id");
+ if(!sid)return;
+ var cfg=window.MFM_CONFIG||{};
+ var base=cfg.SUPABASE_URL||"https://myanlehtftniumeemlhr.supabase.co";
+ var key=cfg.SUPABASE_ANON_KEY||"sb_publishable_j8B1tHtioL7o3Xrv3AYsdw_KFp3y8Qb";
+ var status=document.getElementById("qs-cert-status");
+ var box=document.getElementById("qs-cert-delivery");
+ var link=document.getElementById("qs-cert-access");
+ var tries=0;
+ status.textContent="Confirming your order and preparing your downloads...";
+ function load(){
+  tries++;
+  fetch(base+"/functions/v1/access?session_id="+encodeURIComponent(sid),{headers:{apikey:key,Authorization:"Bearer "+key}})
+  .then(function(r){return r.json();})
+  .then(function(d){
+   if(d&&d.ok){
+    status.textContent="Your First-Referral Quick-Start Kit is ready. Download your PDFs now or open your complete kit.";
+    link.href="/book-access/?"+(d.token?"t="+encodeURIComponent(d.token):"session_id="+encodeURIComponent(sid));
+    box.hidden=false;
+   }else if(tries<15){setTimeout(load,2500);}
+   else{status.textContent="Please check your email from hello@mortgagesmoke.com for your private access link, or refresh this page.";}
+  }).catch(function(){
+   if(tries<15)setTimeout(load,2500);
+   else status.textContent="Please check your email from hello@mortgagesmoke.com for your private access link, or refresh this page.";
+  });
+ }
+ load();
 })();
 </script>
 </body>
