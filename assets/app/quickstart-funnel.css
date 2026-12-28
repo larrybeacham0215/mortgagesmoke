@@ -253,3 +253,37 @@ footer a{color:#ffc44d}
 .capture-mock{padding-top:0;padding-bottom:38px}
 .pill{top:auto;bottom:0}
 .order-line strong{white-space:nowrap}
+
+/* Career launch capture page */
+@media(min-width:801px){
+ .capture .eyebrow{font-size:10px;letter-spacing:.06em;line-height:1.35}
+}
+@media(max-width:800px){
+ .capture .eyebrow{font-size:9px;letter-spacing:.025em;line-height:1.35;padding:4px 8px;margin-bottom:8px}
+ .capture-copy h1{font-size:27px;line-height:1.08;margin-bottom:8px}
+ .capture .lead{font-size:13px;line-height:1.38}
+ .capture .hero{padding-top:13px}
+ .capture-grid{gap:13px}
+}
+@media(max-width:370px){
+ .capture .eyebrow{font-size:8.4px;letter-spacing:0;padding:3px 7px}
+ .capture-copy h1{font-size:25px}
+}
+@media(max-width:480px){
+ .confirm-text{font-size:11.5px}
+ .confirm .btn.small{white-space:normal;max-width:43%;text-align:center;line-height:1.2}
+}
+
+.capture .form-kicker{font-size:10px;letter-spacing:.04em;white-space:nowrap}
+.capture-copy .headline-second{display:block}
+@media(min-width:1051px){
+ .capture-grid{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr) minmax(350px,.95fr)}
+ .capture-copy h1{font-size:42px;line-height:1.06}
+}
+@media(min-width:1051px) and (max-height:780px){
+ .capture-copy h1{font-size:36px}
+}
+@media(max-width:480px){
+ .ty .hero{padding-top:12px}
+ .ty h1{font-size:29px}
+}
