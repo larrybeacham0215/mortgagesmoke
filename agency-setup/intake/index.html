@@ -115,7 +115,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 
   <!-- Welcome video placeholder: drop the new 60-second welcome video here once the voiceover is ready. The old agency-intake-debra1.mp4 was removed because it described the old single-form intake. -->
   <div class="timeline"><strong>Timeline:</strong> once all 4 accounts are created and our build team is invited, your RYU link is verified, and Stripe is activated, please allow <strong>up to 2 business days</strong>. <strong>You will receive an email when your site is ready.</strong></div>
-  <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We only ever get in by invite, and you can remove our access any time.</div>
+  <div class="warn"><strong>Never send us your passwords.</strong> You own every account. We get in by official team invite, or by a revocable Brevo Free API key, and you can remove our access any time.</div>
   <div class="free-support" style="background:#f0fdf4;border:2px solid #2e9e5b;border-radius:12px;padding:16px 18px;margin:16px 0;color:#173322">
    <strong style="display:block;font-size:18px;margin-bottom:6px">Free support</strong>
    <p style="margin:0 0 12px">Stuck or a screen looks different? Stop. Don't google it. Open Debra chat or email <a href="mailto:hello@mortgagesmoke.com?subject=Help%20with%20my%20Done-For-You%20setup">hello@mortgagesmoke.com</a> with the step you are on and a screenshot. You only need to send your account invites. We handle the build, and everything happens in your web browser.</p>
@@ -188,7 +188,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <input type="hidden" name="domain_status" value="free_github">
 
    <h2 style="margin-top:26px">Quick acknowledgments</h2>
-   <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> <span>I will never send passwords or secret keys. Access is by invite only. *</span></label>
+   <label class="check"><input type="checkbox" name="acknowledge_no_passwords" value="yes" required> <span>I will never share my account passwords. Access is by official team invite (or a revocable Brevo Free API key). *</span></label>
    <label class="check"><input type="checkbox" name="acknowledge_own_accounts" value="yes" required> <span>I own my accounts and domain, and I pay any third-party costs (domain, Stripe fees, taxes). *</span></label>
    <label class="check"><input type="checkbox" name="acknowledge_replicated_setup" value="yes" required> <span>This is an exact copy of Larry's standard setup on my own accounts, edited with my details. It is not a custom website. *</span></label>
    <label class="check"><input type="checkbox" name="acknowledge_refund_policy" value="yes" required> <span>Once my site has been built, the $67 fee is non-refundable, because custom setup work was performed for my business and accounts. *</span></label>
@@ -208,7 +208,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
    <div class="prog"><div class="lbl" id="prog-label">0 of 4 accounts ready</div><div class="bar"><span id="prog-bar"></span></div></div>
    <p class="saved" id="save-state" aria-live="polite"></p>
    <p class="setupnote"><strong>Each walkthrough shows you how to create the account.</strong> You do not build anything in these accounts. Create it, invite our build team, mark it done.</p>
-   <p class="fine"><strong>Exact access our build team needs:</strong> GitHub invite to username <strong>larrybeacham0215</strong>. That one GitHub invite is all we need. Supabase: invite <strong>hello@mortgagesmoke.com</strong> as <strong>Admin/Owner</strong>. Brevo: add <strong>hello@mortgagesmoke.com</strong> as a <strong>regular team user</strong> (Settings → Users); do not use the Agency Partner / PartnerStack route. Stripe: invite <strong>hello@mortgagesmoke.com</strong> as <strong>Administrator</strong>. Never share a password.</p>
+   <p class="fine"><strong>Exact access our build team needs:</strong> GitHub invite to username <strong>larrybeacham0215</strong>. That one GitHub invite is all we need. Supabase: invite <strong>hello@mortgagesmoke.com</strong> as <strong>Admin/Owner</strong>. Brevo: on the Free plan (1 login user), do <strong>not</strong> upgrade or invite a team user. Instead, create a revocable API key named <strong>Website Setup</strong> under <strong>SMTP &amp; API</strong>, then <strong>API Keys</strong>, and email it to <strong>hello@mortgagesmoke.com</strong>. Never send your password, and you can revoke or rotate the key anytime after setup. Also verify your sender email under <strong>Senders, Domains &amp; Dedicated IPs</strong>, then <strong>Senders</strong>. If you are already on a paid Brevo plan that allows multiple users, you can instead invite <strong>hello@mortgagesmoke.com</strong> as a <strong>regular team user</strong> under Settings, then Users (never Agency Partner / PartnerStack). Stripe: invite <strong>hello@mortgagesmoke.com</strong> as <strong>Administrator</strong>. Never share a password.</p>
 
    <div class="acct" id="card-github">
     <div class="acct-head"><span class="num">1</span><h3>GitHub</h3><span class="what">Hosts your website for free.</span></div>
@@ -251,18 +251,21 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
     <div class="acct-head"><span class="num">3</span><h3>Brevo</h3><span class="what">Sends your buyer welcome and access emails.</span></div>
     <div class="cta-row"><a class="btn" href="https://onboarding.brevo.com/account/register" target="_blank" rel="noopener">Create free Brevo account ↗</a><button type="button" class="vidbtn" data-video="brevo" aria-expanded="false" aria-controls="vid-brevo"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false" style="vertical-align:-4px;margin-right:6px"><rect x="2" y="6" width="13" height="12" rx="2.5" fill="currentColor"/><path d="M16.5 10.2l5-3v9.6l-5-3z" fill="currentColor"/></svg><span>Watch walkthrough</span></button></div>
     <div class="vidbox hidden" id="vid-brevo"><video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/dfy-walkthrough-brevo.mp4?v=20261219b"></video><p class="fine">How to create your Brevo account.</p></div>
-    <p style="margin-bottom:4px"><strong>Invite our build team:</strong></p>
+    <p style="margin-bottom:4px"><strong>Give our build team access to Brevo:</strong></p>
+    <p>Brevo's Free plan ($0/month, 300 emails a day) only allows 1 login user, so you do <strong>not</strong> need to upgrade Brevo or invite a team user.</p>
     <ol class="invite">
-     <li>In Brevo, open <strong>Settings</strong>, then <strong>Users</strong>.</li>
-     <li>Click <strong>Invite a user</strong> and enter <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span> as a <strong>regular team user</strong>.</li>
-     <li>Do <strong>not</strong> use the Agency Partner / PartnerStack client-account route - it stalls and is not needed. Regular team user is exactly right.</li>
-     <li>Send the invite. Done!</li>
+     <li>Open <a href="https://app.brevo.com" target="_blank" rel="noopener">Brevo</a>, click your name or company in the top right, then click <strong>SMTP &amp; API</strong>.</li>
+     <li>Click the <strong>API Keys</strong> tab, then click <strong>Generate a new API key</strong>.</li>
+     <li>Name it <span class="copybox">Website Setup <button type="button" class="small" data-copy="Website Setup">Copy</button></span>, click <strong>Generate</strong>, and copy the key.</li>
+     <li>Email that API key to <span class="copybox">hello@mortgagesmoke.com <button type="button" class="small" data-copy="hello@mortgagesmoke.com">Copy</button></span>, or reply to your setup email with it. Never send your password. You can revoke or rotate the key anytime after setup.</li>
+     <li>While you are in Brevo, click your name in the top right, go to <strong>Senders, Domains &amp; Dedicated IPs</strong>, click <strong>Senders</strong>, and make sure your sender email is listed and verified.</li>
     </ol>
+    <p class="fine">Already on a paid Brevo plan that allows multiple users? You can instead invite <strong>hello@mortgagesmoke.com</strong> as a <strong>regular team user</strong> under Settings, then Users. Never use the Agency Partner or PartnerStack route.</p>
     <div class="grid">
      <div><label for="f-brevo_email">Your Brevo account email</label><input id="f-brevo_email" name="brevo_email" type="email"></div>
-     <div><label for="f-brevo_checklist">Status</label><select id="f-brevo_checklist" name="brevo_checklist"><option value="not_started">Not started</option><option value="need_help">Created, need help inviting</option><option value="done_invited">Done and invited</option></select></div>
+     <div><label for="f-brevo_checklist">Status</label><select id="f-brevo_checklist" name="brevo_checklist"><option value="not_started">Not started</option><option value="need_help">Created, need help with access</option><option value="done_invited">Done, access provided</option></select></div>
     </div>
-    <div class="needhelp hidden" id="needhelp-brevo"><strong>No problem!</strong> Tap below to have Debra walk you through the exact clicks right now, or keep moving to your next card and our team will help you finish the invite.<p style="margin:10px 0 0"><button type="button" class="debra-ask" data-debra="brevo"><img src="/assets/debra-avatar.webp" alt=""> Ask Debra to walk me through inviting on Brevo</button></p></div>
+    <div class="needhelp hidden" id="needhelp-brevo"><strong>No problem!</strong> Tap below to have Debra walk you through the exact clicks right now, or keep moving to your next card and our team will help you finish this step.<p style="margin:10px 0 0"><button type="button" class="debra-ask" data-debra="brevo"><img src="/assets/debra-avatar.webp" alt=""> Ask Debra to walk me through Brevo access</button></p></div>
     <p class="saverow" style="margin:12px 0 0"><button type="button" class="secondary small" data-save="brevo">Save progress</button><span class="savebadge" id="savebadge-brevo" aria-live="polite"></span></p>
    </div>
 
@@ -310,7 +313,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 <div id="dt-panel" role="dialog" aria-label="Debra, your setup helper">
  <div class="dt-head"><img src="/assets/debra-avatar.webp" alt="Debra"><div class="t">Debra<small>Tagging along on your setup</small></div><button type="button" id="dt-min" aria-label="Minimize Debra" title="Minimize">−</button></div>
  <div id="dt-msgs" aria-live="polite"></div>
- <div class="dt-chips"><button type="button" data-chip="github">Help inviting on GitHub</button><button type="button" data-chip="supabase">Help inviting on Supabase</button><button type="button" data-chip="brevo">Help inviting on Brevo</button><button type="button" data-chip="stripe">Help inviting on Stripe</button></div>
+ <div class="dt-chips"><button type="button" data-chip="github">Help inviting on GitHub</button><button type="button" data-chip="supabase">Help inviting on Supabase</button><button type="button" data-chip="brevo">Help with Brevo access</button><button type="button" data-chip="stripe">Help inviting on Stripe</button></div>
  <form class="dt-form" id="dt-form"><input id="dt-in" maxlength="1000" placeholder="Ask Debra anything about setup" autocomplete="off"><button type="submit">Send</button></form>
 </div>
 <footer><p>Beacham Enterprises · Mortgage Free Movement · hello@mortgagesmoke.com</p>
@@ -678,7 +681,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  function debraContext(){
    var parts=[];
    ACCTS.forEach(function(k){var v=field(k+'_checklist').value;parts.push(LABEL[k]+': '+(v==='need_help'?'created, need help inviting':v==='done_invited'?'done and invited':v==='activated_invited'?'activated and invited':v==='verification_pending'?'verification pending':'not started'));});
-   return '[Context: I already bought the $67 Done-For-You setup and I am on Step 2 of 2, the 4-account checklist on the agency intake page. Please give exact click-by-click help for inviting the Done-For-You build team. GitHub invite goes to username larrybeacham0215 (repository Settings, Collaborators, Add people). That one GitHub invite is all we need. The Supabase invite goes to hello@mortgagesmoke.com as Admin/Owner. Brevo invite goes to hello@mortgagesmoke.com as a regular team user, never the Agency Partner/PartnerStack route. Stripe invite goes to hello@mortgagesmoke.com as Administrator. Never ask for passwords. My current checklist status: '+parts.join('; ')+'.] ';
+   return '[Context: I already bought the $67 Done-For-You setup and I am on Step 2 of 2, the 4-account checklist on the agency intake page. Please give exact click-by-click help for inviting the Done-For-You build team. GitHub invite goes to username larrybeacham0215 (repository Settings, Collaborators, Add people). That one GitHub invite is all we need. The Supabase invite goes to hello@mortgagesmoke.com as Admin/Owner. Brevo: the Free plan ($0/month, 300 emails a day) allows only 1 login user, so the buyer does not need to upgrade Brevo or invite a team user. Walk them through creating a revocable API key: click their name or company in the top right, then SMTP & API, then the API Keys tab, then Generate a new API key, name it Website Setup, click Generate, and copy the key. They email that API key to hello@mortgagesmoke.com or reply to their setup email with it. Never ask for their password. They can revoke or rotate the key anytime after setup. Also have them verify their sender email under Senders, Domains & Dedicated IPs, then Senders. Only if the buyer is already on a paid Brevo plan that allows multiple users may they instead invite hello@mortgagesmoke.com as a regular team user under Settings, then Users, never the Agency Partner/PartnerStack route. Stripe invite goes to hello@mortgagesmoke.com as Administrator. Never ask for passwords. My current checklist status: '+parts.join('; ')+'.] ';
  }
  async function dtSend(text,shown){
    text=(text||'').trim(); if(!text||dtBusy)return;
@@ -706,7 +709,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
  var INVITE_Q={
   github:'Please walk me through inviting the build team on GitHub, step by step. I created my GitHub account but need help inviting.',
   supabase:'Please walk me through inviting the build team on Supabase, step by step. I created my Supabase account but need help inviting.',
-  brevo:'Please walk me through inviting the build team on Brevo, step by step. I created my Brevo account but need help inviting.',
+  brevo:'Please walk me through giving the build team access to Brevo on the Free plan with a revocable API key, step by step. I created my Brevo account but need help with this step.',
   stripe:'Please walk me through inviting the build team on Stripe, step by step. I created my Stripe account but need help inviting.'
  };
  dtPill.onclick=function(){debraOpen();};
