@@ -77,7 +77,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(
   <form id="order-form" class="hidden" novalidate>
    <label>Course account email<input id="account-email" type="email" readonly></label>
    <label class="agree"><input id="agree" type="checkbox" required><span>I agree to the <a href="/terms/">Terms of Service</a> and <a href="/privacy/">Privacy Policy</a>, and I understand the refund policy above. No income or sales are guaranteed.</span></label>
-   <button type="submit" id="pay-btn">Continue to Step 2: Payment · $67</button>
+   <button type="submit" id="pay-btn">Continue to Step 2: Payment</button>
    <p class="secure">Step 2 opens Stripe's secure hosted checkout, We never see or store your card details. After payment you'll complete a short intake form.</p>
   </form>
  </div>
@@ -145,7 +145,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(
   var r=await agency({action:'create_checkout'});
   if(r.data.ok&&r.data.url){location.href=r.data.url;return;}
   show(r.data.error||'Checkout could not start. Please try again or chat with Debra.');
-  b.disabled=false;b.textContent='Continue to Step 2: Payment · $67';
+  b.disabled=false;b.textContent='Continue to Step 2: Payment';
  });
  load();
 })();
