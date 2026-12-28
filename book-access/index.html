@@ -403,7 +403,7 @@ footer p{max-width:780px;margin:8px auto}
   <p>Education and training only. MortgageSmoke is not a lender, mortgage broker, bank, financial advisor, debt-relief company, or credit-repair service. No payoff, savings, or income result is promised or guaranteed; individual results vary based on effort and qualification.</p>
 </footer>
 
-<script src="/assets/app/flip-companion-course.js?v=20261228-insider"></script>
+<script src="/assets/app/flip-companion-course.js?v=20261228-private"></script>
 <script>
 (function(){
   var SUPA_URL = "https://myanlehtftniumeemlhr.supabase.co";
@@ -460,7 +460,7 @@ footer p{max-width:780px;margin:8px auto}
   function load() {
     tries++;
     var q = token ? ("t=" + encodeURIComponent(token)) : ("session_id=" + encodeURIComponent(sessionId));
-    fetch(SUPA_URL + "/functions/v1/access?" + q, {
+    fetch(SUPA_URL + "/functions/v1/access?" + q + "&site=mortgagesmoke", {
       headers: {
         "apikey": SUPA_ANON,
         "Authorization": "Bearer " + SUPA_ANON
@@ -575,6 +575,14 @@ footer p{max-width:780px;margin:8px auto}
         walkthrough.appendChild(wv);
       }
       root.hidden = false;
+      window.MPSCompanion.refresh = function() {
+        return fetch(SUPA_URL + "/functions/v1/access?t=" + encodeURIComponent(token) + "&site=mortgagesmoke", {
+          headers: { "apikey": SUPA_ANON, "Authorization": "Bearer " + SUPA_ANON }
+        }).then(function(r) { return r.json(); }).then(function(d) {
+          if (!d || !d.ok) throw new Error("refresh");
+          return d;
+        });
+      };
       window.MPSCompanion.wire();
 
       // Wire up interactive chapter playlist

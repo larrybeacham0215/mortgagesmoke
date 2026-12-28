@@ -5,8 +5,6 @@
     "title": "Why So Many Homeowners Feel Stuck",
     "goes_with": "Introduction and Chapter 1",
     "seconds": 122,
-    "play": "/assets/flip-companion-course/lesson-01.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-01-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-01.jpg"
   },
   {
@@ -14,8 +12,6 @@
     "title": "The Page Most People Skip",
     "goes_with": "Chapters 2 and 3",
     "seconds": 452,
-    "play": "/assets/flip-companion-course/lesson-02.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-02-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-02.jpg"
   },
   {
@@ -23,8 +19,6 @@
     "title": "Two Mindsets That Keep People Stuck",
     "goes_with": "Chapters 4 and 5",
     "seconds": 177,
-    "play": "/assets/flip-companion-course/lesson-03.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-03-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-03.jpg"
   },
   {
@@ -32,8 +26,6 @@
     "title": "The Usual Ways Out, and How Far They Go",
     "goes_with": "Chapter 6",
     "seconds": 220,
-    "play": "/assets/flip-companion-course/lesson-04.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-04-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-04.jpg"
   },
   {
@@ -41,8 +33,6 @@
     "title": "The Tool Most Homeowners Never Hear Explained",
     "goes_with": "Chapter 7",
     "seconds": 192,
-    "play": "/assets/flip-companion-course/lesson-05.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-05-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-05.jpg"
   },
   {
@@ -50,8 +40,6 @@
     "title": "Why Your Paycheck Timing Matters",
     "goes_with": "Chapter 8",
     "seconds": 335,
-    "play": "/assets/flip-companion-course/lesson-06.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-06-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-06.jpg"
   },
   {
@@ -59,8 +47,6 @@
     "title": "The Skeptic's Question",
     "goes_with": "Chapter 9",
     "seconds": 171,
-    "play": "/assets/flip-companion-course/lesson-07.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-07-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-07.jpg"
   },
   {
@@ -68,8 +54,6 @@
     "title": "Variable Rates and Freezes, Honestly",
     "goes_with": "Chapter 10",
     "seconds": 300,
-    "play": "/assets/flip-companion-course/lesson-08.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-08-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-08.jpg"
   },
   {
@@ -77,8 +61,6 @@
     "title": "Your Top Questions, Answered",
     "goes_with": "Chapter 11",
     "seconds": 147,
-    "play": "/assets/flip-companion-course/lesson-09.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-09-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-09.jpg"
   },
   {
@@ -86,8 +68,6 @@
     "title": "Who This Fits, and Who It Doesn't",
     "goes_with": "Chapter 12",
     "seconds": 155,
-    "play": "/assets/flip-companion-course/lesson-10.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-10-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-10.jpg"
   },
   {
@@ -95,8 +75,6 @@
     "title": "Your Next Steps",
     "goes_with": "Chapters 13 to 15",
     "seconds": 221,
-    "play": "/assets/flip-companion-course/lesson-11.mp4",
-    "sheet": "/assets/flip-companion-course/lesson-11-worksheet.pdf",
     "poster": "/assets/flip-companion-course/lesson-11.jpg"
   }
 ];
@@ -108,14 +86,14 @@
       var signed=d.course && d.course.lessons;
       current=lessons.map(function(l){
         var match=signed && signed.find(function(x){return Number(x.n)===l.n;});
-        return Object.assign({},l,match && match.play ? {play:match.play,sheet:match.sheet || l.sheet} : {});
+        return Object.assign({},l,{play:match && match.play || "",sheet:match && match.sheet || ""});
       });
       var first=current[0];
       return '<section class="card" id="course"><div class="card-head"><div><span class="step-tag">Included in Your MPS Insider Kit</span><h2>The FLIP Method Companion Video Course</h2></div><span class="pill">11 Video Lessons</span></div>'
         +'<div class="card-body"><p class="cc-intro">Watch the actual homeowner education course specialists use. Choose any lesson below. Each lesson includes a printable worksheet.</p>'
-        +'<div class="cc-layout"><div class="cc-main"><div class="video-wrap"><video id="companion-video" controls playsinline preload="metadata" poster="'+esc(first.poster)+'" src="'+esc(first.play)+'"></video></div>'
+        +'<div class="cc-layout"><div class="cc-main"><div class="video-wrap"><video id="companion-video" controls playsinline preload="metadata" poster="'+esc(first.poster)+'"'+(first.play?' src="'+esc(first.play)+'"':'')+'></video></div>'
         +'<div class="cc-current"><div><span class="qs-tag" id="companion-number">Lesson 1 of 11</span><h3 id="companion-title">'+esc(first.title)+'</h3><p id="companion-goes">Goes with: '+esc(first.goes_with)+'</p></div>'
-        +'<a class="btn btn-outline" id="companion-sheet" href="'+esc(first.sheet)+'" target="_blank" rel="noopener">Open Lesson Worksheet</a></div>'
+        +'<a class="btn btn-outline" id="companion-sheet"'+(first.sheet?' href="'+esc(first.sheet)+'"':' aria-disabled="true"')+' target="_blank" rel="noopener">Open Lesson Worksheet</a></div>'
         +'<p id="companion-error" class="cc-error" role="alert" hidden>This video could not load. Please select the lesson again or refresh the page.</p>'
         +'<div class="cc-controls"><button type="button" class="btn btn-outline" id="companion-prev" disabled>Previous Lesson</button><button type="button" class="btn btn-navy" id="companion-next">Next Lesson</button></div></div>'
         +'<ol class="cc-list" aria-label="Companion Video Course lessons">'+current.map(function(l,i){
@@ -135,13 +113,15 @@
         var l=current[i];
         video.pause();
         error.hidden=true;
-        video.src=l.play;
+        if(l.play){video.src=l.play;}else{video.removeAttribute("src");error.hidden=false;}
         video.poster=l.poster;
         video.load();
         document.getElementById("companion-number").textContent="Lesson "+l.n+" of "+current.length;
         document.getElementById("companion-title").textContent=l.title;
         document.getElementById("companion-goes").textContent="Goes with: "+l.goes_with;
-        document.getElementById("companion-sheet").href=l.sheet;
+        var sheet=document.getElementById("companion-sheet");
+        if(l.sheet){sheet.href=l.sheet;sheet.removeAttribute("aria-disabled");}
+        else{sheet.removeAttribute("href");sheet.setAttribute("aria-disabled","true");}
         document.querySelectorAll(".cc-lesson").forEach(function(b){
           var active=Number(b.getAttribute("data-lesson"))===i;
           b.classList.toggle("active",active);
@@ -149,12 +129,37 @@
         });
         prev.disabled=i===0;
         next.disabled=i===current.length-1;
-        if(play)video.play().catch(function(){});
+        if(play && l.play)video.play().catch(function(){});
       }
       document.querySelectorAll(".cc-lesson").forEach(function(b){b.addEventListener("click",function(){select(Number(b.getAttribute("data-lesson")),true);});});
       prev.addEventListener("click",function(){select(index-1,false);});
       next.addEventListener("click",function(){select(index+1,false);});
-      video.addEventListener("error",function(){error.hidden=false;});
+      var refreshing=false;
+      var refreshedAt=0;
+      video.addEventListener("error",function(){
+        if(refreshing || !window.MPSCompanion.refresh || Date.now()-refreshedAt<30000){error.hidden=false;return;}
+        refreshing=true;
+        refreshedAt=Date.now();
+        var wanted=index;
+        var position=video.currentTime || 0;
+        window.MPSCompanion.refresh().then(function(d){
+          var signed=d && d.course && d.course.lessons;
+          if(!signed)throw new Error("refresh");
+          current=current.map(function(l){
+            var match=signed.find(function(x){return Number(x.n)===l.n;});
+            return Object.assign({},l,{play:match && match.play || "",sheet:match && match.sheet || ""});
+          });
+          if(index!==wanted)return;
+          var l=current[index];
+          if(!l.play)throw new Error("refresh");
+          video.src=l.play;
+          video.load();
+          if(position)video.addEventListener("loadedmetadata",function(){video.currentTime=position;},{once:true});
+          var sheet=document.getElementById("companion-sheet");
+          if(l.sheet){sheet.href=l.sheet;sheet.removeAttribute("aria-disabled");}
+          error.hidden=true;
+        }).catch(function(){error.hidden=false;}).then(function(){refreshing=false;});
+      });
       document.querySelectorAll("audio,video").forEach(function(media){
         media.addEventListener("play",function(){
           document.querySelectorAll("audio,video").forEach(function(other){if(other!==media)other.pause();});
