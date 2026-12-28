@@ -599,7 +599,7 @@ section.cb-walk{padding:34px 0 64px}
   <div class="topbar-in">
     <a class="brand" href="/">Mortgage<span>Smoke</span><small>.com</small></a>
     
-    <a class="top-cta" href="/checkout/">I Want To Get Certified &rarr;</a>
+    <a class="top-cta" id="cb-top-cta" href="#what-it-takes">Watch the Walkthrough &darr;</a>
   </div>
 </header>
 
@@ -647,7 +647,7 @@ section.cb-walk{padding:34px 0 64px}
         </div>
 
         <div class="hero-cta-row">
-        <a class="btn-primary" id="cb-hero-cta" href="#walkthrough">I Want To Get Certified &rarr;</a>
+        <a class="btn-primary" id="cb-hero-cta" href="#what-it-takes">See What It Takes To Get Certified &darr;</a>
       </div>
       </div>
 
@@ -1126,7 +1126,7 @@ section.cb-walk{padding:34px 0 64px}
   var bridge = document.getElementById("bridge-video");
   var full = document.getElementById("step-video");
   var heroCta = document.getElementById("cb-hero-cta");
-  if (target) [link, heroCta].forEach(function(el){ if (el) el.addEventListener("click", function(e){
+  if (target) [link, heroCta, document.getElementById("cb-top-cta")].forEach(function(el){ if (el) el.addEventListener("click", function(e){
       e.preventDefault();
       if (bridge && !bridge.paused) bridge.pause();
       var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
