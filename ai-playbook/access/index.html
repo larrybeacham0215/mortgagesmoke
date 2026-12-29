@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your AI Operator Playbook | MortgageSmoke</title>
+<meta name="description" content="Access your copy of The AI Operator Playbook.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MortgageSmoke">
+<meta property="og:title" content="Your AI Operator Playbook">
+<meta property="og:description" content="Access your copy of The AI Operator Playbook.">
+<meta property="og:image" content="https://mortgagesmoke.com/assets/ai-playbook/cover.jpg">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,500;0,600;0,700;1,700&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/app/quickstart-funnel.css?v=20261228-blueprint">
+<link rel="stylesheet" href="/assets/ai-playbook/playbook.css?v=1">
+</head>
+<body class="ap">
+<header class="topbar"><div class="topbar-in"><a class="brand" href="/">Mortgage<span>Smoke</span><small>.com</small></a><div class="top-tag">Secure Checkout via Stripe</div></div></header>
+<main class="hero"><div class="wrap ap-access">
+<div class="eyebrow" id="kick">The AI Operator Playbook</div>
+<h1 id="title">Opening your playbook...</h1>
+<p class="lead" id="msg">This only takes a moment.</p>
+<div class="ap-actions" id="actions" hidden>
+<a class="btn big" id="dl" href="#">Download My Playbook</a>
+<a class="btn ghost big" id="view" href="#" target="_blank" rel="noopener">Read Online</a>
+</div>
+<img src="/assets/ai-playbook/cover.jpg" width="700" height="906" alt="Cover of The AI Operator Playbook">
+</div></main>
+<footer>
+<div class="f-links"><a href="/">Home</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/earnings/">Earnings Disclaimer</a><a href="/contact/">Contact</a></div>
+<p><strong>MortgageSmoke</strong> &middot; Beacham Holdings LLC &middot; 15985 Preserve Marketplace Blvd, Odessa, FL 33556 &middot; <a href="mailto:hello@mortgagesmoke.com">hello@mortgagesmoke.com</a></p>
+<p>The AI Operator Playbook is education and ideas only. No income, clients, or results are promised. Outcomes depend on your market, skill, effort, and consistency.</p>
+</footer>
+<script src="/assets/app/config.js"></script>
+<script src="/assets/ai-playbook/playbook.js?v=1"></script>
+<script>
+(function(){
+  var P = window.AIPlaybook, t = P.qs.get("t"), s = P.qs.get("session_id"), tries = 0;
+  var title = document.getElementById("title"), msg = document.getElementById("msg");
+  function fail(text){ title.textContent = "We couldn't open your playbook"; msg.textContent = text; }
+  function load(){
+    if (!t && !s) { fail("Use the private link in your order email, or write to hello@mortgagesmoke.com for help."); return; }
+    P.call({ action: "access", t: t || "", session_id: s || "" }).then(function(d){
+      if (d && d.ok) {
+        document.getElementById("kick").textContent = "Order Confirmed";
+        title.textContent = (d.first_name ? d.first_name + ", your" : "Your") + " playbook is ready";
+        msg.textContent = "Download your PDF below. We also emailed this link to " + d.email + ".";
+        document.getElementById("dl").href = d.download;
+        document.getElementById("view").href = d.view;
+        document.getElementById("actions").hidden = false;
+        if (!t && d.token) history.replaceState(null, "", location.pathname + "?t=" + d.token);
+        return;
+      }
+      if (d && d.state === "pending" && tries++ < 8) { setTimeout(load, 2500); return; }
+      fail(d && d.state === "pending" ? "Your payment is still processing. We will email your link as soon as it clears." : "Use the private link in your order email, or write to hello@mortgagesmoke.com for help.");
+    }).catch(function(){ if (tries++ < 3) setTimeout(load, 2500); else fail("Please refresh this page, or write to hello@mortgagesmoke.com for help."); });
+  }
+  load();
+})();
+</script>
+</body></html>
