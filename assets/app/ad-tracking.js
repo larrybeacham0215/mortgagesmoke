@@ -81,23 +81,55 @@
     return { ad: o.ad, utm_source: o.utm_source || "", utm_campaign: o.utm_campaign || "", visitor_id: vid };
   };
 
-  if (!landed) return;
-  if (navigator.webdriver) return;
-  if (/bot|crawl|spider|slurp|preview|facebookexternalhit|headless/i.test(navigator.userAgent || "")) return;
-  var payload = JSON.stringify({
-    ad: landed.ad,
-    utm_source: landed.utm_source,
-    utm_campaign: landed.utm_campaign,
-    path: (location.pathname + location.search).slice(0, 300),
-    referrer: (document.referrer || "").slice(0, 300),
-    visitor_id: vid
-  });
-  try {
-    fetch(SUPA + "/functions/v1/track-visit", {
-      method: "POST",
-      keepalive: true,
-      headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON },
-      body: payload
-    }).catch(function () { /* tracking must never affect the page */ });
-  } catch (e) { /* ignore */ }
+  function isAutomated() {
+    if (navigator.webdriver) return true;
+    return /bot|crawl|spider|slurp|preview|facebookexternalhit|headless/i.test(navigator.userAgent || "");
+  }
+
+  // Log the visit with the ad tag from the URL, or, on later funnel pages
+  // (thank-you, checkout, upsell, certification) whose links drop the query
+  // string, with the ad tag saved earlier in this browser. The site host is
+  // stored in front of the path so visits can be split by site.
+  var current = landed || readSaved();
+  if (!current) return;
+  if (isAutomated()) return;
+
+  function send(extra) {
+    var payload = JSON.stringify({
+      ad: current.ad,
+      utm_source: current.utm_source,
+      utm_campaign: current.utm_campaign,
+      path: (location.host + location.pathname + location.search + (extra || "")).slice(0, 300),
+      referrer: (document.referrer || "").slice(0, 300),
+      visitor_id: vid
+    });
+    try {
+      fetch(SUPA + "/functions/v1/track-visit", {
+        method: "POST",
+        keepalive: true,
+        headers: { "Content-Type": "application/json", apikey: ANON, Authorization: "Bearer " + ANON },
+        body: payload
+      }).catch(function () { /* tracking must never affect the page */ });
+    } catch (e) { /* ignore */ }
+  }
+
+  send("");
+
+  // Button clicks: recorded once per button per page load, only for visitors
+  // who carry an ad tag. Stored as a visit row whose path ends in
+  // "#click=<button label>", so page-visit counts can exclude them.
+  var clicked = {};
+  document.addEventListener("click", function (ev) {
+    try {
+      var t = ev.target;
+      var el = t && t.closest ? t.closest("a, button, input[type=submit], [role=button]") : null;
+      if (!el) return;
+      var label = el.getAttribute("data-track") || el.id || el.getAttribute("name") ||
+        (el.textContent || el.value || "").trim() || el.getAttribute("href") || "button";
+      label = String(label).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 60) || "button";
+      if (clicked[label]) return;
+      clicked[label] = true;
+      send("#click=" + label);
+    } catch (e) { /* ignore */ }
+  }, true);
 })();
