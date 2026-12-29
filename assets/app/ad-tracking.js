@@ -90,8 +90,11 @@
   // (thank-you, checkout, upsell, certification) whose links drop the query
   // string, with the ad tag saved earlier in this browser. The site host is
   // stored in front of the path so visits can be split by site.
+  window.mfmGetVisitorId = function () { return vid; };
+
   var current = landed || readSaved();
   if (!current) return;
+  if (window.msAbRedirecting) return;
   if (isAutomated()) return;
 
   function send(extra) {
@@ -101,7 +104,8 @@
       utm_campaign: current.utm_campaign,
       path: (location.host + location.pathname + location.search + (extra || "")).slice(0, 300),
       referrer: (document.referrer || "").slice(0, 300),
-      visitor_id: vid
+      visitor_id: vid,
+      ab_version: (window.msAb && window.msAb.get()) || ""
     });
     try {
       fetch(SUPA + "/functions/v1/track-visit", {

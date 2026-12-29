@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/app/ab-test.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The MPS Insider Kit Checkout | MortgageSmoke</title>
 <meta name="description" content="Get The MPS Insider Kit for $17 one time: 20 Pain Points Market Validation Report, The FLIP Method eBook, Complete Audiobook, and Companion Video Course, 15 faceless templates, and a 7-day action plan.">
@@ -90,7 +91,7 @@
   if (qs.get("test") === "50") {
     showErr("The previous private test checkout is no longer available. Open the regular checkout page to purchase The MPS Insider Kit.");
   }
-  form.addEventListener("submit", function(e) {
+  form.addEventListener("submit", async function(e) {
     e.preventDefault();
     errBox.style.display = "none";
     if (qs.get("test") === "50") {
@@ -116,6 +117,26 @@
     } catch (err) {}
     btn.disabled = true;
     btn.textContent = "Opening Secure Stripe Checkout...";
+    try {
+      var cfg = window.MFM_CONFIG || {};
+      var ctrl = window.AbortController ? new AbortController() : null;
+      var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+      var res = await fetch(cfg.SUPABASE_URL + "/functions/v1/create-insider-checkout", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", apikey: cfg.SUPABASE_ANON_KEY },
+        signal: ctrl ? ctrl.signal : undefined,
+        body: JSON.stringify({
+          first_name: first, email: email,
+          ad: url.searchParams.get("client_reference_id") || "",
+          utm_source: url.searchParams.get("utm_source") || "",
+          utm_campaign: url.searchParams.get("utm_campaign") || "",
+          ab_version: (window.msAb && window.msAb.get()) || ""
+        })
+      });
+      if (timer) clearTimeout(timer);
+      var d = await res.json();
+      if (d && d.ok && d.url) { window.location.href = d.url; return; }
+    } catch (err) {}
     window.location.href = url.toString();
   });
   window.addEventListener("pageshow", function() {
@@ -125,6 +146,6 @@
 })();
 </script>
 <script src="/assets/app/config.js"></script>
-<script src="/assets/app/ad-tracking.js?v=2"></script>
+<script src="/assets/app/ad-tracking.js?v=3"></script>
 
 </body></html>

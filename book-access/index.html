@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/app/ab-test.js?v=1"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <title>Welcome to The MPS Insider Kit | MortgageSmoke</title>
@@ -484,6 +485,7 @@ footer p{max-width:780px;margin:8px auto}
           window.history.replaceState({}, "", cleanUrl);
         } catch (e) {}
       }
+      try { if (window.msAb) window.msAb.markKit(true); } catch (e) {}
       if (d.first_name) {
         welcomeName.textContent = "Hello, " + d.first_name + ". Your complete kit is ready below.";
         welcomeName.hidden = false;

@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script src="/assets/app/ab-test.js?v=1"></script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Inside the New Real Estate &amp; Finance Career Helping Homeowners Pay Off Their Homes Faster | MortgageSmoke</title>
 <meta name="description" content="Download the free 1-page Career Launch Blueprint and see how to start a faceless remote career in real estate and finance, helping homeowners pay off their homes faster.">
@@ -116,7 +117,7 @@
 <p>MortgageSmoke / Beacham Holdings LLC provides education and career training only, not lending, financial, legal, or tax advice. Income or specific earnings are not guaranteed; results depend on individual effort and client enrollment.</p>
 </footer>
 <script src="/assets/app/config.js"></script>
-<script src="/assets/app/ad-tracking.js?v=2"></script>
+<script src="/assets/app/ad-tracking.js?v=3"></script>
 <script src="/assets/app/live-chat.js?v=16" defer></script>
 <script>
 document.getElementById("optin").addEventListener("submit", async function(e){
@@ -152,7 +153,10 @@ document.getElementById("optin").addEventListener("submit", async function(e){
         consent: true,
         website: document.getElementById("website").value,
         page: location.href,
-        utm: utm
+        utm: utm,
+        ab_ready: !!window.msAb,
+        ad: (function(){ try { var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution(); return (a && a.ad) || ""; } catch(_){ return ""; } })(),
+        visitor_id: (function(){ try { return (window.mfmGetVisitorId && window.mfmGetVisitorId()) || ""; } catch(_){ return ""; } })()
       })
     });
     if (!res.ok) {
@@ -160,8 +164,17 @@ document.getElementById("optin").addEventListener("submit", async function(e){
       try { var data = await res.json(); detail = data.error || data.message || ""; } catch(_){}
       throw new Error(detail || ("Request failed (" + res.status + ")"));
     }
+    var next = "/thank-you/";
+    try {
+      var out = await res.json();
+      if (window.msAb && out && ("ab_version" in out)) {
+        var ver = window.msAb.set(out.ab_version);
+        if (!out.duplicate) window.msAb.markKit(false);
+        next = window.msAb.landing(ver);
+      }
+    } catch(_){}
     show("You are in! Opening your free blueprint now...", true);
-    setTimeout(function(){ window.location.href = "/thank-you/"; }, 900);
+    setTimeout(function(){ window.location.href = next; }, 900);
   } catch(err) {
     show("Sorry, something went wrong sending your blueprint. Please try again." + (err && err.message ? " (" + err.message + ")" : ""));
     btn.disabled = false;
