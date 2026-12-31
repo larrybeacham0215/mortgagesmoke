@@ -197,7 +197,7 @@
       + '</section>';
 
     h += '<div class="lib-cards">'
-      + '<div class="lib-card"><img class="lib-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover by Larry Beacham" width="640" height="874"><h3>The FLIP Method - eBook</h3>'
+      + '<div class="lib-card"><img class="lib-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover" width="640" height="874"><h3>The FLIP Method - eBook</h3>'
       + "<p><strong>Larry's reading copy.</strong> For reading only, do not upload or build your book from this file (contains Larry's personal QR codes); always use the Clean Master PDF above.</p>"
       + '<a class="lib-btn" target="_blank" rel="noopener" href="' + safeUrl(DATA.ebook && DATA.ebook.view) + '">Read online</a>'
       + '<a class="lib-btn secondary" href="' + safeUrl(DATA.ebook && DATA.ebook.download) + '">Download PDF</a></div>'

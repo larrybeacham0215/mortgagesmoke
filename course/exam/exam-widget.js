@@ -154,7 +154,7 @@
     obj(4, "<< /Type /XObject /Subtype /Image /Width " + imgW + " /Height " + imgH + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + jpegBytes.length + " >>", jpegBytes);
     var content = "q 792 0 0 612 0 0 cm /Im0 Do Q";
     obj(5, "<< /Length " + content.length + " >>", enc.encode(content));
-    obj(6, "<< /Title (MortgageSmoke Certificate of Certification) /Author (MortgageSmoke, a brand of Beacham Holdings LLC) >>");
+    obj(6, "<< /Title (MortgageSmoke Certificate of Certification) /Author (MortgageSmoke) >>");
     var xref = length;
     var x = "xref\n0 7\n0000000000 65535 f \n";
     for (var i = 1; i <= 6; i++) x += ("0000000000" + offsets[i]).slice(-10) + " 00000 n \n";
@@ -506,7 +506,7 @@
       '<div class="msx-progress"><div class="msx-progress-row"><span>' + progressLabel + '</span><strong>' + Math.round(progressPct) + '%</strong></div>' +
       '<div class="msx-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(progressPct) + '"><span style="width:' + progressPct + '%"></span></div></div>' +
       '</header><div class="msx-body">' + inner + '</div>' +
-      '<footer class="msx-foot">MortgageSmoke is a brand of Beacham Holdings LLC. Certification is an education and training credential, not a government license. MortgageSmoke is not a lender, mortgage broker, or financial advisor and does not provide financial, legal, or tax advice.</footer>' +
+      '<footer class="msx-foot">Certification is an education and training credential, not a government license. MortgageSmoke is not a lender, mortgage broker, or financial advisor and does not provide financial, legal, or tax advice.</footer>' +
       '</section>';
   };
 
@@ -582,7 +582,7 @@
     var head;
     if (res.passed) {
       head = '<span class="msx-status pass">Passed</span><h3>Congratulations, you passed the Certification Exam</h3>' +
-        '<p>You answered <strong>' + res.correct + ' of ' + res.total + '</strong> correctly (' + res.percent + '%). Your personalized certificate with Larry Beacham\'s real signature and your shareable Certified MPS badge are unlocked below.</p>';
+        '<p>You answered <strong>' + res.correct + ' of ' + res.total + '</strong> correctly (' + res.percent + '%). Your personalized certificate with a handwritten signature and your shareable Certified MPS badge are unlocked below.</p>';
     } else {
       head = '<span class="msx-status fail">Not passed yet</span><h3>Keep going, you are close</h3>' +
         '<p>You answered <strong>' + res.correct + ' of ' + res.total + '</strong> correctly (' + res.percent + '%). You need ' + need + ' of ' + res.total + ' to pass. Review the explanations below, revisit the lessons, and retake the exam as many times as you like at no cost.</p>';
@@ -614,7 +614,7 @@
     return '<div class="msx-unlock" id="msx-unlock"><div class="msx-unlock-in">' +
       '<p class="msx-kicker" style="margin:0 0 4px">Unlocked</p>' +
       '<h3>Claim your personalized Certified MPS certificate</h3>' +
-      '<p>Enter your full name exactly as you want it printed. Your certificate carries Larry Beacham\'s real signature, your completion date, and your certificate ID.</p>' +
+      '<p>Enter your full name exactly as you want it printed. Your certificate carries a handwritten signature, your completion date, and your certificate ID.</p>' +
       '<label class="msx-label" for="msx-cert-name">Full name for your certificate</label>' +
       '<input class="msx-input" id="msx-cert-name" type="text" maxlength="80" autocomplete="name" value="' + esc(p.fullName || this.c.studentName || "") + '" placeholder="First and last name">' +
       '<div class="msx-actions">' +
