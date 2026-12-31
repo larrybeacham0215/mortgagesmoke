@@ -124,7 +124,7 @@
     try {
       var p = new URLSearchParams(location.search);
       var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
-      var raw = (a && (a.utm_campaign || a.ad)) || p.get("utm_campaign") || p.get("ad") || "";
+      var raw = p.get("city") || p.get("utm_campaign") || p.get("ad") || (a && (a.utm_campaign || a.ad)) || "";
       raw = String(raw).trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
       return raw || "direct";
     } catch (_) { return "direct"; }

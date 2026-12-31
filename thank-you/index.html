@@ -268,22 +268,29 @@
     try { sessionStorage.setItem("ms_lead_email", urlEmail); } catch (_) {}
   }
   var email = urlEmail || (function(){ try { return sessionStorage.getItem("ms_lead_email") || ""; } catch (_) { return ""; } })();
-  var city = (function(){
+  var city = (function () {
+    function norm(v) {
+      var t = String(v || "").trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
+      return t === "direct" ? "" : t;
+    }
+    var explicit = norm(params.get("city"));
+    if (explicit) return explicit;
+    var saved = "";
+    try { saved = norm(sessionStorage.getItem("ms_city")); } catch (_) {}
+    if (saved) return saved;
+    var fromUrl = norm(params.get("utm_campaign")) || norm(params.get("ad"));
+    if (fromUrl) return fromUrl;
     try {
-      var saved = sessionStorage.getItem("ms_city");
-      if (saved) return saved;
       var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
-      var raw = (a && (a.utm_campaign || a.ad)) || params.get("utm_campaign") || params.get("ad") || "";
-      raw = String(raw).trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
-      return raw || "direct";
+      return norm(a && (a.utm_campaign || a.ad)) || "direct";
     } catch (_) { return "direct"; }
   })();
 
   // On-site embedded checkout. Carries the current query (email, city, UTMs)
   // plus the saved lead email so the payment form opens prefilled.
   var checkoutParams = new URLSearchParams(window.location.search);
-  if (email && !checkoutParams.get("email")) checkoutParams.set("email", email);
-  if (city && city !== "direct" && !checkoutParams.get("city")) checkoutParams.set("city", city);
+  if (email) checkoutParams.set("email", email);
+  if (city && city !== "direct") checkoutParams.set("city", city);
   var qs = checkoutParams.toString();
   var checkoutUrl = "/kit-checkout/" + (qs ? "?" + qs : "");
 

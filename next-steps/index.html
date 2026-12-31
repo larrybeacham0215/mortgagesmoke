@@ -138,7 +138,7 @@
 <header class="topbar">
   <div class="topbar-in">
     <a class="brand" href="/">Mortgage<span>Smoke</span><small>.com</small></a>
-    <a class="nav-cta" href="https://buy.stripe.com/00wcN58As4eR2zOe4h1ZS00" data-track="fast-start-kit-cta-nav">Get the Fast-Start Kit &rarr;</a>
+    <a class="nav-cta" href="/kit-checkout/" data-track="fast-start-kit-cta-nav">Get the Fast-Start Kit &rarr;</a>
   </div>
 </header>
 
@@ -157,7 +157,7 @@
       <p class="hero-sub">Your 1-page blueprint shows you the big picture. The MPS Fast-Start Kit gives you the actual 15 copy-and-paste post &amp; ad templates, the complete 5-part homeowner FLIP Method suite, and a day-by-day 7-day launch checklist, for a single $17 payment.</p>
       <p class="hero-anchor">Everything you need to start testing faceless posts and sharing homeowner payoff math right away, backed by a 14-day 100% money-back guarantee.</p>
       <div class="cta-wrap">
-        <a class="btn-primary" id="primary-offer" href="https://buy.stripe.com/00wcN58As4eR2zOe4h1ZS00" data-track="fast-start-kit-cta-top">Yes, Send Me the Complete Fast-Start Kit&nbsp;&rarr;</a>
+        <a class="btn-primary" id="primary-offer" href="/kit-checkout/" data-track="fast-start-kit-cta-top">Yes, Send Me the Complete Fast-Start Kit&nbsp;&rarr;</a>
         <p class="micro">One-time $17 payment &bull; Instant digital access &bull; Covered by our 14-day refund guarantee</p>
         <a class="exit-link" id="free-download" href="/assets/1-Page-Career-Launch-Blueprint.pdf" download="1-Page-Career-Launch-Blueprint.pdf" data-track="free-blueprint-exit-link">No thanks, I'll stick with just the free 1-page blueprint for now.</a>
       </div>
@@ -236,7 +236,7 @@
       <h3>Ready to Launch Your First Campaign This Week?</h3>
       <p class="bottom-price">Get all 15 templates, the 7-day plan, the complete 5-part FLIP Method homeowner suite, and the 20 Pain Points report today for <strong>$17 one-time</strong>.</p>
       <div class="cta-wrap">
-        <a class="btn-primary" id="bottom-offer" href="https://buy.stripe.com/00wcN58As4eR2zOe4h1ZS00" data-track="fast-start-kit-cta-bottom">Get Instant Access to the Fast-Start Kit&nbsp;&rarr;</a>
+        <a class="btn-primary" id="bottom-offer" href="/kit-checkout/" data-track="fast-start-kit-cta-bottom">Get Instant Access to the Fast-Start Kit&nbsp;&rarr;</a>
         <p class="micro">One-time $17 payment &bull; Instant digital access &bull; 14-day 100% money-back guarantee</p>
       </div>
     </section>
@@ -255,32 +255,47 @@
 <script src="/assets/app/ad-tracking.js?v=3"></script>
 <script>
 (function() {
-  var stripeBaseUrl = "https://buy.stripe.com/00wcN58As4eR2zOe4h1ZS00";
   var params = new URLSearchParams(window.location.search);
-  var urlEmail = (params.get("email") || "").trim();
+  // URLSearchParams turns "+" into a space, which breaks plus-addressed emails.
+  function rawParam(name) {
+    try {
+      var m = String(window.location.search || "").match(new RegExp("[?&]" + name + "=([^&]*)"));
+      return m ? decodeURIComponent(m[1]).trim() : "";
+    } catch (_) { return ""; }
+  }
+  var urlEmail = rawParam("email") || (params.get("email") || "").trim();
   if (urlEmail) {
     try { sessionStorage.setItem("ms_lead_email", urlEmail); } catch (_) {}
   }
   var email = urlEmail || (function(){ try { return sessionStorage.getItem("ms_lead_email") || ""; } catch (_) { return ""; } })();
-  var city = (function(){
+  var city = (function () {
+    function norm(v) {
+      var t = String(v || "").trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
+      return t === "direct" ? "" : t;
+    }
+    var explicit = norm(params.get("city"));
+    if (explicit) return explicit;
+    var saved = "";
+    try { saved = norm(sessionStorage.getItem("ms_city")); } catch (_) {}
+    if (saved) return saved;
+    var fromUrl = norm(params.get("utm_campaign")) || norm(params.get("ad"));
+    if (fromUrl) return fromUrl;
     try {
-      var saved = sessionStorage.getItem("ms_city");
-      if (saved) return saved;
       var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
-      var raw = (a && (a.utm_campaign || a.ad)) || params.get("utm_campaign") || params.get("ad") || "";
-      raw = String(raw).trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
-      return raw || "direct";
+      return norm(a && (a.utm_campaign || a.ad)) || "direct";
     } catch (_) { return "direct"; }
   })();
 
-  var checkoutUrl = new URL(stripeBaseUrl);
-  if (email) {
-    checkoutUrl.searchParams.set("prefilled_email", email);
-  }
-  checkoutUrl.searchParams.set("client_reference_id", city);
+  // On-site embedded checkout. Carries the current query (email, city, UTMs)
+  // plus the saved lead email so the payment form opens prefilled.
+  var checkoutParams = new URLSearchParams(window.location.search);
+  if (email) checkoutParams.set("email", email);
+  if (city && city !== "direct") checkoutParams.set("city", city);
+  var qs = checkoutParams.toString();
+  var checkoutUrl = "/kit-checkout/" + (qs ? "?" + qs : "");
 
-  document.querySelectorAll('a[href*="buy.stripe.com"]').forEach(function(btn) {
-    btn.href = checkoutUrl.toString();
+  document.querySelectorAll('a[href="/kit-checkout/"]').forEach(function(btn) {
+    btn.href = checkoutUrl;
   });
 })();
 </script>

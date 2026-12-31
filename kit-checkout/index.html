@@ -234,22 +234,27 @@
 
   // City / ad tag, same logic as the Fast-Start Kit page.
   var city = (function () {
+    function norm(v) {
+      var t = String(v || "").trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
+      return t === "direct" ? "" : t;
+    }
+    var explicit = norm(params.get("city"));
+    if (explicit) return explicit;
+    var saved = "";
+    try { saved = norm(sessionStorage.getItem("ms_city")); } catch (_) {}
+    if (saved) return saved;
+    var fromUrl = norm(params.get("utm_campaign")) || norm(params.get("ad"));
+    if (fromUrl) return fromUrl;
     try {
-      var fromUrl = String(params.get("city") || "").trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
-      if (fromUrl) return fromUrl;
-      var saved = sessionStorage.getItem("ms_city");
-      if (saved) return saved;
       var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
-      var raw = (a && (a.utm_campaign || a.ad)) || params.get("utm_campaign") || params.get("ad") || "";
-      raw = String(raw).trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
-      return raw || "direct";
+      return norm(a && (a.utm_campaign || a.ad)) || "direct";
     } catch (_) { return "direct"; }
   })();
 
   function attribution() {
     try {
       var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
-      return { utm_source: (a && a.utm_source) || params.get("utm_source") || "", utm_campaign: (a && a.utm_campaign) || params.get("utm_campaign") || "" };
+      return { utm_source: params.get("utm_source") || (a && a.utm_source) || "", utm_campaign: params.get("utm_campaign") || (a && a.utm_campaign) || "" };
     } catch (_) { return { utm_source: params.get("utm_source") || "", utm_campaign: params.get("utm_campaign") || "" }; }
   }
 
