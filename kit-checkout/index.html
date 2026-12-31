@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Secure Checkout: MPS Fast-Start Kit | MortgageSmoke</title>
+<meta name="description" content="Secure checkout for the MPS Fast-Start Kit. One-time $17 payment, instant digital access, covered by a 14-day 100% money-back guarantee.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://mortgagesmoke.com/kit-checkout/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://js.stripe.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:ital,wght@0,600;0,700;1,700&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#071B3A;--navy2:#0F274B;--gold:#F5A300;--gold2:#FFD166;--flame:#FF6A1F;
+    --ink:#142033;--muted:#475569;--bg:#F4F7FB;--card:#FFFFFF;--border:#DCE4F0;
+    --green:#117A4B;--green-bg:#ECFDF5;--green-bd:#A7F3D0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Public Sans',system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+
+  .topbar{background:var(--navy);color:#fff;border-bottom:2px solid var(--gold);padding:9px 16px}
+  .topbar-in{max-width:1120px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .brand{text-decoration:none;font-family:'Oswald',sans-serif;font-size:22px;font-weight:700;letter-spacing:.02em;color:#fff;font-style:italic}
+  .brand span{color:var(--flame)}
+  .brand small{font-size:12px;color:#cfe0f5;font-style:normal;font-weight:600}
+  .secure-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:#d6e4f5;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);padding:5px 12px;border-radius:999px;white-space:nowrap}
+  .secure-pill svg{width:13px;height:13px;fill:var(--gold2)}
+
+  .page{max-width:1120px;margin:0 auto;padding:22px 16px 36px}
+  .steps{display:flex;align-items:center;gap:10px;font-size:12.5px;font-weight:700;color:var(--muted);margin:0 0 14px;flex-wrap:wrap}
+  .steps a{color:var(--navy);text-decoration:none;font-weight:800}
+  .steps .sep{color:#94A3B8}
+  .steps .now{color:#9A4D00}
+
+  .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:22px;row-gap:0;align-items:start}
+  .guarantee-hero{grid-column:1;grid-row:1}
+  .summary{grid-column:1;grid-row:2}
+  .pay{grid-column:2;grid-row:1 / span 2}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:18px;box-shadow:0 14px 36px rgba(7,27,58,.08)}
+
+  /* Guarantee seal block */
+  .guarantee-hero{position:relative;overflow:hidden;background:linear-gradient(135deg,#0B6B40 0%,#117A4B 55%,#15935B 100%);color:#fff;border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:118px 1fr;gap:20px;align-items:center;box-shadow:0 16px 36px rgba(17,122,75,.28);border:3px solid #FFD166;margin:0 0 18px}
+  .guarantee-hero:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.07)}
+  .seal{width:118px;height:118px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFE29A 0%,#FFD166 35%,#F5A300 100%);color:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:4px dashed rgba(7,27,58,.55);box-shadow:0 0 0 5px rgba(255,255,255,.22),0 10px 22px rgba(0,0,0,.22);line-height:1;position:relative}
+  .seal .n{font-family:'Oswald',sans-serif;font-size:46px;font-weight:700;letter-spacing:-.01em}
+  .seal .d{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+  .seal .m{font-size:9.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:5px;background:var(--navy);color:#FFD166;padding:3px 7px;border-radius:999px}
+  .g-kicker{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#D1FAE5;margin:0 0 4px}
+  .guarantee-hero h2{font-family:'Oswald',sans-serif;font-size:clamp(24px,2.4vw,32px);line-height:1.08;margin:0 0 8px;color:#fff;letter-spacing:.005em}
+  .guarantee-hero h2 span{color:#FFE29A}
+  .guarantee-hero p{margin:0;font-size:15px;line-height:1.5;color:#ECFDF5}
+
+  /* Order summary */
+  .summary{padding:22px 24px 22px}
+  .eyebrow{display:flex;align-items:center;gap:10px;color:#9A4D00;font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:11px;margin:0 0 8px}
+  .eyebrow:before{content:"";width:26px;height:2px;background:var(--gold);border-radius:2px}
+  .summary h1{font-family:'Oswald',sans-serif;font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin:0 0 6px;color:var(--navy)}
+  .summary .lede{margin:0 0 14px;color:#334155;font-size:15px}
+  .items{list-style:none;margin:0;padding:0;border-top:1px solid var(--border)}
+  .items li{display:grid;grid-template-columns:26px 1fr auto;gap:10px;align-items:start;padding:11px 0;border-bottom:1px solid var(--border)}
+  .items .ck{width:24px;height:24px;border-radius:50%;background:#FFF4DC;color:#9A4D00;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+  .items .t{font-weight:800;color:var(--navy);font-size:15px;line-height:1.35}
+  .items .s{display:block;font-weight:500;color:#475569;font-size:13px;margin-top:2px;line-height:1.45}
+  .items .v{font-size:12px;font-weight:800;color:#9A4D00;background:#FFF4DC;border:1px solid #FCD38D;padding:2px 8px;border-radius:999px;white-space:nowrap;margin-top:2px}
+  .totals{margin-top:14px}
+  .totals .row{display:flex;justify-content:space-between;align-items:baseline;font-size:14.5px;color:#334155;padding:4px 0}
+  .totals .row.total{border-top:2px solid var(--navy);margin-top:6px;padding-top:10px;font-size:17px;font-weight:800;color:var(--navy)}
+  .totals .row.total .amt{font-family:'Oswald',sans-serif;font-size:32px;color:#9A4D00;line-height:1}
+  .totals .note{margin:6px 0 0;font-size:12.5px;color:var(--muted)}
+  .credit{margin:14px 0 0;background:#FFF9EC;border:1px solid #FCD38D;border-radius:12px;padding:10px 12px;font-size:13px;color:#5B3A00;line-height:1.5}
+  .credit b{color:#7A3E00}
+
+  /* Payment panel */
+  .pay{padding:20px 20px 18px;position:sticky;top:14px}
+  .pay-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 12px}
+  .pay-head h2{font-family:'Oswald',sans-serif;font-size:24px;margin:0;color:var(--navy);line-height:1.1}
+  .pay-head .lock{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;color:var(--green);background:var(--green-bg);border:1px solid var(--green-bd);padding:4px 10px;border-radius:999px;white-space:nowrap}
+  .pay-head .lock svg{width:12px;height:12px;fill:var(--green)}
+  .pay-guarantee{display:flex;align-items:center;gap:10px;background:var(--green-bg);border:1.5px solid #34D399;border-radius:12px;padding:9px 12px;margin:0 4px 12px;color:#065F46;font-size:13.5px;font-weight:700;line-height:1.35}
+  .pay-guarantee .mini-seal{flex:none;width:38px;height:38px;border-radius:50%;background:var(--green);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-weight:700;font-size:15px;line-height:1}
+  .pay-guarantee .mini-seal small{font-size:7.5px;letter-spacing:.08em;text-transform:uppercase}
+  #embedded-checkout{min-height:420px}
+  .loading{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:420px;color:var(--muted);font-size:14.5px;font-weight:600}
+  .spinner{width:38px;height:38px;border-radius:50%;border:4px solid #E2E8F0;border-top-color:var(--gold);animation:spin .9s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .fallback{display:none;text-align:center;padding:26px 16px;border:1px dashed var(--border);border-radius:14px;background:#F8FAFC}
+  .fallback p{margin:0 0 14px;color:#334155;font-size:15px}
+  .btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,#FFD166 0%,#F5A300 58%,#FF6A1F 100%);color:#071B3A;font-weight:800;font-size:17px;text-decoration:none;padding:14px 22px;border-radius:12px;box-shadow:0 10px 22px rgba(245,163,0,.32)}
+  .pay-foot{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin:12px 4px 0;font-size:12.5px;color:var(--muted);font-weight:600}
+  .pay-foot span{display:inline-flex;align-items:center;gap:5px}
+
+  /* Bottom guarantee repeat */
+  .guarantee-bottom{margin:26px 0 0;background:var(--navy);color:#fff;border-radius:18px;padding:22px 26px;display:grid;grid-template-columns:92px 1fr;gap:20px;align-items:center;border:1px solid rgba(255,209,102,.35)}
+  .guarantee-bottom .seal{width:92px;height:92px;border-width:3px}
+  .guarantee-bottom .seal .n{font-size:36px}
+  .guarantee-bottom .seal .d{font-size:12px}
+  .guarantee-bottom .seal .m{font-size:8.5px}
+  .guarantee-bottom h3{font-family:'Oswald',sans-serif;font-size:clamp(22px,2.2vw,28px);margin:0 0 6px;color:#FFD166;line-height:1.1}
+  .guarantee-bottom p{margin:0;color:#DCE7F5;font-size:15px;line-height:1.55}
+
+  footer{background:var(--navy);color:#cfe0f5;margin-top:36px;padding:22px 16px;font-size:12.5px;line-height:1.6}
+  .f-in{max-width:1120px;margin:0 auto;text-align:center}
+  .f-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;margin-bottom:8px}
+  .f-links a{color:#fff;text-decoration:none;font-weight:600}
+  footer p{margin:4px 0}
+
+  @media (max-width: 900px){
+    .grid{grid-template-columns:1fr;gap:16px}
+    .pay{position:static;grid-column:1;grid-row:2;margin-top:14px}
+    .guarantee-hero{grid-column:1;grid-row:1}
+    .summary{grid-column:1;grid-row:3;margin-top:16px}
+    .page{padding:14px 12px 28px}
+    .guarantee-hero{grid-template-columns:84px 1fr;gap:14px;padding:14px 14px;margin-bottom:0}
+    .seal{width:84px;height:84px;border-width:3px}
+    .seal .n{font-size:34px}
+    .seal .d{font-size:11px}
+    .seal .m{font-size:7.5px;padding:2px 5px;margin-top:3px}
+    .guarantee-hero h2{font-size:21px;margin-bottom:5px}
+    .guarantee-hero p{font-size:13px;line-height:1.4}
+    .g-kicker{font-size:10px}
+    .steps{margin-bottom:10px}
+    .pay{padding:14px 10px 14px}
+    .pay-head h2{font-size:21px}
+    .guarantee-bottom{grid-template-columns:72px 1fr;gap:14px;padding:18px 16px}
+    .guarantee-bottom .seal{width:72px;height:72px}
+    .guarantee-bottom .seal .n{font-size:28px}
+    .items li{grid-template-columns:26px 1fr}
+    .items .v{grid-column:2;justify-self:start}
+  }
+  @media (max-width: 420px){
+    .secure-pill{font-size:11px;padding:4px 9px}
+    .brand{font-size:20px}
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="/">Mortgage<span>Smoke</span><small>.com</small></a>
+    <span class="secure-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3H9z"/></svg>Secure Checkout</span>
+  </div>
+</header>
+
+<main class="page">
+  <nav class="steps" aria-label="Checkout steps"><a id="back-link" href="/thank-you/">&larr; Back to the Fast-Start Kit</a><span class="sep">/</span><span class="now">Secure checkout</span></nav>
+
+  <div class="grid">
+        <section class="guarantee-hero" id="guarantee-top" aria-label="14-Day 100% Money-Back Guarantee">
+          <div class="seal" aria-hidden="true"><span class="n">14</span><span class="d">Day</span><span class="m">Money Back</span></div>
+          <div>
+            <p class="g-kicker">Our Promise To You</p>
+            <h2>14-Day <span>100% Money-Back</span> Guarantee</h2>
+            <p>Try the entire Fast-Start Kit for 14 days. If you don't feel it gives you a clear, practical head start, email us within 14 days and we will refund every penny of your $17, no questions asked.</p>
+          </div>
+        </section>
+
+        <section class="card summary" aria-label="Order summary">
+          <p class="eyebrow">Order Summary</p>
+          <h1>MPS Fast-Start Kit</h1>
+          <p class="lede">Complete DIY Launch Kit: the templates, guides and 7-day action plan to launch your first campaign this week.</p>
+          <ul class="items">
+            <li><span class="ck">&#10003;</span><span class="t">15 Plug-and-Play Post &amp; Ad Templates<span class="s">Ready-to-post hooks, captions, and classifieds templates designed to attract homeowners without showing your face or making cold calls.</span></span><span class="v">Value: $27</span></li>
+            <li><span class="ck">&#10003;</span><span class="t">The Complete 7-Day Launch Action Plan<span class="s">Step-by-step daily tasks showing you exactly what to set up on Day 1 through Day 7.</span></span><span class="v">Value: $19</span></li>
+            <li><span class="ck">&#10003;</span><span class="t">The Complete FLIP Method Homeowner Suite<span class="s">All 5 homeowner guides and payoff calculators, including bi-weekly amortization schedules and escrow strategies.</span></span><span class="v">Value: $37</span></li>
+            <li><span class="ck">&#10003;</span><span class="t">The Top 20 Homeowner Pain Points Report<span class="s">The 20 questions and frustrations homeowners search for most, paired with ready-to-use talking points.</span></span><span class="v">Value: $17</span></li>
+            <li><span class="ck">&#10003;</span><span class="t">Optional Fast-Track Credit<span class="s">Apply 100% of your $17 toward the $100 Certification anytime within 30 days.</span></span><span class="v">$17 Credit</span></li>
+          </ul>
+          <div class="totals">
+            <div class="row"><span>MPS Fast-Start Kit</span><span>$17.00</span></div>
+            <div class="row"><span>Digital delivery</span><span>Instant, by email</span></div>
+            <div class="row total"><span>Total today</span><span class="amt">$17.00</span></div>
+            <p class="note">One-time payment. No subscriptions, no recurring charges.</p>
+          </div>
+          <p class="credit"><b>Already planning ahead?</b> If you decide later to upgrade to the $100 Certification, 100% of your $17 applies toward it anytime within 30 days.</p>
+        </section>
+
+    <section class="card pay" aria-label="Payment">
+      <div class="pay-head">
+        <h2>Payment Details</h2>
+        <span class="lock"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2h-1V6a5 5 0 0 0-5-5zm-3 8V6a3 3 0 0 1 6 0v3H9z"/></svg>Encrypted by Stripe</span>
+      </div>
+      <div class="pay-guarantee"><span class="mini-seal">14<small>Day</small></span><span>Covered by our 14-day 100% money-back guarantee. Not happy? Email us within 14 days for a full refund of your $17.</span></div>
+      <div id="embedded-checkout"><div class="loading" id="loading"><div class="spinner" aria-hidden="true"></div><span>Loading secure payment form...</span></div></div>
+      <div class="fallback" id="fallback">
+        <p>The payment form could not load here. Continue to our secure Stripe payment page to finish your order.</p>
+        <a class="btn-primary" id="fallback-link" href="https://buy.stripe.com/00wcN58As4eR2zOe4h1ZS00">Continue to Secure Payment &rarr;</a>
+      </div>
+      <div class="pay-foot"><span>&#128274; We never see or store your card details</span><span>&#9889; Instant digital access</span><span>&#10003; 14-day money-back guarantee</span></div>
+    </section>
+  </div>
+
+  <section class="guarantee-bottom" id="guarantee-bottom" aria-label="14-Day 100% Money-Back Guarantee">
+    <div class="seal" aria-hidden="true"><span class="n">14</span><span class="d">Day</span><span class="m">Money Back</span></div>
+    <div>
+      <h3>14-Day 100% Money-Back Guarantee</h3>
+      <p>Download the templates, open the 7-day action plan, and inspect every homeowner guide. If you don't feel this gives you a clear, practical head start, email us within 14 days at <a href="mailto:hello@mortgagesmoke.com" style="color:#FFD166;font-weight:700">hello@mortgagesmoke.com</a> and we will refund every penny of your $17, no questions asked.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="f-in">
+    <div class="f-links"><a href="/">Home</a><a href="/about/">About</a><a href="/faq/">FAQ</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><a href="/compliance/">Compliance</a><a href="/contact/">Contact</a></div>
+    <p><strong>MortgageSmoke</strong> &middot; Beacham Holdings LLC &middot; 15985 Preserve Marketplace Blvd, Odessa, FL 33556 &middot; <a href="mailto:hello@mortgagesmoke.com">hello@mortgagesmoke.com</a></p>
+    <p>Education and training only. MortgageSmoke is not a lender, mortgage broker, or financial advisor, and does not provide financial, legal, or tax advice. Income examples are illustrative. Earnings are not guaranteed.</p>
+  </div>
+</footer>
+
+<script src="https://js.stripe.com/v3/"><\/script>
+<script src="/assets/app/config.js"><\/script>
+<script src="/assets/app/ad-tracking.js?v=3"><\/script>
+<script>
+(function () {
+  "use strict";
+  var PAYMENT_LINK = "https://buy.stripe.com/00wcN58As4eR2zOe4h1ZS00";
+  var params = new URLSearchParams(window.location.search);
+
+  // Email: query string first, then the email saved on the opt-in page.
+  var urlEmail = (params.get("email") || "").trim();
+  if (urlEmail) { try { sessionStorage.setItem("ms_lead_email", urlEmail); } catch (_) {} }
+  var email = urlEmail || (function () { try { return sessionStorage.getItem("ms_lead_email") || ""; } catch (_) { return ""; } })();
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) email = "";
+
+  // City / ad tag, same logic as the Fast-Start Kit page.
+  var city = (function () {
+    try {
+      var fromUrl = String(params.get("city") || "").trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
+      if (fromUrl) return fromUrl;
+      var saved = sessionStorage.getItem("ms_city");
+      if (saved) return saved;
+      var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
+      var raw = (a && (a.utm_campaign || a.ad)) || params.get("utm_campaign") || params.get("ad") || "";
+      raw = String(raw).trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
+      return raw || "direct";
+    } catch (_) { return "direct"; }
+  })();
+
+  function attribution() {
+    try {
+      var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
+      return { utm_source: (a && a.utm_source) || params.get("utm_source") || "", utm_campaign: (a && a.utm_campaign) || params.get("utm_campaign") || "" };
+    } catch (_) { return { utm_source: params.get("utm_source") || "", utm_campaign: params.get("utm_campaign") || "" }; }
+  }
+
+  // Payment Link fallback keeps the same email prefill and city tag as before.
+  function paymentLinkUrl() {
+    var u = new URL(PAYMENT_LINK);
+    if (email) u.searchParams.set("prefilled_email", email);
+    u.searchParams.set("client_reference_id", city);
+    return u.toString();
+  }
+  document.getElementById("fallback-link").href = paymentLinkUrl();
+
+  var back = document.getElementById("back-link");
+  back.href = "/thank-you/" + (window.location.search || "");
+
+  var cfg = window.MFM_CONFIG || window.MS_CONFIG || {};
+  var endpoint = String(cfg.SUPABASE_URL || "").replace(/\/$/, "") + "/functions/v1/create-course-checkout";
+
+  function withTimeout(promise, ms) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error("timeout")); }, ms);
+      promise.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
+  function createSession(uiMode) {
+    var attr = attribution();
+    return withTimeout(fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", apikey: cfg.SUPABASE_ANON_KEY || "" },
+      body: JSON.stringify({ product: "mps_fast_start_kit", ui_mode: uiMode, email: email, city: city, utm_source: attr.utm_source, utm_campaign: attr.utm_campaign })
+    }).then(function (r) { return r.json().then(function (d) { if (!r.ok || !d || !d.ok) throw new Error("checkout " + r.status); return d; }); }), 15000);
+  }
+
+  function showFallbackLink() {
+    var l = document.getElementById("loading"); if (l) l.remove();
+    document.getElementById("fallback").style.display = "block";
+  }
+
+  // Fallback 1: hosted Stripe Checkout created by the same function (redirect mode).
+  // Fallback 2: the existing Stripe Payment Link.
+  var fellBack = false;
+  function fallbackToRedirect() {
+    if (fellBack) return;
+    fellBack = true;
+    createSession("hosted").then(function (d) {
+      if (d && d.url) { window.location.replace(d.url); return; }
+      window.location.replace(paymentLinkUrl());
+    }).catch(function () { window.location.replace(paymentLinkUrl()); });
+    // If the redirect itself hangs, offer the Payment Link button.
+    setTimeout(showFallbackLink, 12000);
+  }
+
+  function loadStripeJs() {
+    return withTimeout(new Promise(function (resolve, reject) {
+      if (window.Stripe) return resolve();
+      var tries = 0;
+      var iv = setInterval(function () {
+        if (window.Stripe) { clearInterval(iv); resolve(); }
+        else if (++tries > 60) { clearInterval(iv); reject(new Error("stripe.js")); }
+      }, 100);
+    }), 8000);
+  }
+
+  if (params.get("fallback") === "1") { fallbackToRedirect(); return; }
+
+  Promise.all([createSession("embedded"), loadStripeJs()]).then(function (res) {
+    var d = res[0];
+    if (!d.client_secret || !d.publishable_key) throw new Error("no client secret");
+    var stripe = window.Stripe(d.publishable_key);
+    return withTimeout(stripe.initEmbeddedCheckout({ clientSecret: d.client_secret }), 15000).then(function (checkout) {
+      var mount = document.getElementById("embedded-checkout");
+      var l = document.getElementById("loading"); if (l) l.remove();
+      checkout.mount("#embedded-checkout");
+      window.msEmbeddedCheckout = checkout;
+      // Confirm the iframe actually rendered; otherwise fall back.
+      var checks = 0;
+      var iv = setInterval(function () {
+        checks++;
+        var f = mount.querySelector("iframe");
+        if (f && f.offsetHeight > 100) { clearInterval(iv); window.msEmbeddedReady = true; }
+        else if (checks >= 24) { clearInterval(iv); try { checkout.destroy(); } catch (_) {} fallbackToRedirect(); }
+      }, 500);
+    });
+  }).catch(function (e) {
+    console.warn("Embedded checkout unavailable, using secure redirect.", e);
+    fallbackToRedirect();
+  });
+})();
+<\/script>
+</body>
+</html>
