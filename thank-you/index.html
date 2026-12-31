@@ -256,7 +256,14 @@
 <script>
 (function() {
   var params = new URLSearchParams(window.location.search);
-  var urlEmail = (params.get("email") || "").trim();
+  // URLSearchParams turns "+" into a space, which breaks plus-addressed emails.
+  function rawParam(name) {
+    try {
+      var m = String(window.location.search || "").match(new RegExp("[?&]" + name + "=([^&]*)"));
+      return m ? decodeURIComponent(m[1]).trim() : "";
+    } catch (_) { return ""; }
+  }
+  var urlEmail = rawParam("email") || (params.get("email") || "").trim();
   if (urlEmail) {
     try { sessionStorage.setItem("ms_lead_email", urlEmail); } catch (_) {}
   }

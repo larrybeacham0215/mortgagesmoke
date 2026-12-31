@@ -220,7 +220,14 @@
   var params = new URLSearchParams(window.location.search);
 
   // Email: query string first, then the email saved on the opt-in page.
-  var urlEmail = (params.get("email") || "").trim();
+  // URLSearchParams turns "+" into a space, which breaks plus-addressed emails.
+  function rawParam(name) {
+    try {
+      var m = String(window.location.search || "").match(new RegExp("[?&]" + name + "=([^&]*)"));
+      return m ? decodeURIComponent(m[1]).trim() : "";
+    } catch (_) { return ""; }
+  }
+  var urlEmail = rawParam("email") || (params.get("email") || "").trim();
   if (urlEmail) { try { sessionStorage.setItem("ms_lead_email", urlEmail); } catch (_) {} }
   var email = urlEmail || (function () { try { return sessionStorage.getItem("ms_lead_email") || ""; } catch (_) { return ""; } })();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) email = "";
