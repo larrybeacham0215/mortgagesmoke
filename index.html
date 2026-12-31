@@ -118,6 +118,21 @@
 </footer>
 <script src="/assets/app/config.js"></script>
 <script src="/assets/app/ad-tracking.js?v=3"></script>
+<script>
+(function(){
+  function getCityTag() {
+    try {
+      var p = new URLSearchParams(location.search);
+      var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution();
+      var raw = (a && (a.utm_campaign || a.ad)) || p.get("utm_campaign") || p.get("ad") || "";
+      raw = String(raw).trim().toLowerCase().replace(/^cl-/, "").replace(/[^a-z0-9_-]/g, "").slice(0, 80);
+      return raw || "direct";
+    } catch (_) { return "direct"; }
+  }
+  try { sessionStorage.setItem("ms_city", getCityTag()); } catch (_) {}
+  window.msGetCityTag = getCityTag;
+})();
+</script>
 <script src="/assets/app/live-chat.js?v=16" defer></script>
 <script>
 document.getElementById("optin").addEventListener("submit", async function(e){
@@ -134,6 +149,10 @@ document.getElementById("optin").addEventListener("submit", async function(e){
   if (!n) { show("Please enter your first name."); document.getElementById("fname").focus(); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)) { show("Please enter a valid email address."); document.getElementById("email").focus(); return; }
   if (!document.getElementById("consent").checked) { show("Please check the consent box so we can email your blueprint."); document.getElementById("consent").focus(); return; }
+  try {
+    sessionStorage.setItem("ms_lead_email", m.trim());
+    sessionStorage.setItem("ms_city", (window.msGetCityTag && window.msGetCityTag()) || "direct");
+  } catch (_) {}
   var params = new URLSearchParams(location.search), utm = {};
   params.forEach(function(v, k){ if (k.indexOf("utm_") === 0) utm[k] = v; });
   btn.disabled = true;
@@ -154,7 +173,7 @@ document.getElementById("optin").addEventListener("submit", async function(e){
         website: document.getElementById("website").value,
         page: location.href,
         utm: utm,
-        ab_ready: !!window.msAb,
+        ab_ready: false,
         ad: (function(){ try { var a = window.mfmGetAdAttribution && window.mfmGetAdAttribution(); return (a && a.ad) || ""; } catch(_){ return ""; } })(),
         visitor_id: (function(){ try { return (window.mfmGetVisitorId && window.mfmGetVisitorId()) || ""; } catch(_){ return ""; } })()
       })
@@ -167,10 +186,9 @@ document.getElementById("optin").addEventListener("submit", async function(e){
     var next = "/thank-you/";
     try {
       var out = await res.json();
-      if (window.msAb && out && ("ab_version" in out)) {
-        var ver = window.msAb.set(out.ab_version);
-        if (!out.duplicate) window.msAb.markKit(false);
-        next = window.msAb.landing(ver);
+      if (window.msAb) {
+        window.msAb.set("A");
+        if (out && !out.duplicate) window.msAb.markKit(false);
       }
     } catch(_){}
     show("You are in! Opening your free blueprint now...", true);
