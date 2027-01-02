@@ -1,4 +1,4 @@
-// Mortgage Free Movement: per-ad click and sales attribution.
+// MortgageSmoke: per-ad click and sales attribution.
 // Short links like /tampa redirect here as /?ad=cl-tampa&utm_source=craigslist&utm_campaign=tampa.
 // The ad tag is saved in this browser for 30 days (localStorage plus a cookie),
 // so it survives the homepage jump buttons (which strip the query string),

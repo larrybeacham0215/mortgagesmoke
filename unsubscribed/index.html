@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<title>Email preferences | MortgageSmoke</title>
+<style>*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#0d1b2e;color:#1a2533;line-height:1.6}
+.top{background:#0d1b2e;border-bottom:3px solid #f5a300;text-align:center;padding:14px}.top b{color:#fff;letter-spacing:.06em;text-transform:uppercase}.top span{color:#f5a300}
+.wrap{max-width:620px;margin:0 auto;padding:40px 18px 48px}.card{background:#fff;border-radius:14px;padding:30px 28px;box-shadow:0 18px 40px rgba(0,0,0,.35);border-top:4px solid #f5a300}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:0 0 12px;color:#12233a}
+footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer a{color:#ffc44d}</style></head>
+<body><div class="top"><b>Mortgage<span>Smoke</span></b></div>
+<div class="wrap"><div class="card" id="msg">
+<h1>You are unsubscribed</h1>
+<p>You will not receive any more enrollment reminder emails from MortgageSmoke. Your course access and purchase emails are not affected.</p>
+<p><a href="/checkout/">Back to enrollment</a></p>
+</div>
+<div class="card" id="bad" style="display:none">
+<h1>This link is not valid</h1>
+<p>Please use the unsubscribe link from the most recent email, or reply to the email and ask us to remove you.</p>
+</div></div>
+<footer><p><a href="/">Home</a> · <a href="/checkout/">Enroll</a> · <a href="/privacy/">Privacy Policy</a></p>
+<p>15985 Preserve Marketplace Blvd, Odessa, FL 33556 · hello@mortgagesmoke.com</p></footer>
+<script>if(new URLSearchParams(location.search).get('s')==='invalid'){document.getElementById('msg').style.display='none';document.getElementById('bad').style.display='block';}</script>
+</body></html>

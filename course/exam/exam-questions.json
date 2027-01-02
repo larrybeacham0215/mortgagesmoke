@@ -137,7 +137,7 @@
         "Muse opens every account for you, including identity and bank verification",
         "You build the pages, wire the checkout, and create the database tables yourself",
         "You personally enroll in each account in your own name, and Muse connects by secure invite and does the building",
-        "Larry opens the accounts and transfers them to you after launch"
+        "The MortgageSmoke team opens the accounts and transfers them to you after launch"
       ],
       "correctIndex": 2,
       "explanation": "You set up accounts, Muse builds. You enroll in your domain, GitHub, Supabase, Brevo, Stripe, and the partner program yourself, in your own name. Muse connects only through official invite, collaborator, connector, or secure vault flows."
@@ -151,10 +151,10 @@
         "Share your passwords with Muse so it can log in faster",
         "Reuse one strong password across all of your accounts",
         "Paste secret keys into chat so Muse can copy them",
-        "Never share passwords or secret keys with Muse, Larry, or the Done For You agency"
+        "Never share passwords or secret keys with Muse, the MortgageSmoke team, or the Done For You agency"
       ],
       "correctIndex": 3,
-      "explanation": "The four rules: unique passwords in a password manager, two-factor authentication on everywhere, identity, tax, bank, and payment verification is owner-only, and never share passwords or secret keys with Muse, Larry, or the Done For You agency."
+      "explanation": "The four rules: unique passwords in a password manager, two-factor authentication on everywhere, identity, tax, bank, and payment verification is owner-only, and never share passwords or secret keys with Muse, the MortgageSmoke team, or the Done For You agency."
     },
     {
       "id": "q10",
@@ -275,12 +275,12 @@
       "question": "What is the main job of the 30-day book buyer email campaign?",
       "options": [
         "To ask buyers to resell the certification training",
-        "To nurture the relationship, teach from the book in small pieces, and invite the homeowner to speak with Replace Your University about their payoff journey",
+        "To nurture the relationship, teach from the book in small pieces, and invite the homeowner to speak with our preferred partner about their payoff journey",
         "To pressure buyers into enrolling within seven days",
         "To collect sensitive financial documents from buyers"
       ],
       "correctIndex": 1,
-      "explanation": "Day 1 delivers exactly what the buyer purchased. Days 2 through 30 teach from the book, chapter by chapter, and every email carries your Replace Your University next step link as a calm invitation, with the compensation disclosure, conditional language, and a working unsubscribe."
+      "explanation": "Day 1 delivers exactly what the buyer purchased. Days 2 through 30 teach from the book, chapter by chapter, and every email carries your preferred partner next step link as a calm invitation, with the compensation disclosure, conditional language, and a working unsubscribe."
     },
     {
       "id": "q19",
@@ -290,7 +290,7 @@
       "options": [
         "Stop emailing so buyers are not bothered",
         "Send one email per month",
-        "Continue teaching at least twice a week and keep the Replace Your University invitation available",
+        "Continue teaching at least twice a week and keep the partner invitation available",
         "Email daily until the buyer unsubscribes"
       ],
       "correctIndex": 2,
@@ -302,13 +302,13 @@
       "lesson": "6.6",
       "question": "In the six-step buyer pipeline, what moves a buyer to the enrolled stage?",
       "options": [
-        "The buyer clicks through to speak with Replace Your University",
+        "The buyer clicks through to speak with our preferred partner",
         "The buyer adds the audiobook or companion course",
         "You decide the buyer is likely to enroll",
-        "Replace Your University confirms the enrollment"
+        "Our preferred partner confirms the enrollment"
       ],
       "correctIndex": 3,
-      "explanation": "Only a confirmation from Replace Your University moves a buyer to enrolled. Never assume a click became a client."
+      "explanation": "Only a confirmation from our preferred partner moves a buyer to enrolled. Never assume a click became a client."
     },
     {
       "id": "q21",
@@ -332,11 +332,11 @@
       "options": [
         "Every buyer who clicked your partner link",
         "Every book sale in your Stripe account",
-        "Only enrollments confirmed by Replace Your University",
+        "Only enrollments confirmed by our preferred partner",
         "Every homeowner who replied to a nurture email"
       ],
       "correctIndex": 2,
-      "explanation": "Only Replace Your University confirmed enrollments count on the back end. If something expected is missing, check your exact link, source tag, and conversion status first, then raise it through the partner channel with dates and records."
+      "explanation": "Only partner confirmed enrollments count on the back end. If something expected is missing, check your exact link, source tag, and conversion status first, then raise it through the partner channel with dates and records."
     },
     {
       "id": "q23",

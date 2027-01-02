@@ -26,7 +26,7 @@
  * Default email integration: if the host page exposes window.MSAuth and window.MS_CONFIG
  * (the /course/ portal does), the widget calls course-content with
  * { action: "issue_certificate", full_name } using the signed-in session.
- * Default download: renders the approved real-signature MortgageSmoke certificate on a canvas
+ * Default download: renders the approved MortgageSmoke certificate on a canvas
  * and saves it as a one-page PDF (plus PNG).
  */
 (function () {
@@ -297,8 +297,8 @@
   function certAssets(c) {
     if (assetCache.p) return assetCache.p;
     assetCache.p = Promise.all([
-      loadImage(c.assetBase + "certificate-background.jpg"),
-      loadImage(c.assetBase + "larry-signature.png"),
+      loadImage(c.assetBase + "certificate-background.jpg?v=20270101-faceless"),
+      loadImage(c.assetBase + "mortgagesmoke-signature.png"),
       loadFont("MSCertPinyon", c.assetBase + "PinyonScript-Regular.ttf"),
       loadFont("MSCertCormorant", c.assetBase + "CormorantGaramond-SemiBold.ttf"),
       loadFont("MSCertOswald", c.assetBase + "Oswald-Regular.ttf")
@@ -334,7 +334,7 @@
       ctx.font = (CERT.ID_SIZE * s) + "px 'MSCertOswald',Oswald,Arial,sans-serif";
       drawSpaced(ctx, "Certificate ID  " + certId, CERT.DATE_CENTER * s, CERT.ID_BASELINE * s, CERT.ID_SPACING * s);
 
-      // Real handwritten signature
+      // MortgageSmoke script signature
       var sw = a.sig.naturalWidth, sh = a.sig.naturalHeight;
       var scale = Math.min((CERT.SIG_MAX_W * s) / sw, (CERT.SIG_MAX_H * s) / sh);
       var dw = sw * scale, dh = sh * scale;
@@ -582,7 +582,7 @@
     var head;
     if (res.passed) {
       head = '<span class="msx-status pass">Passed</span><h3>Congratulations, you passed the Certification Exam</h3>' +
-        '<p>You answered <strong>' + res.correct + ' of ' + res.total + '</strong> correctly (' + res.percent + '%). Your personalized certificate with a handwritten signature and your shareable Certified MPS badge are unlocked below.</p>';
+        '<p>You answered <strong>' + res.correct + ' of ' + res.total + '</strong> correctly (' + res.percent + '%). Your personalized certificate with a MortgageSmoke signature and your shareable Certified MPS badge are unlocked below.</p>';
     } else {
       head = '<span class="msx-status fail">Not passed yet</span><h3>Keep going, you are close</h3>' +
         '<p>You answered <strong>' + res.correct + ' of ' + res.total + '</strong> correctly (' + res.percent + '%). You need ' + need + ' of ' + res.total + ' to pass. Review the explanations below, revisit the lessons, and retake the exam as many times as you like at no cost.</p>';
@@ -614,7 +614,7 @@
     return '<div class="msx-unlock" id="msx-unlock"><div class="msx-unlock-in">' +
       '<p class="msx-kicker" style="margin:0 0 4px">Unlocked</p>' +
       '<h3>Claim your personalized Certified MPS certificate</h3>' +
-      '<p>Enter your full name exactly as you want it printed. Your certificate carries a handwritten signature, your completion date, and your certificate ID.</p>' +
+      '<p>Enter your full name exactly as you want it printed. Your certificate carries a MortgageSmoke signature, your completion date, and your certificate ID.</p>' +
       '<label class="msx-label" for="msx-cert-name">Full name for your certificate</label>' +
       '<input class="msx-input" id="msx-cert-name" type="text" maxlength="80" autocomplete="name" value="' + esc(p.fullName || this.c.studentName || "") + '" placeholder="First and last name">' +
       '<div class="msx-actions">' +

@@ -5,77 +5,77 @@
     "title": "Why So Many Homeowners Feel Stuck",
     "goes_with": "Introduction and Chapter 1",
     "seconds": 122,
-    "poster": "/assets/flip-companion-course/lesson-01.jpg"
+    "poster": "/assets/flip-companion-course/lesson-01.jpg?v=20270101-faceless"
   },
   {
     "n": 2,
     "title": "The Page Most People Skip",
     "goes_with": "Chapters 2 and 3",
     "seconds": 452,
-    "poster": "/assets/flip-companion-course/lesson-02.jpg"
+    "poster": "/assets/flip-companion-course/lesson-02.jpg?v=20270101-faceless"
   },
   {
     "n": 3,
     "title": "Two Mindsets That Keep People Stuck",
     "goes_with": "Chapters 4 and 5",
     "seconds": 177,
-    "poster": "/assets/flip-companion-course/lesson-03.jpg"
+    "poster": "/assets/flip-companion-course/lesson-03.jpg?v=20270101-faceless"
   },
   {
     "n": 4,
     "title": "The Usual Ways Out, and How Far They Go",
     "goes_with": "Chapter 6",
     "seconds": 220,
-    "poster": "/assets/flip-companion-course/lesson-04.jpg"
+    "poster": "/assets/flip-companion-course/lesson-04.jpg?v=20270101-faceless"
   },
   {
     "n": 5,
     "title": "The Tool Most Homeowners Never Hear Explained",
     "goes_with": "Chapter 7",
     "seconds": 192,
-    "poster": "/assets/flip-companion-course/lesson-05.jpg"
+    "poster": "/assets/flip-companion-course/lesson-05.jpg?v=20270101-faceless"
   },
   {
     "n": 6,
     "title": "Why Your Paycheck Timing Matters",
     "goes_with": "Chapter 8",
     "seconds": 335,
-    "poster": "/assets/flip-companion-course/lesson-06.jpg"
+    "poster": "/assets/flip-companion-course/lesson-06.jpg?v=20270101-faceless"
   },
   {
     "n": 7,
     "title": "The Skeptic's Question",
     "goes_with": "Chapter 9",
     "seconds": 171,
-    "poster": "/assets/flip-companion-course/lesson-07.jpg"
+    "poster": "/assets/flip-companion-course/lesson-07.jpg?v=20270101-faceless"
   },
   {
     "n": 8,
     "title": "Variable Rates and Freezes, Honestly",
     "goes_with": "Chapter 10",
     "seconds": 300,
-    "poster": "/assets/flip-companion-course/lesson-08.jpg"
+    "poster": "/assets/flip-companion-course/lesson-08.jpg?v=20270101-faceless"
   },
   {
     "n": 9,
     "title": "Your Top Questions, Answered",
     "goes_with": "Chapter 11",
     "seconds": 147,
-    "poster": "/assets/flip-companion-course/lesson-09.jpg"
+    "poster": "/assets/flip-companion-course/lesson-09.jpg?v=20270101-faceless"
   },
   {
     "n": 10,
     "title": "Who This Fits, and Who It Doesn't",
     "goes_with": "Chapter 12",
     "seconds": 155,
-    "poster": "/assets/flip-companion-course/lesson-10.jpg"
+    "poster": "/assets/flip-companion-course/lesson-10.jpg?v=20270101-faceless"
   },
   {
     "n": 11,
     "title": "Your Next Steps",
     "goes_with": "Chapters 13 to 15",
     "seconds": 221,
-    "poster": "/assets/flip-companion-course/lesson-11.jpg"
+    "poster": "/assets/flip-companion-course/lesson-11.jpg?v=20270101-faceless"
   }
 ];
   function esc(s){return String(s || "").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}

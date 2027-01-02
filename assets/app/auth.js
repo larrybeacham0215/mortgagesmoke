@@ -1,4 +1,4 @@
-/* Mortgage Free Movement shared course-account auth.
+/* MortgageSmoke shared course-account auth.
    One session store for course, agency intake, and agency admin.
    Recovery/invite links create a session before a password exists, so callers
    must honor passwordSetupRequired() and must not open the course until the

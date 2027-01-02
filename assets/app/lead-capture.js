@@ -1,6 +1,6 @@
-// Mortgage Free Movement — join page lead capture.
+// MortgageSmoke — join page lead capture.
 // Posts to the Supabase `join-lead` Edge Function, which records the lead,
-// adds the Brevo contact (Mortgage Free Movement Leads list), and sends the
+// adds the Brevo contact (MortgageSmoke Leads list), and sends the
 // welcome email. Never fakes success.
 (function () {
   "use strict";

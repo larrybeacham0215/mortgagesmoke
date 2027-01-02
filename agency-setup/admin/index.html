@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agency Order Queue | Mortgage Free Movement</title>
+<title>Agency Order Queue | MortgageSmoke</title>
 <meta name="robots" content="noindex">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#f4f7fb;color:#1a2533;line-height:1.5}
@@ -22,20 +22,20 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
 <div class="top"><b>Mortgage Free <span>Movement</span></b></div>
 <div class="wrap">
  <h1>Agency setup order queue</h1>
- <p class="sub">Done For You orders, oldest first. Paid → intake → build → test → handover. Status changes email the customer automatically; marking <strong>delivered</strong> requires the live site URL and sends the “your site is ready” email (once - tick resend to send again). Completion promise: up to 2 business days after intake + invites + verified RYU link + Stripe activation. SOP: <em>docs/agency-setup-sop.md</em> in the repo.</p>
+ <p class="sub">Done For You orders, oldest first. Paid → intake → build → test → handover. Status changes email the customer automatically; marking <strong>delivered</strong> requires the live site URL and sends the “your site is ready” email (once - tick resend to send again). Completion promise: up to 2 business days after intake + invites + verified partner link + Stripe activation. SOP: <em>docs/agency-setup-sop.md</em> in the repo.</p>
  <p class="status" id="status" role="status"></p>
  <form id="signin-form" class="card hidden">
   <h2 style="margin-top:0">Sign in</h2>
-  <p class="sub">Larry's course account only.</p>
+  <p class="sub">Administrator course account only.</p>
   <label>Email</label><input id="si-email" type="email" autocomplete="email" required>
   <label>Password</label><input id="si-pw" type="password" autocomplete="current-password" required>
   <p><button type="submit">Sign in</button></p>
-  <p class="fine">Password not accepted or never saved? Enter Larry's course email above and tap <button type="button" id="forgot" style="background:none;color:#b97a00;padding:0;font-size:inherit;text-decoration:underline">Forgot password</button>. Save the new password from the Mortgage Free Movement email and you will return here.</p>
+  <p class="fine">Password not accepted or never saved? Enter the administrator's course email above and tap <button type="button" id="forgot" style="background:none;color:#b97a00;padding:0;font-size:inherit;text-decoration:underline">Forgot password</button>. Save the new password from the MortgageSmoke email and you will return here.</p>
  </form>
  <div id="queue"></div>
 </div>
 <script src="//assets/app/config.js"></script>
-<script src="/assets/app/auth.js?v=2"></script>
+<script src="/assets/app/auth.js?v=20270101-faceless"></script>
 <script>
 (function(){
  var SB=window.MFM_CONFIG.SUPABASE_URL, KEY=window.MFM_CONFIG.SUPABASE_ANON_KEY;
@@ -119,7 +119,7 @@ table{width:100%;border-collapse:collapse;font-size:14px}td{padding:5px 10px 5px
    var btn=document.getElementById('forgot');btn.disabled=true;show('Sending a fresh set/reset-password link…');
    var redirect='/course/?next='+encodeURIComponent('/agency-setup/admin/');
    var r=await window.MFMAuth.recover(email,redirect);btn.disabled=false;
-   if(r.ok)show('A fresh link is on its way from Mortgage Free Movement <hello@mortgagesmoke.com>. Open the newest email and save the password; you will return here.','ok');
+   if(r.ok)show('A fresh link is on its way from MortgageSmoke <hello@mortgagesmoke.com>. Open the newest email and save the password; you will return here.','ok');
    else if(r.status===429)show('Too many reset emails were requested. Wait a few minutes and check spam/promotions.','err');
    else show('That reset email could not be sent just now.','err');
  };

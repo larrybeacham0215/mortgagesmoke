@@ -79,7 +79,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(
   <div class="eyebrow">For Homeowners</div>
   <h1>See If Your Home <span>Qualifies</span></h1>
   <div class="rule"></div>
-  <p>Take a couple of minutes to see your own numbers with Replace Your University's team. Quick check, zero obligation.</p>
+  <p>Take a couple of minutes to see your own numbers with our preferred partner's team. Quick check, zero obligation.</p>
 </section>
 
 <main class="wrap">
@@ -95,14 +95,14 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(
     <ul class="trust">
       <li>Quick check</li>
       <li>Zero obligation</li>
-      <li>Reviewed by Replace Your University's team</li>
+      <li>Reviewed by our preferred partner's team</li>
     </ul>
     <p class="fallback">Having trouble with the form? <a id="fallbackLink" href="https://rym.replaceyouruniversity.com/learn-the-rym-strategy?linkId=lp_345806&amp;sourceId=larry-beacham&amp;tenantId=ryupartners" target="_blank" rel="noopener">Open the qualification check here</a>.</p>
   </div>
 </main>
 
 <footer>
-  <p>Replace Your University provides education and coaching. It is not a lender and does not provide financial, legal, or tax advice.</p>
+  <p>Our preferred partner provides education and coaching. It is not a lender and does not provide financial, legal, or tax advice.</p>
 </footer>
 
 <script>
@@ -120,7 +120,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(
   var POLL_MS        = 100;
 
   // Trackdesk's tracker only records a click when linkId, sourceId and tenantId are in the page URL.
-  // Add Larry's parameters to the URL (without reloading) when the visitor arrives without them.
+  // Add MortgageSmoke's parameters to the URL (without reloading) when the visitor arrives without them.
   try {
     var u = new URL(window.location.href);
     var changed = false;
@@ -148,7 +148,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(
 
   var cidBefore = getCid();
 
-  // Load Trackdesk's official tracker, then record the click (same snippet RYU's page uses).
+  // Load Trackdesk's official tracker, then record the click (same snippet our preferred partner's page uses).
   (function (t, d, k) { (t[k] = t[k] || []).push(d); t[d] = t[d] || t[k].f || function () { (t[d].q = t[d].q || []).push(arguments); }; })(window, 'trackdesk', 'TrackdeskObject');
   var s = document.createElement('script');
   s.async = true;
@@ -165,7 +165,7 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid rgba(
     var f = document.createElement('iframe');
     f.id = 'rymQualifyForm';
     f.src = src;
-    f.title = 'Replace Your University home qualification check';
+    f.title = 'Partner home qualification check';
     f.setAttribute('scrolling', 'no');
     f.setAttribute('data-trackdesk-cid', cid || '');
     f.style.width = '100%';

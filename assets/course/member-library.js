@@ -172,7 +172,7 @@
       + '<p class="lib-sub">Before Lesson 3.9, download everything in this box, save it all in one folder on your computer (for example, a folder named <strong>Muse files</strong>), then attach those files to Muse together with the Master Build Prompt. Every file you need is right here.</p>';
     var pk = 'margin:10px 0;padding:12px 14px;border:1px solid #c9d8ee;border-radius:12px;background:#fff';
     h += '<div style="' + pk + '"><h4 style="margin:0 0 6px">Package 1 of 3: Clean no-QR book master PDF</h4>'
-      + '<p class="lib-meta">Larry\'s 126-page book with 19 blank squares where YOUR QR code goes. Give Muse this file, not the eBook "Download PDF" further down (that one is for reading only and contains Larry\'s personal QR codes).</p>'
+      + '<p class="lib-meta">The 126-page clean master book with 19 blank squares where YOUR QR code goes. Give Muse this file, not the eBook "Download PDF" further down (that one is for reading only and contains the original edition\'s personal QR codes).</p>'
       + (DATA.clone_master && DATA.clone_master.download
           ? '<a class="lib-btn" href="' + safeUrl(DATA.clone_master.download) + '">Download clean master PDF' + (DATA.clone_master.pages ? " (" + esc(DATA.clone_master.pages) + " pages)" : "") + '</a>'
           : '<span class="lib-meta">Tap "Refresh my links" below if this download is missing.</span>')
@@ -198,7 +198,7 @@
 
     h += '<div class="lib-cards">'
       + '<div class="lib-card"><img class="lib-cover" src="/assets/flip-method-cover.svg" alt="The FLIP Method book cover" width="640" height="874"><h3>The FLIP Method - eBook</h3>'
-      + "<p><strong>Larry's reading copy.</strong> For reading only, do not upload or build your book from this file (contains Larry's personal QR codes); always use the Clean Master PDF above.</p>"
+      + "<p><strong>Original reading copy.</strong> For reading only, do not upload or build your book from this file (contains the original edition's personal QR codes); always use the Clean Master PDF above.</p>"
       + '<a class="lib-btn" target="_blank" rel="noopener" href="' + safeUrl(DATA.ebook && DATA.ebook.view) + '">Read online</a>'
       + '<a class="lib-btn secondary" href="' + safeUrl(DATA.ebook && DATA.ebook.download) + '">Download PDF</a></div>'
       + '<div class="lib-card"><div class="lib-ic">🎧</div><h3>The FLIP Method - Audiobook</h3>'
@@ -219,9 +219,9 @@
         + '<p class="lib-sub">This is the clone master your system is built from, included in your product library for setup. '
         + "It is the same book with <strong>no QR codes and no printed web addresses</strong>: each of the "
         + esc(DATA.clone_master.qr_slots || 19) + " Scan callouts has a blank square where <strong>your</strong> QR code goes. "
-        + "Download it and give it to your Muse with the master prompt (Lesson 3.9) and your Replace Your University link. "
+        + "Download it and give it to your Muse with the master prompt (Lesson 3.9) and your partner link. "
         + "Muse places your code in every blank square, verifies all of them, and installs your finished edition in your delivery. "
-        + "Your personal reading copy above is for reading only (do not upload or build from it because it contains Larry's personal QR codes); never deliver this clean master itself to your buyers before Muse adds your QR code.</p>"
+        + "Your personal reading copy above is for reading only (do not upload or build from it because it contains the original edition's personal QR codes); never deliver this clean master itself to your buyers before Muse adds your QR code.</p>"
         + '<a class="lib-btn" href="' + safeUrl(DATA.clone_master.download) + '">Download clean master PDF'
         + (DATA.clone_master.pages ? " (" + esc(DATA.clone_master.pages) + " pages)" : "") + "</a></section>";
     }
