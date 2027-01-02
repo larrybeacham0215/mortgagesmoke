@@ -1,0 +1,202 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:01.920
+Here's the whole setup in order.
+
+00:00:01.920 --> 00:00:05.120
+You already enrolled in news and redeemed the mortgage
+
+00:00:05.120 --> 00:00:07.440
+smoke code in the Meet News lesson.
+
+00:00:07.440 --> 00:00:09.960
+Muse does not open your remaining accounts for you.
+
+00:00:09.960 --> 00:00:13.560
+You personally enroll in each one in your own name,
+
+00:00:13.560 --> 00:00:16.920
+using your account email, the existing email you control
+
+00:00:16.920 --> 00:00:20.600
+like your Gmail, you do not buy a mailbox to enroll.
+
+00:00:20.600 --> 00:00:24.120
+Then you connect your own news and Muse does all the building.
+
+00:00:24.120 --> 00:00:25.040
+The order is this.
+
+00:00:25.040 --> 00:00:27.800
+One, your domain, lesson 3.4.
+
+00:00:27.800 --> 00:00:32.000
+Buy it yourself, one year, no upsells, then go back to Muse.
+
+00:00:32.000 --> 00:00:34.720
+We recommend Porkbun, which includes free email
+
+00:00:34.720 --> 00:00:36.880
+forwarding for up to 20 addresses.
+
+00:00:36.880 --> 00:00:39.440
+Two, the email step right after it.
+
+00:00:39.440 --> 00:00:42.480
+Muse sets up hello at your domain for free,
+
+00:00:42.480 --> 00:00:44.960
+forwarding to your inbox, so your public support
+
+00:00:44.960 --> 00:00:47.160
+address exists before you need it.
+
+00:00:47.160 --> 00:00:48.840
+Three, your platform accounts.
+
+00:00:48.840 --> 00:00:52.800
+GitHub in lesson 3.5, super base in 3.6,
+
+00:00:52.800 --> 00:00:56.120
+Brevo in 3.7, and Stripe in 3.8.
+
+00:00:56.120 --> 00:00:58.760
+Each with an on-screen enrollment walkthrough.
+
+00:00:58.760 --> 00:01:00.560
+Four, the partner step.
+
+00:01:00.560 --> 00:01:03.160
+Enroll with our preferred partner through the MortgageSmoke
+
+00:01:03.160 --> 00:01:06.080
+link, sign the compliance and partner agreement,
+
+00:01:06.080 --> 00:01:08.840
+copy your watch overview and book a call link,
+
+00:01:08.840 --> 00:01:10.720
+and complete your payout details.
+
+00:01:10.720 --> 00:01:11.880
+Already having account?
+
+00:01:11.880 --> 00:01:14.200
+Sign in and confirm it is in your name
+
+00:01:14.200 --> 00:01:15.640
+instead of duplicating it.
+
+00:01:15.640 --> 00:01:17.480
+That is the whole manual part.
+
+00:01:17.480 --> 00:01:20.960
+There are no lessons teaching you to build pages, wire a checkout,
+
+00:01:20.960 --> 00:01:23.720
+create database tables, or install an upsell.
+
+00:01:23.720 --> 00:01:26.680
+In lesson 3.9, you paste one master prompt
+
+00:01:26.680 --> 00:01:29.440
+into your one muse chat, my book business,
+
+00:01:29.440 --> 00:01:31.520
+and muse builds everything on your accounts,
+
+00:01:31.520 --> 00:01:34.360
+including adding your QR code to the clean book edition
+
+00:01:34.360 --> 00:01:36.040
+with no QR codes.
+
+00:01:36.040 --> 00:01:38.840
+Then lesson 3.10 tests your private preview
+
+00:01:38.840 --> 00:01:40.840
+with the pre-launch test checklist,
+
+00:01:40.840 --> 00:01:44.160
+and lesson 3.11 is launch on your explicit go,
+
+00:01:44.160 --> 00:01:46.680
+followed by the post-launch live checklist.
+
+00:01:46.680 --> 00:01:48.960
+Four, security rules never change.
+
+00:01:48.960 --> 00:01:51.240
+Unique passwords and a password manager,
+
+00:01:51.240 --> 00:01:53.480
+two factor authentication on everywhere.
+
+00:01:53.480 --> 00:01:55.920
+Identity, tax, bank, and payment verification
+
+00:01:55.920 --> 00:01:58.040
+is owner only, that is you,
+
+00:01:58.040 --> 00:02:01.440
+and never share passwords or secret keys with muse,
+
+00:02:01.440 --> 00:02:04.640
+the MortgageSmoke team, or the done for you agency.
+
+00:02:04.640 --> 00:02:07.520
+After your accounts exist, you connect your own muse
+
+00:02:07.520 --> 00:02:09.360
+to them in lesson 3.9.
+
+00:02:09.360 --> 00:02:12.200
+For a GitHub and Stripe, open settings in muse,
+
+00:02:12.200 --> 00:02:14.160
+then connectors, choose the platform,
+
+00:02:14.160 --> 00:02:16.240
+and sign in to approve the connection.
+
+00:02:16.240 --> 00:02:19.360
+For a super base, Brivo, and your domain registrar,
+
+00:02:19.360 --> 00:02:22.880
+muse opens the website in the browser inside your muse chat.
+
+00:02:22.880 --> 00:02:25.520
+You take control of that browser, sign in yourself,
+
+00:02:25.520 --> 00:02:27.120
+and hand control back.
+
+00:02:27.120 --> 00:02:30.280
+You do not invite anyone for the do-it-yourself path.
+
+00:02:30.280 --> 00:02:33.080
+If muse ever asks you to install software,
+
+00:02:33.080 --> 00:02:36.440
+run terminal commands, download zip files, or edit code,
+
+00:02:36.440 --> 00:02:38.640
+stop, and use free support.
+
+00:02:38.640 --> 00:02:39.560
+Too difficult?
+
+00:02:39.560 --> 00:02:42.440
+The done for you button below orders the full site setup
+
+00:02:42.440 --> 00:02:46.120
+cloned onto your own accounts for $67 one time.
+
+00:02:46.120 --> 00:02:48.040
+Accounts stay in your name either way.
+
+00:02:48.040 --> 00:02:50.880
+Review the costs below this video, mark this lesson complete,
+
+00:02:50.880 --> 00:02:53.320
+and start with your domain next lesson.
