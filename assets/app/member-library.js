@@ -105,6 +105,14 @@
     if (!r.ok || !d || !d.ok) {
       throw new Error((d && d.error) || "Your product library could not load. Please try again.");
     }
+    (function applyFacelessTitles(value) {
+      if (!value || typeof value !== "object") return;
+      if (value.id === "lesson-orientation-ryu" || value.title === "Meet Replace Your University: your preferred partner") value.title = "Meet Our Preferred Partner";
+      if (value.id === "lesson-3-ryu" || value.title === "Partner step: Join Replace Your University's partner program") value.title = "Module 3: Partner Step";
+      Object.keys(value).forEach(function (k) {
+        if (value[k] && typeof value[k] === "object") applyFacelessTitles(value[k]);
+      });
+    })(d);
     DATA = d;
     FETCHED_AT = Date.now();
     return d;
