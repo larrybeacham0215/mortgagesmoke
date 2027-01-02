@@ -162,7 +162,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      <div class="vidbox hidden" id="vid-ryu-signup"><video controls playsinline preload="none" src="https://myanlehtftniumeemlhr.supabase.co/storage/v1/object/public/mfm-videos/dfy-walkthrough-ryu-signup.mp4?v=20261219b"></video><p class="fine">How to sign up as a partner, find your homeowner link in Trackdesk, and bring it back to this page.</p></div>
     </div>
     <label for="f-ryu" style="margin-top:0"><strong class="crit"><span id="ryu-ico" aria-hidden="true">⚠</span> Your partner homeowner link *</strong> <span class="ryu-state" id="ryu-state" role="status" aria-live="polite">Not verified yet</span> (this is how homeowners track back to you)</label>
-    <input id="f-ryu" name="ryu_appointment_link" type="url" required placeholder="https://rym.replaceyouruniversity.com/payoff-strategy-video?linkId=...&amp;sourceId=...">
+    <input id="f-ryu" name="ryu_appointment_link" type="url" required placeholder="Paste your tracked link ending in ?linkId=...&amp;sourceId=...">
     <p class="fine" style="margin:8px 0">Paste the <strong>exact homeowner link from your own partner account</strong>. Do not shorten it, retype it, or remove anything after the "?". We place this exact link behind the QR code in your finished book and throughout your site, checkout, thank-you page, and buyer emails.</p>
     <p style="margin:10px 0 4px"><button type="button" class="secondary" id="test-ryu">Test my partner link ↗</button> <span class="fine" id="ryu-test-note">Opens your link in a new tab. Confirm your payoff-strategy page loads.</span></p>
     <label class="check" style="margin-bottom:4px"><input type="checkbox" name="acknowledge_ryu_link_tested" value="yes" required> I tested this exact link, my payoff-strategy page opened, and the tracking after the "?" is still attached. *</label>
@@ -319,7 +319,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
 <footer><p>MortgageSmoke · 15985 Preserve Marketplace Blvd, Odessa, FL 33556 · hello@mortgagesmoke.com</p>
 <p><a href="/privacy/">Privacy Policy</a> · <a href="/terms/">Terms of Service</a> · <a href="/course/">Course login</a></p></footer>
 
-<script src="//assets/app/config.js"></script>
+<script src="/assets/app/config.js?v=20270101-faceless"></script>
 <script src="/assets/app/auth.js?v=20270101-faceless"></script>
 <script>
 (function(){
@@ -640,7 +640,7 @@ footer{text-align:center;color:#aebfd6;font-size:13px;padding:0 18px 34px}footer
      if(!(u.searchParams.get('sourceId')||u.searchParams.get('linkId')))throw 2;
      note.textContent='Opening your link. Confirm the payoff-strategy page loads, then tick the box below.';
      window.open(v,'_blank','noopener');
-   }catch(e){note.textContent='That does not look like your tracked partner homeowner link yet. Paste the exact https replaceyouruniversity.com / ryupartners.com link with its tracking still attached.';}
+   }catch(e){note.textContent='That does not look like your tracked partner homeowner link yet. Paste the exact https link from your preferred partner account with its tracking still attached.';}
  };
  // the partner link section: red until a link is pasted AND the tested box is ticked, then green
  function updateRyuState(){
